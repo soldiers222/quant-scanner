@@ -4,7 +4,8 @@
   "lvl:BTC:below:62000",
   "lvl:BTC:below:60000",
   "lvl:ETH:below:1711",
-  "lvl:BNB:below:568"
+  "lvl:BNB:below:568",
+  "h1:WLFI:2026-11-29T05:37"
  ],
- "lastRun": "2026-11-29T04:41:45.736Z"
+ "lastRun": "2026-11-29T05:36:55.566Z"
 }
