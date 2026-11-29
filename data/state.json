@@ -2,9 +2,12 @@
  "lastDigestSlot": "2026-11-29T12:00:00.000Z",
  "activeAlertKeys": [
   "lvl:BTC:below:62000",
-  "lvl:BTC:below:60000",
   "lvl:ETH:below:1711",
-  "lvl:BNB:below:568"
+  "lvl:BNB:below:568",
+  "h1:KNTQ:2026-11-29T18:28",
+  "h1:RAIN:2026-11-29T18:28",
+  "h1:TAG:2026-11-29T18:28",
+  "h1:IDOL:2026-11-29T18:28"
  ],
- "lastRun": "2026-11-29T17:33:15.992Z"
+ "lastRun": "2026-11-29T18:28:21.238Z"
 }
