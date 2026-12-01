@@ -1,5 +1,28 @@
 [
  {
+  "id": "cloud:2026-12-01T11:49:19.848Z",
+  "time": "2026-12-01T11:49:19.848Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 6 个:PYBOBO -18.7% IDOL -8.2% USELESS +5.2% 等",
+  "lines": [
+   "PYBOBO 55分 -18.7% · $0.000515 · 24h +62.4% ⚠MICRO · HCEP",
+   "IDOL 55分 -8.2% · $0.0220 · 24h -15.6% ⚠MICRO/POST-PUMP · RPE-1 MOM+ CRASH",
+   "USELESS 55分 +5.2% · $0.0921 · 24h +14.7% ⚠MICRO · VEX",
+   "XTEN 55分 +4.8% · $0.1525 · 24h +14.9% ⚠MICRO · VEX",
+   "RAIN 55分 +3.7% · $0.002370 · 24h -22.1% · RPE-2 CRASH TRRP? WEAK",
+   "SKY 55分 +3.6% · $0.0554 · 24h +13.0% · MOM+"
+  ],
+  "keys": [
+   "h1:PYBOBO:2026-12-01T11:49",
+   "h1:IDOL:2026-12-01T11:49",
+   "h1:USELESS:2026-12-01T11:49",
+   "h1:XTEN:2026-12-01T11:49",
+   "h1:RAIN:2026-12-01T11:49",
+   "h1:SKY:2026-12-01T11:49"
+  ]
+ },
+ {
   "id": "cloud:2026-12-01T10:54:45.693Z",
   "time": "2026-12-01T10:54:45.693Z",
   "src": "cloud",
@@ -1832,19 +1855,6 @@
   "keys": [
    "h1:PIEVERSE:2026-11-27T11:52",
    "h1:NIGHT:2026-11-27T11:52"
-  ]
- },
- {
-  "id": "cloud:2026-11-27T10:57:50.553Z",
-  "time": "2026-11-27T10:57:50.553Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 1 个:PIEVERSE -3.4%",
-  "lines": [
-   "PIEVERSE 55分 -3.4% · $3.73 · 24h -5.5% ⚠POST-PUMP · RPE-2 MOM+ TRRP?"
-  ],
-  "keys": [
-   "h1:PIEVERSE:2026-11-27T10:57"
   ]
  }
 ]
