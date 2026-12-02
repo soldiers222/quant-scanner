@@ -1,5 +1,24 @@
 [
  {
+  "id": "cloud:2026-12-02T05:17:08.069Z",
+  "time": "2026-12-02T05:17:08.069Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 4 个:RITUAL +196.1% EVAA +17.2% FIGHT +8.7% 等",
+  "lines": [
+   "RITUAL 1h +196.1% · $0.0774 · 24h +229.4% ⚠MICRO/EXTENDED · MOM+",
+   "EVAA 55分 +17.2% · $14.66 · 24h +4.2% ⚠MICRO/EXTENDED · RPE-1 MOM+ VEX",
+   "FIGHT 55分 +8.7% · $0.0278 · 24h +75.8% ⚠MICRO/EXTENDED · MOM+",
+   "WLFI 55分 -3.3% · $0.0144 · 24h +2.4% · RPE-3 ATL-N WEAK"
+  ],
+  "keys": [
+   "h1:RITUAL:2026-12-02T05:17",
+   "h1:EVAA:2026-12-02T05:17",
+   "h1:FIGHT:2026-12-02T05:17",
+   "h1:WLFI:2026-12-02T05:17"
+  ]
+ },
+ {
   "id": "cloud:2026-12-02T04:22:02.239Z",
   "time": "2026-12-02T04:22:02.239Z",
   "src": "cloud",
@@ -1854,27 +1873,6 @@
   ],
   "keys": [
    "h1:PIEVERSE:2026-11-28T08"
-  ]
- },
- {
-  "id": "cloud:2026-11-28T06:15:57.251Z",
-  "time": "2026-11-28T06:15:57.251Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近56分钟异动 5 个:WLFI -20.8% BTW +5.6% TRUMP -4.7% 等",
-  "lines": [
-   "WLFI 56分 -20.8% · $0.0177 · 24h -58.2% · ATL-N CRASH WEAK",
-   "BTW 56分 +5.6% · $1.32 · 24h +36.5% ⚠EXTENDED · HCEP",
-   "TRUMP 56分 -4.7% · $0.7540 · 24h -14.5% · RPE-1 ATL-N CRASH",
-   "ICNT 56分 -3.3% · $0.2759 · 24h -8.5% ⚠MICRO · RPE-2 WEAK",
-   "RAIN 56分 -3.2% · $0.002227 · 24h -8.8% · WEAK"
-  ],
-  "keys": [
-   "h1:WLFI:2026-11-28T06:15",
-   "h1:BTW:2026-11-28T06:15",
-   "h1:TRUMP:2026-11-28T06:15",
-   "h1:ICNT:2026-11-28T06:15",
-   "h1:RAIN:2026-11-28T06:15"
   ]
  }
 ]
