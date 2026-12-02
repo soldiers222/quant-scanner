@@ -1,5 +1,20 @@
 [
  {
+  "id": "cloud:2026-12-02T01:36:37.349Z",
+  "time": "2026-12-02T01:36:37.349Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 2 个:PYBOBO -4.5% WLFI +3.8%",
+  "lines": [
+   "PYBOBO 1h -4.5% · $0.000398 · 24h +21.1% ⚠MICRO · RPE-3",
+   "WLFI 55分 +3.8% · $0.0151 · 24h +11.1% · RPE-3 VEX ATL-N WEAK"
+  ],
+  "keys": [
+   "h1:PYBOBO:2026-12-02T01:36",
+   "h1:WLFI:2026-12-02T01:36"
+  ]
+ },
+ {
   "id": "cloud:2026-12-02T00:41:34.878Z",
   "time": "2026-12-02T00:41:34.878Z",
   "src": "cloud",
@@ -1862,19 +1877,6 @@
   ],
   "keys": [
    "lvl:BTC:below:60000"
-  ]
- },
- {
-  "id": "cloud:2026-11-28T02:35:26.292Z",
-  "time": "2026-11-28T02:35:26.292Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近56分钟异动 1 个:VELVET -3.7%",
-  "lines": [
-   "VELVET 56分 -3.7% · $0.1062 · 24h +16.2% ⚠MICRO · MOM+ ATL-N"
-  ],
-  "keys": [
-   "h1:VELVET:2026-11-28T02:35"
   ]
  }
 ]
