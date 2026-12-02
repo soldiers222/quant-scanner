@@ -2,12 +2,14 @@
  "lastDigestSlot": "2026-12-02T00:00:00.000Z",
  "activeAlertKeys": [
   "lvl:BTC:below:62000",
+  "lvl:BTC:below:60000",
   "lvl:ETH:below:1711",
   "lvl:BNB:below:568",
-  "h1:RITUAL:2026-12-02T05:17",
-  "h1:EVAA:2026-12-02T05:17",
-  "h1:FIGHT:2026-12-02T05:17",
-  "h1:WLFI:2026-12-02T05:17"
+  "h1:RITUAL:2026-12-02T06:12",
+  "h1:PIEVERSE:2026-12-02T06:12",
+  "h1:EVAA:2026-12-02T06:12",
+  "h1:FIGHT:2026-12-02T06:12",
+  "h1:KCS:2026-12-02T06:12"
  ],
- "lastRun": "2026-12-02T05:17:03.012Z"
+ "lastRun": "2026-12-02T06:12:20.380Z"
 }
