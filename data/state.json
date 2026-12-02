@@ -5,7 +5,8 @@
   "lvl:BTC:below:60000",
   "lvl:ETH:below:1711",
   "lvl:BNB:below:568",
-  "h1:EVAA:2026-12-02T02:31"
+  "h1:EVAA:2026-12-02T03:26",
+  "h1:CASHCAT:2026-12-02T03:26"
  ],
- "lastRun": "2026-12-02T02:31:43.890Z"
+ "lastRun": "2026-12-02T03:26:47.489Z"
 }
