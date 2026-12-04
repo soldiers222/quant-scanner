@@ -1,7 +1,6 @@
 {
  "lastDigestSlot": "2026-12-04T12:00:00.000Z",
  "activeAlertKeys": [
-  "regime:Risk-Off",
   "btc24:down",
   "lvl:BTC:below:62000",
   "lvl:BTC:below:60000",
@@ -10,10 +9,10 @@
   "lvl:SOL:below:67.5",
   "lvl:BNB:below:568",
   "lvl:XRP:below:0.9",
+  "lo7:BNB:2026-12-04",
   "lo7:XRP:2026-12-04",
-  "h1:IDOL:2026-12-04T16:25",
-  "h1:BTW:2026-12-04T16:25",
-  "h1:ZEN:2026-12-04T16:25"
+  "h1:RITUAL:2026-12-04T17:18",
+  "h1:XMR:2026-12-04T17:18"
  ],
- "lastRun": "2026-12-04T16:25:01.457Z"
+ "lastRun": "2026-12-04T17:18:37.160Z"
 }
