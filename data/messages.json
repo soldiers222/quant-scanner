@@ -1,5 +1,24 @@
 [
  {
+  "id": "cloud:2026-12-05T22:43:26.420Z",
+  "time": "2026-12-05T22:43:26.420Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近56分钟异动 4 个:STRK +12.7% HBAR +5.2% RITUAL +4.6% 等",
+  "lines": [
+   "STRK 56分 +12.7% · $0.0583 · 24h +83.7% · MOM+ ATL-N",
+   "HBAR 56分 +5.2% · $0.0513 · 24h +12.2% · VEX ATL-N",
+   "RITUAL 56分 +4.6% · $0.0583 · 24h -34.7% ⚠MICRO/POST-PUMP/EXTENDED · MOM+ CRASH",
+   "S 56分 +3.4% · $0.0246 · 24h -4.4% ⚠MICRO · RPE-1 ATL-N"
+  ],
+  "keys": [
+   "h1:STRK:2026-12-05T22:43",
+   "h1:HBAR:2026-12-05T22:43",
+   "h1:RITUAL:2026-12-05T22:43",
+   "h1:S:2026-12-05T22:43"
+  ]
+ },
+ {
   "id": "cloud:2026-12-05T21:47:50.048Z",
   "time": "2026-12-05T21:47:50.048Z",
   "src": "cloud",
@@ -2664,23 +2683,6 @@
   "keys": [
    "h1:CASHCAT:2026-12-01T06:18",
    "h1:TAG:2026-12-01T06:18"
-  ]
- },
- {
-  "id": "cloud:2026-12-01T05:23:27.433Z",
-  "time": "2026-12-01T05:23:27.433Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 3 个:RIVER +16.4% BTW +5.9% RAIN -4.4%",
-  "lines": [
-   "RIVER 55分 +16.4% · $1.24 · 24h +136.9% ⚠MICRO/EXTENDED · MOM+ ATL-N",
-   "BTW 55分 +5.9% · $2.14 · 24h +27.6% ⚠EXTENDED · MOM+",
-   "RAIN 1h -4.4% · $0.002512 · 24h -19.0% · RPE-2 CRASH TRRP? WEAK"
-  ],
-  "keys": [
-   "h1:RIVER:2026-12-01T05:23",
-   "h1:BTW:2026-12-01T05:23",
-   "h1:RAIN:2026-12-01T05:23"
   ]
  }
 ]
