@@ -1,5 +1,30 @@
 [
  {
+  "id": "cloud:2026-12-06T01:28:26.682Z",
+  "time": "2026-12-06T01:28:26.682Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "离开 Risk-Off → 弱势震荡 等7条",
+  "lines": [
+   "离开 Risk-Off → 弱势震荡",
+   "STRK 55分 +11.8% · $0.0701 · 24h +102.8% ⚠EXTENDED · ATL-N HCEP",
+   "HBAR 55分 -5.6% · $0.0517 · 24h +20.2% · ATL-N",
+   "CKB 55分 +4.8% · $0.001757 · 24h +93.1% ⚠MICRO/EXTENDED · MOM+ ATL-N",
+   "BTW 55分 +3.9% · $2.66 · 24h -10.3% ⚠POST-PUMP/EXTENDED · RPE-1 MOM+ CRASH",
+   "RITUAL 55分 +3.3% · $0.0553 · 24h -22.3% ⚠MICRO/POST-PUMP/EXTENDED · MOM+ CRASH",
+   "XLM 55分 -3.0% · $0.1152 · 24h +12.0%"
+  ],
+  "keys": [
+   "regime:弱势震荡",
+   "h1:STRK:2026-12-06T01:28",
+   "h1:HBAR:2026-12-06T01:28",
+   "h1:CKB:2026-12-06T01:28",
+   "h1:BTW:2026-12-06T01:28",
+   "h1:RITUAL:2026-12-06T01:28",
+   "h1:XLM:2026-12-06T01:28"
+  ]
+ },
+ {
   "id": "cloud:2026-12-06T00:33:39.265Z",
   "time": "2026-12-06T00:33:39.265Z",
   "src": "cloud",
@@ -2696,23 +2721,6 @@
    "h1:KNTQ:2026-12-01T09:04",
    "h1:CASHCAT:2026-12-01T09:04",
    "h1:BDX:2026-12-01T09:04"
-  ]
- },
- {
-  "id": "cloud:2026-12-01T08:08:57.785Z",
-  "time": "2026-12-01T08:08:57.785Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 3 个:IDOL +4.6% PIEVERSE -4.1% O +3.2%",
-  "lines": [
-   "IDOL 55分 +4.6% · $0.0226 · 24h -1.7% ⚠MICRO · MOM+",
-   "PIEVERSE 55分 -4.1% · $3.27 · 24h -23.6% · RPE-2 CRASH",
-   "O 55分 +3.2% · $0.5762 · 24h +11.7% ⚠MICRO · RPE-3 VEX"
-  ],
-  "keys": [
-   "h1:IDOL:2026-12-01T08:08",
-   "h1:PIEVERSE:2026-12-01T08:08",
-   "h1:O:2026-12-01T08:08"
   ]
  }
 ]
