@@ -1,5 +1,18 @@
 [
  {
+  "id": "cloud:2026-12-06T21:41:17.947Z",
+  "time": "2026-12-06T21:41:17.947Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 1 个:RITUAL +4.0%",
+  "lines": [
+   "RITUAL 1h +4.0% · $0.0560 · 24h +0.4% ⚠MICRO/EXTENDED · RPE-3 MOM+"
+  ],
+  "keys": [
+   "h1:RITUAL:2026-12-06T21:41"
+  ]
+ },
+ {
   "id": "cloud:2026-12-06T20:46:34.101Z",
   "time": "2026-12-06T20:46:34.101Z",
   "src": "cloud",
@@ -2792,23 +2805,6 @@
    "h1:EVAA:2026-12-02T05:17",
    "h1:FIGHT:2026-12-02T05:17",
    "h1:WLFI:2026-12-02T05:17"
-  ]
- },
- {
-  "id": "cloud:2026-12-02T04:22:02.239Z",
-  "time": "2026-12-02T04:22:02.239Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 3 个:FIGHT -4.7% MON +4.2% EVAA -3.1%",
-  "lines": [
-   "FIGHT 55分 -4.7% · $0.0256 · 24h +53.4% ⚠MICRO/EXTENDED · MOM+",
-   "MON 55分 +4.2% · $0.008691 · 24h -6.6% · RPE-2 WEAK",
-   "EVAA 55分 -3.1% · $12.51 · 24h -6.9% ⚠MICRO/POST-PUMP/EXTENDED · MOM+"
-  ],
-  "keys": [
-   "h1:FIGHT:2026-12-02T04:22",
-   "h1:MON:2026-12-02T04:22",
-   "h1:EVAA:2026-12-02T04:22"
   ]
  }
 ]
