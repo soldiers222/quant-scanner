@@ -1,5 +1,26 @@
 [
  {
+  "id": "cloud:2026-12-06T05:08:56.039Z",
+  "time": "2026-12-06T05:08:56.039Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 5 个:CKB -13.3% ZK -5.4% BTW -5.3% 等",
+  "lines": [
+   "CKB 55分 -13.3% · $0.001523 · 24h +49.8% ⚠MICRO/EXTENDED · RPE-1 MOM+ ATL-N",
+   "ZK 55分 -5.4% · $0.005990 · 24h +17.0% ⚠MICRO · ATL-N",
+   "BTW 55分 -5.3% · $2.49 · 24h -20.2% ⚠POST-PUMP/EXTENDED · RPE-2 MOM+ CRASH",
+   "STRK 55分 -4.0% · $0.0566 · 24h +42.6% ⚠EXTENDED · RPE-1 MOM+ ATL-N",
+   "RITUAL 55分 -3.9% · $0.0520 · 24h -26.5% ⚠MICRO/POST-PUMP/EXTENDED · MOM+ CRASH"
+  ],
+  "keys": [
+   "h1:CKB:2026-12-06T05:08",
+   "h1:ZK:2026-12-06T05:08",
+   "h1:BTW:2026-12-06T05:08",
+   "h1:STRK:2026-12-06T05:08",
+   "h1:RITUAL:2026-12-06T05:08"
+  ]
+ },
+ {
   "id": "cloud:2026-12-06T04:13:46.668Z",
   "time": "2026-12-06T04:13:46.668Z",
   "src": "cloud",
@@ -2704,29 +2725,6 @@
    "h1:PYBOBO:2026-12-01T12:44",
    "h1:ICNT:2026-12-01T12:44",
    "h1:USELESS:2026-12-01T12:44"
-  ]
- },
- {
-  "id": "cloud:2026-12-01T11:49:19.848Z",
-  "time": "2026-12-01T11:49:19.848Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 6 个:PYBOBO -18.7% IDOL -8.2% USELESS +5.2% 等",
-  "lines": [
-   "PYBOBO 55分 -18.7% · $0.000515 · 24h +62.4% ⚠MICRO · HCEP",
-   "IDOL 55分 -8.2% · $0.0220 · 24h -15.6% ⚠MICRO/POST-PUMP · RPE-1 MOM+ CRASH",
-   "USELESS 55分 +5.2% · $0.0921 · 24h +14.7% ⚠MICRO · VEX",
-   "XTEN 55分 +4.8% · $0.1525 · 24h +14.9% ⚠MICRO · VEX",
-   "RAIN 55分 +3.7% · $0.002370 · 24h -22.1% · RPE-2 CRASH TRRP? WEAK",
-   "SKY 55分 +3.6% · $0.0554 · 24h +13.0% · MOM+"
-  ],
-  "keys": [
-   "h1:PYBOBO:2026-12-01T11:49",
-   "h1:IDOL:2026-12-01T11:49",
-   "h1:USELESS:2026-12-01T11:49",
-   "h1:XTEN:2026-12-01T11:49",
-   "h1:RAIN:2026-12-01T11:49",
-   "h1:SKY:2026-12-01T11:49"
   ]
  }
 ]
