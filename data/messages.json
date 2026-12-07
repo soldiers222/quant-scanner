@@ -1,5 +1,28 @@
 [
  {
+  "id": "cloud:2026-12-07T18:54:35.025Z",
+  "time": "2026-12-07T18:54:35.025Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近58分钟异动 6 个:CKB -7.0% ZETA +6.2% PONS +5.9% 等",
+  "lines": [
+   "CKB 58分 -7.0% · $0.001624 · 24h +5.6% ⚠MICRO/EXTENDED · RPE-1 MOM+ VEX ATL-N",
+   "ZETA 58分 +6.2% · $0.0538 · 24h +64.8% ⚠MICRO/EXTENDED · MOM+ ATL-N",
+   "PONS 58分 +5.9% · $0.1093 · 24h +17.3% ⚠MICRO",
+   "CASHCAT 58分 +4.0% · $0.0511 · 24h +7.7% ⚠MICRO · RPE-1 VEX",
+   "ESP 58分 -3.5% · $0.1117 · 24h +20.2% ⚠MICRO · MOM+",
+   "MNT 58分 -3.5% · $0.2633 · 24h -4.9% · RPE-3 ATL-N WEAK"
+  ],
+  "keys": [
+   "h1:CKB:2026-12-07T18:54",
+   "h1:ZETA:2026-12-07T18:54",
+   "h1:PONS:2026-12-07T18:54",
+   "h1:CASHCAT:2026-12-07T18:54",
+   "h1:ESP:2026-12-07T18:54",
+   "h1:MNT:2026-12-07T18:54"
+  ]
+ },
+ {
   "id": "cloud:2026-12-07T17:56:29.364Z",
   "time": "2026-12-07T17:56:29.364Z",
   "src": "cloud",
@@ -2832,33 +2855,6 @@
    "h1:EVAA:2026-12-03T02:25",
    "h1:BDX:2026-12-03T02:25",
    "h1:APE:2026-12-03T02:25"
-  ]
- },
- {
-  "id": "cloud:2026-12-03T01:30:25.929Z",
-  "time": "2026-12-03T01:30:25.929Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 8 个:EVAA -16.4% APEPE +8.2% STONK +6.6% 等",
-  "lines": [
-   "EVAA 55分 -16.4% · $14.93 · 24h +7.5% ⚠MICRO/EXTENDED · RPE-2 MOM+ VEX",
-   "APEPE 55分 +8.2% · $0.000002 · 24h +14.1%",
-   "STONK 55分 +6.6% · $0.0666 · 24h +67.0% ⚠MICRO/EXTENDED · MOM+",
-   "RITUAL 55分 +5.4% · $0.2785 · 24h +1122.4% ⚠EXTENDED · RPE-3 MOM+",
-   "FIGHT 55分 -5.0% · $0.0251 · 24h -7.0% ⚠MICRO/POST-PUMP/EXTENDED · MOM+",
-   "APE 55分 +3.7% · $0.0592 · 24h -16.4% ⚠MICRO · RPE-1 ATL-N CRASH WEAK",
-   "PIEVERSE 55分 -3.7% · $2.88 · 24h +0.5% · RPE-3 WEAK",
-   "BTW 55分 +3.4% · $2.44 · 24h +6.5% ⚠EXTENDED · MOM+"
-  ],
-  "keys": [
-   "h1:EVAA:2026-12-03T01:30",
-   "h1:APEPE:2026-12-03T01:30",
-   "h1:STONK:2026-12-03T01:30",
-   "h1:RITUAL:2026-12-03T01:30",
-   "h1:FIGHT:2026-12-03T01:30",
-   "h1:APE:2026-12-03T01:30",
-   "h1:PIEVERSE:2026-12-03T01:30",
-   "h1:BTW:2026-12-03T01:30"
   ]
  }
 ]
