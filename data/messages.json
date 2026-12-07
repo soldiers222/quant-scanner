@@ -1,5 +1,26 @@
 [
  {
+  "id": "cloud:2026-12-07T09:38:03.352Z",
+  "time": "2026-12-07T09:38:03.352Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 5 个:STRK -7.8% ESP +6.8% RAIN -5.7% 等",
+  "lines": [
+   "STRK 55分 -7.8% · $0.0560 · 24h -18.6% ⚠POST-PUMP/EXTENDED · RPE-2 MOM+ ATL-N CRASH",
+   "ESP 55分 +6.8% · $0.1134 · 24h +32.3% ⚠MICRO · MOM+",
+   "RAIN 55分 -5.7% · $0.002003 · 24h +39.5% · RPE-3",
+   "BTW 55分 -5.1% · $2.05 · 24h -30.9% · MOM+ CRASH",
+   "RITUAL 55分 +3.6% · $0.0585 · 24h +7.1% ⚠MICRO/EXTENDED · RPE-3 MOM+ VEX"
+  ],
+  "keys": [
+   "h1:STRK:2026-12-07T09:38",
+   "h1:ESP:2026-12-07T09:38",
+   "h1:RAIN:2026-12-07T09:38",
+   "h1:BTW:2026-12-07T09:38",
+   "h1:RITUAL:2026-12-07T09:38"
+  ]
+ },
+ {
   "id": "cloud:2026-12-07T08:42:49.804Z",
   "time": "2026-12-07T08:42:49.804Z",
   "src": "cloud",
@@ -2794,25 +2815,6 @@
    "h1:RITUAL:2026-12-02T17:14",
    "h1:PIEVERSE:2026-12-02T17:14",
    "h1:BTW:2026-12-02T17:14"
-  ]
- },
- {
-  "id": "cloud:2026-12-02T16:18:51.630Z",
-  "time": "2026-12-02T16:18:51.630Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 4 个:RITUAL -14.0% EVAA -10.3% CASHCAT +5.8% 等",
-  "lines": [
-   "RITUAL 55分 -14.0% · $0.2213 · 24h +804.0% ⚠EXTENDED · RPE-3 MOM+",
-   "EVAA 55分 -10.3% · $14.42 · 24h -6.4% ⚠MICRO/POST-PUMP/EXTENDED · RPE-2 MOM+",
-   "CASHCAT 55分 +5.8% · $0.0592 · 24h +1.2% ⚠MICRO · MOM+",
-   "USELESS 55分 +3.0% · $0.0951 · 24h +1.0% ⚠MICRO · MOM+"
-  ],
-  "keys": [
-   "h1:RITUAL:2026-12-02T16:18",
-   "h1:EVAA:2026-12-02T16:18",
-   "h1:CASHCAT:2026-12-02T16:18",
-   "h1:USELESS:2026-12-02T16:18"
   ]
  }
 ]
