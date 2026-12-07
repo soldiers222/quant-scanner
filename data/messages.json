@@ -1,5 +1,26 @@
 [
  {
+  "id": "cloud:2026-12-07T10:32:57.099Z",
+  "time": "2026-12-07T10:32:57.099Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 5 个:CKB +8.8% PIEVERSE +8.1% ZETA +3.6% 等",
+  "lines": [
+   "CKB 55分 +8.8% · $0.001835 · 24h +19.2% ⚠MICRO/EXTENDED · MOM+ ATL-N",
+   "PIEVERSE 55分 +8.1% · $4.02 · 24h +30.0%",
+   "ZETA 55分 +3.6% · $0.0388 · 24h +36.7% ⚠MICRO · ATL-N HCEP",
+   "ICNT 55分 -3.4% · $0.2654 · 24h +25.1% ⚠MICRO · RPE-2",
+   "USELESS 55分 -3.2% · $0.0792 · 24h -1.5% ⚠MICRO · RPE-2"
+  ],
+  "keys": [
+   "h1:CKB:2026-12-07T10:32",
+   "h1:PIEVERSE:2026-12-07T10:32",
+   "h1:ZETA:2026-12-07T10:32",
+   "h1:ICNT:2026-12-07T10:32",
+   "h1:USELESS:2026-12-07T10:32"
+  ]
+ },
+ {
   "id": "cloud:2026-12-07T09:38:03.352Z",
   "time": "2026-12-07T09:38:03.352Z",
   "src": "cloud",
@@ -2798,23 +2819,6 @@
    "h1:O:2026-12-02T18:09",
    "h1:BTW:2026-12-02T18:09",
    "h1:RITUAL:2026-12-02T18:09"
-  ]
- },
- {
-  "id": "cloud:2026-12-02T17:14:29.824Z",
-  "time": "2026-12-02T17:14:29.824Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近56分钟异动 3 个:RITUAL +8.2% PIEVERSE +6.1% BTW +5.8%",
-  "lines": [
-   "RITUAL 56分 +8.2% · $0.2394 · 24h +914.0% ⚠EXTENDED · RPE-3 MOM+",
-   "PIEVERSE 56分 +6.1% · $2.80 · 24h -14.4% · CRASH WEAK",
-   "BTW 56分 +5.8% · $2.36 · 24h -3.1% ⚠POST-PUMP/EXTENDED · MOM+"
-  ],
-  "keys": [
-   "h1:RITUAL:2026-12-02T17:14",
-   "h1:PIEVERSE:2026-12-02T17:14",
-   "h1:BTW:2026-12-02T17:14"
   ]
  }
 ]
