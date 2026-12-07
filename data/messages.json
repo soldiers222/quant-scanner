@@ -1,5 +1,28 @@
 [
  {
+  "id": "cloud:2026-12-07T16:58:58.267Z",
+  "time": "2026-12-07T16:58:58.267Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 6 个:BTW +15.1% ZETA +8.4% STRK -7.9% 等",
+  "lines": [
+   "BTW 55分 +15.1% · $2.21 · 24h -16.0% · CRASH",
+   "ZETA 55分 +8.4% · $0.0455 · 24h +41.0% ⚠MICRO · MOM+ ATL-N",
+   "STRK 55分 -7.9% · $0.0534 · 24h -18.2% ⚠POST-PUMP/EXTENDED · RPE-2 MOM+ ATL-N CRASH",
+   "FIGR_HELOC 55分 -4.1% · $1.02 · 24h +0.0%",
+   "ZRO 55分 -3.8% · $0.6782 · 24h -4.5% · RPE-3 ATL-N WEAK",
+   "ZEC 55分 -3.5% · $750.89 · 24h -11.9% · RPE-2 CRASH"
+  ],
+  "keys": [
+   "h1:BTW:2026-12-07T16:58",
+   "h1:ZETA:2026-12-07T16:58",
+   "h1:STRK:2026-12-07T16:58",
+   "h1:FIGR_HELOC:2026-12-07T16:58",
+   "h1:ZRO:2026-12-07T16:58",
+   "h1:ZEC:2026-12-07T16:58"
+  ]
+ },
+ {
   "id": "cloud:2026-12-07T16:03:53.361Z",
   "time": "2026-12-07T16:03:53.361Z",
   "src": "cloud",
@@ -2833,27 +2856,6 @@
   "keys": [
    "h1:RITUAL:2026-12-03T00:35",
    "h1:EVAA:2026-12-03T00:35"
-  ]
- },
- {
-  "id": "cloud:2026-12-02T23:40:17.540Z",
-  "time": "2026-12-02T23:40:17.540Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 5 个:RITUAL -8.8% PEARL -5.6% FIGHT +4.1% 等",
-  "lines": [
-   "RITUAL 55分 -8.8% · $0.2409 · 24h +955.7% ⚠EXTENDED · RPE-3 MOM+",
-   "PEARL 55分 -5.6% · $1.51 · 24h -12.6% · RPE-2 CRASH TRRP? WEAK",
-   "FIGHT 55分 +4.1% · $0.0272 · 24h +9.4% ⚠MICRO/EXTENDED · MOM+ VEX",
-   "APE 55分 -4.0% · $0.0566 · 24h -20.6% ⚠MICRO · RPE-2 ATL-N CRASH WEAK",
-   "KNTQ 55分 -3.1% · $0.2422 · 24h -5.1% ⚠MICRO/POST-PUMP · RPE-1 MOM+"
-  ],
-  "keys": [
-   "h1:RITUAL:2026-12-02T23:40",
-   "h1:PEARL:2026-12-02T23:40",
-   "h1:FIGHT:2026-12-02T23:40",
-   "h1:APE:2026-12-02T23:40",
-   "h1:KNTQ:2026-12-02T23:40"
   ]
  }
 ]
