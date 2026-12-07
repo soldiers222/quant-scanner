@@ -1,5 +1,26 @@
 [
  {
+  "id": "cloud:2026-12-07T05:02:20.690Z",
+  "time": "2026-12-07T05:02:20.690Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 5 个:CKB +10.4% ICNT -7.7% MORPHO +5.1% 等",
+  "lines": [
+   "CKB 55分 +10.4% · $0.001715 · 24h +14.0% ⚠MICRO/EXTENDED · MOM+ VEX ATL-N",
+   "ICNT 55分 -7.7% · $0.2528 · 24h +26.6% ⚠MICRO · RPE-3 HCEP",
+   "MORPHO 55分 +5.1% · $1.24 · 24h -0.4% · RPE-2",
+   "PROM 55分 +3.9% · $5.09 · 24h +22.2% ⚠MICRO · ATL-N HCEP",
+   "ZETA 55分 +3.7% · $0.0366 · 24h +38.4% ⚠MICRO · MOM+ ATL-N"
+  ],
+  "keys": [
+   "h1:CKB:2026-12-07T05:02",
+   "h1:ICNT:2026-12-07T05:02",
+   "h1:MORPHO:2026-12-07T05:02",
+   "h1:PROM:2026-12-07T05:02",
+   "h1:ZETA:2026-12-07T05:02"
+  ]
+ },
+ {
   "id": "cloud:2026-12-07T04:07:13.405Z",
   "time": "2026-12-07T04:07:13.405Z",
   "src": "cloud",
@@ -2771,31 +2792,6 @@
    "h1:CASHCAT:2026-12-02T12:38",
    "h1:SENT:2026-12-02T12:38",
    "h1:KNTQ:2026-12-02T12:38"
-  ]
- },
- {
-  "id": "cloud:2026-12-02T11:43:08.708Z",
-  "time": "2026-12-02T11:43:08.708Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 7 个:MEME +38.5% RITUAL -31.2% FIGHT -6.2% 等",
-  "lines": [
-   "MEME 55分 +38.5% · $0.000776 · 24h +168.3% ⚠MICRO/EXTENDED · MOM+ ATL-N",
-   "RITUAL 55分 -31.2% · $0.2218 · 24h +830.0% ⚠EXTENDED · RPE-3 MOM+",
-   "FIGHT 55分 -6.2% · $0.0260 · 24h +97.0% ⚠MICRO/EXTENDED · MOM+",
-   "CASHCAT 55分 -5.8% · $0.0541 · 24h -6.9% ⚠MICRO/POST-PUMP · RPE-2 MOM+",
-   "PIEVERSE 55分 -5.4% · $3.00 · 24h -4.5% · RPE-3",
-   "EVAA 55分 +4.4% · $19.40 · 24h +42.0% ⚠MICRO/EXTENDED · MOM+",
-   "QTUM 55分 -3.2% · $0.6630 · 24h +1.0% ⚠MICRO · ATL-N"
-  ],
-  "keys": [
-   "h1:MEME:2026-12-02T11:43",
-   "h1:RITUAL:2026-12-02T11:43",
-   "h1:FIGHT:2026-12-02T11:43",
-   "h1:CASHCAT:2026-12-02T11:43",
-   "h1:PIEVERSE:2026-12-02T11:43",
-   "h1:EVAA:2026-12-02T11:43",
-   "h1:QTUM:2026-12-02T11:43"
   ]
  }
 ]
