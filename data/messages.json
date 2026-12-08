@@ -1,5 +1,27 @@
 [
  {
+  "id": "cloud:2026-12-08T02:26:11.727Z",
+  "time": "2026-12-08T02:26:11.727Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "简报｜1小时异动 5 个:ZETA +31.6% FF -9.0% RITUAL -5.4% 等",
+  "lines": [
+   "震荡 · BTC $46986 (24h +0.1%) · 总闸关 · SRR 0 · 多头163 · 回避/偏空30",
+   "ZETA 1h +31.6% · $0.0539 · 24h +51.9% ⚠MICRO/EXTENDED · MOM+ ATL-N",
+   "FF 1h -9.0% · $0.0529 · 24h -13.5% · ATL-N CRASH WEAK",
+   "RITUAL 1h -5.4% · $0.0559 · 24h -13.2% ⚠MICRO/POST-PUMP/EXTENDED · MOM+ CRASH",
+   "STRK 1h +5.2% · $0.0567 · 24h +3.9% ⚠EXTENDED · RPE-1 MOM+ VEX ATL-N",
+   "XPL 1h -3.1% · $0.0259 · 24h +6.7% ⚠MICRO · RPE-3 VEX ATL-N WEAK"
+  ],
+  "keys": [
+   "h1:ZETA:2026-12-08T02",
+   "h1:FF:2026-12-08T02",
+   "h1:RITUAL:2026-12-08T02",
+   "h1:STRK:2026-12-08T02",
+   "h1:XPL:2026-12-08T02"
+  ]
+ },
+ {
   "id": "cloud:2026-12-07T18:54:35.025Z",
   "time": "2026-12-07T18:54:35.025Z",
   "src": "cloud",
@@ -2836,25 +2858,6 @@
    "h1:FIGHT:2026-12-03T03:20",
    "h1:STONK:2026-12-03T03:20",
    "h1:CASHCAT:2026-12-03T03:20"
-  ]
- },
- {
-  "id": "cloud:2026-12-03T02:25:57.289Z",
-  "time": "2026-12-03T02:25:57.289Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近56分钟异动 4 个:STONK +5.5% EVAA -4.8% BDX +3.5% 等",
-  "lines": [
-   "STONK 56分 +5.5% · $0.0703 · 24h +67.9% ⚠MICRO/EXTENDED · MOM+",
-   "EVAA 56分 -4.8% · $14.22 · 24h +7.4% ⚠MICRO/EXTENDED · RPE-2 MOM+ VEX",
-   "BDX 56分 +3.5% · $0.0665 · 24h +10.1% · QCI",
-   "APE 56分 -3.1% · $0.0574 · 24h -19.4% ⚠MICRO · RPE-2 ATL-N CRASH WEAK"
-  ],
-  "keys": [
-   "h1:STONK:2026-12-03T02:25",
-   "h1:EVAA:2026-12-03T02:25",
-   "h1:BDX:2026-12-03T02:25",
-   "h1:APE:2026-12-03T02:25"
   ]
  }
 ]
