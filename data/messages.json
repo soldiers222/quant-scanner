@@ -1,5 +1,24 @@
 [
  {
+  "id": "cloud:2026-12-08T03:21:19.857Z",
+  "time": "2026-12-08T03:21:19.857Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 4 个:ZETA -9.8% BTW +4.6% STRK +3.7% 等",
+  "lines": [
+   "ZETA 55分 -9.8% · $0.0487 · 24h +37.0% ⚠MICRO/EXTENDED · MOM+ ATL-N",
+   "BTW 55分 +4.6% · $2.26 · 24h -6.0%",
+   "STRK 55分 +3.7% · $0.0588 · 24h +11.2% ⚠EXTENDED · RPE-1 MOM+ VEX ATL-N",
+   "FF 55分 -3.5% · $0.0511 · 24h -15.3% · ATL-N CRASH WEAK"
+  ],
+  "keys": [
+   "h1:ZETA:2026-12-08T03:21",
+   "h1:BTW:2026-12-08T03:21",
+   "h1:STRK:2026-12-08T03:21",
+   "h1:FF:2026-12-08T03:21"
+  ]
+ },
+ {
   "id": "cloud:2026-12-08T02:26:11.727Z",
   "time": "2026-12-08T02:26:11.727Z",
   "src": "cloud",
@@ -2841,23 +2860,6 @@
    "h1:EVAA:2026-12-03T04:15",
    "h1:PIEVERSE:2026-12-03T04:15",
    "h1:USELESS:2026-12-03T04:15"
-  ]
- },
- {
-  "id": "cloud:2026-12-03T03:20:45.870Z",
-  "time": "2026-12-03T03:20:45.870Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 3 个:FIGHT +18.4% STONK +8.2% CASHCAT +3.1%",
-  "lines": [
-   "FIGHT 55分 +18.4% · $0.0278 · 24h +3.7% ⚠MICRO/EXTENDED · MOM+ VEX",
-   "STONK 55分 +8.2% · $0.0761 · 24h +87.8% ⚠MICRO/EXTENDED · HCEP",
-   "CASHCAT 55分 +3.1% · $0.0625 · 24h +17.6% ⚠MICRO · MOM+"
-  ],
-  "keys": [
-   "h1:FIGHT:2026-12-03T03:20",
-   "h1:STONK:2026-12-03T03:20",
-   "h1:CASHCAT:2026-12-03T03:20"
   ]
  }
 ]
