@@ -1,5 +1,5 @@
 {
- "lastDigestSlot": "2026-12-08T00:00:00.000Z",
+ "lastDigestSlot": "2026-12-08T12:00:00.000Z",
  "activeAlertKeys": [
   "lvl:BTC:below:62000",
   "lvl:BTC:below:60000",
@@ -8,10 +8,9 @@
   "lvl:SOL:below:67.5",
   "lvl:BNB:below:568",
   "lvl:XRP:below:0.9",
-  "h1:ZETA:2026-12-08T11:37",
-  "h1:ESP:2026-12-08T11:37",
-  "h1:PUMP:2026-12-08T11:37",
-  "h1:FF:2026-12-08T11:37"
+  "h1:PIEVERSE:2026-12-08T12:32",
+  "h1:USELESS:2026-12-08T12:32",
+  "h1:ZETA:2026-12-08T12:32"
  ],
- "lastRun": "2026-12-08T11:37:19.675Z"
+ "lastRun": "2026-12-08T12:32:32.442Z"
 }
