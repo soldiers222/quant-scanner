@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T07:26:19.378Z",
+ "lastCheck": "2026-12-09T07:51:28.120Z",
  "sources": {
   "edgar:NVDA": {
    "ok": false,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 14
+   "n": 15
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 26
+   "n": 27
   }
  },
  "status": {
@@ -82,17 +82,17 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
-   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
-   "source": "富途牛牛"
+   "title": "英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期 - 驱动之家",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBXODhZbGZqOTBEWEJCRWdqakNJOHpGcHI1cVFLNHR6c1dQejV5LXBFTk82S2FrQnZMbTFNeExwQzRVSWhpaFJfVlQySERoTVJNbnZvUG9jODc?oc=5",
+   "pub": "Wed, 09 Dec 2026 07:31:00 GMT",
+   "source": "驱动之家"
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "ETF异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经 - 英为财情 Investing.com",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rekZMN2NSRGtGZzJWX0l0WlRmLWNoQnc3QVNGMF81WFlHcExVeHZzeGJ1RmR5bnkxVmJtbDgyRnhzdzNsdWZ3eDBzY0Vic0Q0Rm5xcFZoVnMyRUxIX2N6S2h0UGRlbE05Ty1Ed25tTlc?oc=5",
-   "pub": "Wed, 09 Dec 2026 03:30:00 GMT",
-   "source": "英为财情 Investing.com"
+   "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
+   "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
+   "source": "TradingView"
   }
  ],
  "seen": [],
@@ -113,7 +113,9 @@
   "nvidia aims to submit delayed quarterly filing by dec 9 even as some directors favour more time: report",
   "etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif",
   "nvidia missed the 10-q. the stock got the bill.",
-  "nvidia stock faces heat before late 10-q filing"
+  "nvidia stock faces heat before late 10-q filing",
+  "英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期",
+  "美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#"
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -132,6 +134,8 @@
   "news:nvidia aims to submit delayed quarterly filing by dec 9 even as some directors favour more time: report",
   "news:etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif",
   "news:nvidia missed the 10-q. the stock got the bill.",
-  "news:nvidia stock faces heat before late 10-q filing"
+  "news:nvidia stock faces heat before late 10-q filing",
+  "news:英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期",
+  "news:美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#"
  ]
 }
