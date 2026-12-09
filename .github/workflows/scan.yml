@@ -87,8 +87,14 @@ jobs:
           git add data
           git diff --cached --quiet && exit 0
           git commit -m "scan: $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --autostash
-          git push
+          # 两次扫描偶尔会重叠(比如改了工作流触发的那次和接力那次),同时改 data/ 会冲突:
+          # 冲突时以本次(较新的)扫描为准,最多重试3次
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $(( i * 5 ))
+          done
+          echo "::error::扫描结果推送失败(重试3次)"; exit 1
 
   # 接力:等 55 分钟后触发下一次扫描。等待期间每 5 分钟做一次"公告盯梢"(cloud/watch.mjs):
   # 读 SEC 官方申报和新闻,发现季报逾期、审计师变更等情况立刻发邮件、写进 App 消息。
