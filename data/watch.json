@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T11:23:42.304Z",
+ "lastCheck": "2026-12-09T11:28:45.150Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 11.1
+     "hoursLeft": 11
     }
    ],
    "recent": [
