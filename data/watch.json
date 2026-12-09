@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T08:47:14.871Z",
+ "lastCheck": "2026-12-09T09:38:07.720Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 16
+   "n": 17
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 13.7
+     "hoursLeft": 12.9
     }
    ],
    "recent": [
@@ -119,9 +119,9 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5ZjVBUllBemNkQWV2ZXcyTmJ5WHppYjVENWJCc0htb1l4elUyWWIwb25NVk42SzZUal9UWmsxSjd1ZGZEdnE4UVMzWXo3QXlmVDJPYUViQjh5MzNHR1ZjUDFKanBKOXJzR1E?oc=5",
-   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
+   "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
+   "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
    "source": "TradingView"
   },
   {
