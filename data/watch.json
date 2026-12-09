@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T07:01:08.599Z",
+ "lastCheck": "2026-12-09T07:11:13.405Z",
  "sources": {
   "edgar:NVDA": {
    "ok": false,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 13
+   "n": 12
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -82,10 +82,10 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
-   "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
-   "source": "TradingView"
+   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - 富途牛牛",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
+   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
+   "source": "富途牛牛"
   },
   {
    "label": "英伟达审计师辞任/更换",
@@ -111,7 +111,8 @@
   "nvidia's late 10-q rattles investors and raises questions for portfolios",
   "five days to file: why nvidia's late 10-q is weighing on the stock",
   "nvidia aims to submit delayed quarterly filing by dec 9 even as some directors favour more time: report",
-  "etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif"
+  "etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif",
+  "nvidia missed the 10-q. the stock got the bill."
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -128,6 +129,7 @@
   "news:nvidia's late 10-q rattles investors and raises questions for portfolios",
   "news:five days to file: why nvidia's late 10-q is weighing on the stock",
   "news:nvidia aims to submit delayed quarterly filing by dec 9 even as some directors favour more time: report",
-  "news:etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif"
+  "news:etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif",
+  "news:nvidia missed the 10-q. the stock got the bill."
  ]
 }
