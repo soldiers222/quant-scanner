@@ -1,5 +1,20 @@
 [
  {
+  "id": "watch:2026-12-09T12:03:32.769Z",
+  "time": "2026-12-09T12:03:32.769Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:传闻:英伟达审计师辞任/更换",
+  "lines": [
+   "Futu Morning Brief | The market expects a 25-basis-point rate hike in December, with next year's forecasts and the wording of the statement taking center stage; NVIDIA is approaching the 10-Q filing deadline, and PwC is reportedly considering resigning as au - 富途牛牛",
+   "富途牛牛 · Tue, 08 Dec 2026 23:56:34 GMT",
+   "(标题本身是\"据报/考虑\"之类的说法,不是既成事实;以SEC申报为准)"
+  ],
+  "keys": [
+   "news:futu morning brief | the market expects a 25-basis-point rate hike in december, with next year's forecasts and the wordi"
+  ]
+ },
+ {
   "id": "watch:2026-12-09T11:23:42.305Z",
   "time": "2026-12-09T11:23:42.305Z",
   "src": "watch",

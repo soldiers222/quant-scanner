@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T11:28:45.150Z",
+ "lastCheck": "2026-12-09T12:03:32.768Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 16
+   "n": 18
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 31
+   "n": 32
   }
  },
  "status": {
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 11
+     "hoursLeft": 10.4
     }
    ],
    "recent": [
@@ -119,8 +119,15 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
+   "title": "Futu Morning Brief | The market expects a 25-basis-point rate hike in December, with next year's forecasts and the wording of the statement taking center stage; NVIDIA is approaching the 10-Q filing deadline, and PwC is reportedly considering resigning as au - 富途牛牛",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNEdvNDI2WC16TC1ETGNZVUQyeVZMQlowd0tXVGR0RTMtOTN5WkxCaWgxM05hU0dmMjl0dHBJU3QzSkljV1FPWkJ5ck9nQ3ZvVTJYeXlVUlR0TnAwa1VScl9hbFJzdC1YV1hYQXpGdjJZU0FPeWszdHU3WUVUX0czQ3BrRnllZjJsSFpCei1xYnd0SDZvZ2xIOFNKUTNLUQ?oc=5",
+   "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
+   "source": "富途牛牛"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
    "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5ZjVBUllBemNkQWV2ZXcyTmJ5WHppYjVENWJCc0htb1l4elUyWWIwb25NVk42SzZUal9UWmsxSjd1ZGZEdnE4UVMzWXo3QXlmVDJPYUViQjh5MzNHR1ZjUDFKanBKOXJzR1E?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9xeDZzamZrMjNQTmZveS14SnFHNmcxM21JclBqdFN1S19RdWJxYU9HMEtaSmpaUm1mVWFXdnV5YkdqM0lJLVMyQjF0VjRSZHhuWmxOSVo0OWdmMmxlcUsyUEt1aTJtRnRMdXc?oc=5",
    "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
    "source": "TradingView"
   },
@@ -137,13 +144,6 @@
    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbkNjSmJ4SWdZcjRGZ1pDUHgzOE5hRW1MTWx1ZWhSV05aR1VBZjNROTNNQVRMZjJPLUN6N2toQlRsbWJPRzlpOFEzMmEwS2p2RmE2dGhQTjd1aFJ3NGJLZl9jaHhaUlVNbzh4LWdjTlk0eXUzaC1nSUFLRnlXV0JxenhJOWdrNlk4YU00Yg?oc=5",
    "pub": "Wed, 09 Dec 2026 06:42:05 GMT",
    "source": "Sohu"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "富途早报| 市场料12月加息25个基点，明年预测与声明措辞成焦点；英伟达逼近10Q提交最后期限，普华永道被爆考虑辞任审计师；“大空头”伯里披露做空网安股龙头 - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb0tBTjZEbnVyZWZEYnJFZUFfMjIxaFBqUHhPLTZaX0RDb3pXM0ZfN05lVGZyUmRmT0FrYjl3VUVWZGVOUUhfb2dGVWI3SVAzcjFSWHh1Rmlsb01oRUZIVzVkeG9lRms3dUU1T2FRWW9FZmpyNkFIT0swTXhrSFJVRkZBb2owV2N3ZFRvSHdvU3paY0NSY0k2Tnp3?oc=5",
-   "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
-   "source": "富途牛牛"
   }
  ],
  "seen": [
@@ -228,7 +228,8 @@
   "nvidia stock faces heat before late 10-q filing",
   "英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期",
   "美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#",
-  "etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师"
+  "etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师",
+  "futu morning brief | the market expects a 25-basis-point rate hike in december, with next year's forecasts and the wordi"
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -251,6 +252,7 @@
   "news:英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期",
   "news:美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#",
   "NVDA:0001045810-26-000095",
-  "news:etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师"
+  "news:etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师",
+  "news:futu morning brief | the market expects a 25-basis-point rate hike in december, with next year's forecasts and the wordi"
  ]
 }
