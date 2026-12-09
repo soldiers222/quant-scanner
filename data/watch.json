@@ -1,0 +1,131 @@
+{
+ "lastCheck": "2026-12-09T06:59:28.369Z",
+ "sources": {
+  "edgar:NVDA": {
+   "ok": false,
+   "err": "HTTP 403"
+  },
+  "news:英伟达审计师辞任/更换": {
+   "ok": true,
+   "n": 13
+  },
+  "news:英伟达季报提交/逾期": {
+   "ok": true,
+   "n": 100
+  },
+  "news:英伟达交易所不合规/退市": {
+   "ok": true,
+   "n": 26
+  }
+ },
+ "status": {
+  "NVDA": {
+   "name": "英伟达"
+  }
+ },
+ "news": [
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "PwC reportedly weighs resigning as Nvidia’s auditor - Crypto Briefing",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE91VkhVQ19LejZqYlJoOWwxSnBMWE5rRmxubzR2aGk0c0d6SWM2Y1gzM1hPQ3VYTEtTVGdETC1LbWxsb0tCZHRKZFd6S0swMG05Wmd6VlhpdUJqOHNCODFzV3dLRmJKWE84ckQyOWhQUFpKSk1MWDVwOVBsdFUxY3M?oc=5",
+   "pub": "Tue, 08 Dec 2026 19:54:54 GMT",
+   "source": "Crypto Briefing"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "PwC reportedly weighs resigning as Nvidia’s auditor after control weaknesses disclosure - PrimeXBT",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc29UX3RabmpLaTFQWGVtT3cxWk5GU1did2RzVEU4Rk04bkszOWJoRzd0d1pONGVHTGQ1VHR5WlpwSW9NbExGUkxObjlzZDJsOHRQQWNjR0NnZThLczFvNGFMSmhmOHJiaXY3NEtfODV6ZkdOeHJoMkdLci01RlB6bXFyZ0ZFcjNuNHB0bFBvVm9RRDdzREMzYUdjSXc4dUtZYll2TjNfYjl5Ukk?oc=5",
+   "pub": "Tue, 08 Dec 2026 20:02:16 GMT",
+   "source": "PrimeXBT"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "Nvidia 10-Q Delay: Quarterly Report Late as Company Withdraws Reliance on PwC Controls Report - Tech Times",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPcTZfVU95a2VuRlFSWF92MHU3MGticnREbkJiNG55bXdrSFdVODhUMFh2UVUxTzg3cGZvTFFqY2VJNWh1UWplX3Bsdm1iZ2pWM3A1b19LOGpidWdOY0FDMlFaWi1fcENIcV9McUk4cmtPZGdCUmJTc0tQQmE4Um5PMmlWTU9mTDJsTjZFM2s1d1R6UENkTTRPbWw4TUNuT2VCTDN2V2pvWE5NMHZWVWswVC12NGUyTFRiR25LeHJTYmswcWVnNkJsT3FWZDlHLWpfcHZvOWxmbTU?oc=5",
+   "pub": "Mon, 07 Dec 2026 10:43:53 GMT",
+   "source": "Tech Times"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "Nvidia Withdraws PwC Reliance as Two Brokerages Cut Targets and Senator Urges China Chip Halt - ad-hoc-news.de",
+   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQNnRJWWViby1XRlY4OXpheUNaWlJvdWFjT3hMc3ZWSmtJaldDcWRrZEJDYU1DUGhQZUhVaV8wX2hqeng2Vm9PSC02OWxwRXJuOHZaZG1rODhLeG5odDlBRzh0WGdFMVFCSV9pRXNKdzk2cVpMNTBxVkVkNmZnUHIyaTktODN1ZW50LXVQOWFDNTNiV2tYU3ZHMzlDYmR6a0tKS3R5Tkp2ZVV1NnZWYjRtQ2lPX2tScXlUNVpCek9ubGdVXzVEVmhkWjc2ZTFDQl9WalpwV29kSmFpcjlnRDdVVnk0Q01jYmhuaTZJR0V5SHJCUjZTZmRQWg?oc=5",
+   "pub": "Mon, 07 Dec 2026 16:33:22 GMT",
+   "source": "ad-hoc-news.de"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "PwC reportedly weighs resigning as Nvidia’s auditor - Crypto Briefing",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE91VkhVQ19LejZqYlJoOWwxSnBMWE5rRmxubzR2aGk0c0d6SWM2Y1gzM1hPQ3VYTEtTVGdETC1LbWxsb0tCZHRKZFd6S0swMG05Wmd6VlhpdUJqOHNCODFzV3dLRmJKWE84ckQyOWhQUFpKSk1MWDVwOVBsdFUxY3M?oc=5",
+   "pub": "Tue, 08 Dec 2026 19:54:54 GMT",
+   "source": "Crypto Briefing"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "PwC reportedly weighs resigning as Nvidia’s auditor after control weaknesses disclosure - PrimeXBT",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc29UX3RabmpLaTFQWGVtT3cxWk5GU1did2RzVEU4Rk04bkszOWJoRzd0d1pONGVHTGQ1VHR5WlpwSW9NbExGUkxObjlzZDJsOHRQQWNjR0NnZThLczFvNGFMSmhmOHJiaXY3NEtfODV6ZkdOeHJoMkdLci01RlB6bXFyZ0ZFcjNuNHB0bFBvVm9RRDdzREMzYUdjSXc4dUtZYll2TjNfYjl5Ukk?oc=5",
+   "pub": "Tue, 08 Dec 2026 20:02:16 GMT",
+   "source": "PrimeXBT"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
+   "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
+   "source": "TradingView"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "ETF异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经 - 英为财情 Investing.com",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rekZMN2NSRGtGZzJWX0l0WlRmLWNoQnc3QVNGMF81WFlHcExVeHZzeGJ1RmR5bnkxVmJtbDgyRnhzdzNsdWZ3eDBzY0Vic0Q0Rm5xcFZoVnMyRUxIX2N6S2h0UGRlbE05Ty1Ed25tTlc?oc=5",
+   "pub": "Wed, 09 Dec 2026 03:30:00 GMT",
+   "source": "英为财情 Investing.com"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - 富途牛牛",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
+   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
+   "source": "富途牛牛"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "富途早报| 市场料12月加息25个基点，明年预测与声明措辞成焦点；英伟达逼近10Q提交最后期限，普华永道被爆考虑辞任审计师；“大空头”伯里披露做空网安股龙头 - 富途牛牛",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb0tBTjZEbnVyZWZEYnJFZUFfMjIxaFBqUHhPLTZaX0RDb3pXM0ZfN05lVGZyUmRmT0FrYjl3VUVWZGVOUUhfb2dGVWI3SVAzcjFSWHh1Rmlsb01oRUZIVzVkeG9lRms3dUU1T2FRWW9FZmpyNkFIT0swTXhrSFJVRkZBb2owV2N3ZFRvSHdvU3paY0NSY0k2Tnp3?oc=5",
+   "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
+   "source": "富途牛牛"
+  }
+ ],
+ "seen": [],
+ "newsSeen": [
+  "pwc reportedly weighs resigning as nvidia’s auditor",
+  "pwc reportedly weighs resigning as nvidia’s auditor after control weaknesses disclosure",
+  "nvidia 10-q delay: quarterly report late as company withdraws reliance on pwc controls report",
+  "nvidia withdraws pwc reliance as two brokerages cut targets and senator urges china chip halt - ad-hoc-news.de",
+  "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师",
+  "etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经",
+  "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年",
+  "富途早报| 市场料12月加息25个基点，明年预测与声明措辞成焦点；英伟达逼近10q提交最后期限，普华永道被爆考虑辞任审计师；“大空头”伯里披露做空网安股龙头",
+  "nvidia just missed its 10-q deadline. here's what i'm doing with the stock",
+  "some nvidia directors want more time to submit delayed 10-q, semafor reports",
+  "nvidia missed the 10-q. the stock got the bill. - talkmarkets",
+  "nvidia's late 10-q rattles investors and raises questions for portfolios",
+  "five days to file: why nvidia's late 10-q is weighing on the stock",
+  "nvidia aims to submit delayed quarterly filing by dec 9 even as some directors favour more time: report"
+ ],
+ "alerted": [
+  "news:pwc reportedly weighs resigning as nvidia’s auditor",
+  "news:pwc reportedly weighs resigning as nvidia’s auditor after control weaknesses disclosure",
+  "news:nvidia 10-q delay: quarterly report late as company withdraws reliance on pwc controls report",
+  "news:nvidia withdraws pwc reliance as two brokerages cut targets and senator urges china chip halt - ad-hoc-news.de",
+  "news:美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师",
+  "news:etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经",
+  "news:普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年",
+  "news:富途早报| 市场料12月加息25个基点，明年预测与声明措辞成焦点；英伟达逼近10q提交最后期限，普华永道被爆考虑辞任审计师；“大空头”伯里披露做空网安股龙头",
+  "news:nvidia just missed its 10-q deadline. here's what i'm doing with the stock",
+  "news:some nvidia directors want more time to submit delayed 10-q, semafor reports",
+  "news:nvidia missed the 10-q. the stock got the bill. - talkmarkets",
+  "news:nvidia's late 10-q rattles investors and raises questions for portfolios",
+  "news:five days to file: why nvidia's late 10-q is weighing on the stock",
+  "news:nvidia aims to submit delayed quarterly filing by dec 9 even as some directors favour more time: report"
+ ]
+}
