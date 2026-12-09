@@ -1,5 +1,20 @@
 [
  {
+  "id": "watch:2026-12-09T23:45:38.125Z",
+  "time": "2026-12-09T23:45:38.125Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:新闻线索:英伟达季报提交/逾期",
+  "lines": [
+   "Nvidia filed its 10-Q quarterly report after missing the initial deadline - Oninvest",
+   "Oninvest · Wed, 09 Dec 2026 21:54:36 GMT",
+   "(新闻,未经官方文件确认;以SEC申报为准)"
+  ],
+  "keys": [
+   "news:nvidia filed its 10-q quarterly report after missing the initial deadline"
+  ]
+ },
+ {
   "id": "watch:2026-12-09T22:50:24.275Z",
   "time": "2026-12-09T22:50:24.275Z",
   "src": "watch",
