@@ -1,27 +1,27 @@
 {
- "time": "2026-12-09T07:09:38.049Z",
+ "time": "2026-12-09T07:21:06.481Z",
  "ok": true,
  "exitCode": 0,
  "scan": {
   "version": "6.2",
-  "time": "2026-12-09T07:09:35.902Z",
+  "time": "2026-12-09T07:21:04.147Z",
   "regime": "震荡",
   "pool": 250,
-  "covered": 215,
+  "covered": 216,
   "dropped": {
-   "stock": 33,
+   "stock": 32,
    "bad": 2,
    "dup": 0
   },
   "btc": {
    "s": "BTC",
    "id": "bitcoin",
-   "p": 47756,
-   "mc": 960582603372,
+   "p": 48130,
+   "mc": 968609237161,
    "warn": [],
    "c1h": 0.1228,
    "mvSrc": "cg",
-   "c24": 0.46004,
+   "c24": 1.54434,
    "c7": -20.4608,
    "c30": -36.021,
    "rsi": 56
@@ -32,13 +32,13 @@
    "monetaryTight": true
   },
   "srr": [],
-  "longs": 159,
-  "avoid": 24,
-  "shorts": 22,
+  "longs": 158,
+  "avoid": 22,
+  "shorts": 23,
   "alerts": []
  },
  "derivs": {
-  "time": "2026-12-09T07:09:33.171Z",
+  "time": "2026-12-09T07:21:02.756Z",
   "sources": {
    "bybit": {
     "ok": false,
@@ -73,79 +73,130 @@
    }
   },
   "lsFrom": "okx",
-  "coins": 215,
+  "coins": 214,
   "majors": {
    "BTC": {
-    "fr": 0.0000560913815959,
-    "oi": 3681276208,
-    "px": 48395.55,
-    "dOi24": -3,
-    "dOi1": 1.3,
-    "ls": 1.73
+    "fr": 0.00005532113670825,
+    "oi": 3670187677,
+    "px": 48277.1,
+    "dOi24": -3.3,
+    "dOi1": 1,
+    "ls": 1.83
    },
    "ETH": {
-    "fr": -0.00007392016155745,
-    "oi": 2039940845,
-    "px": 1440.51,
-    "dOi24": -0.5,
+    "fr": -0.000049905764862450005,
+    "oi": 2040612194,
+    "px": 1435.21,
+    "dOi24": -0.4,
     "dOi1": 0.7,
-    "ls": 2.98
+    "ls": 3.16
    },
    "SOL": {
-    "fr": 0.000011911710763700002,
-    "oi": 408586369,
-    "px": 60.5855,
-    "dOi24": -1.2,
-    "dOi1": 1.4,
-    "ls": 3.04
+    "fr": 0.0000066872841915,
+    "oi": 409030102,
+    "px": 60.381,
+    "dOi24": -1.1,
+    "dOi1": 1.5,
+    "ls": 3.09
    },
    "BNB": {
-    "fr": 0.000013291388301650001,
-    "oi": 46056680,
-    "px": 451.69,
-    "dOi24": 1.9,
-    "dOi1": 1.1,
+    "fr": -0.0000115023968657,
+    "oi": 45831315,
+    "px": 450.62,
+    "dOi24": 1.4,
+    "dOi1": 0.6,
     "ls": 1.58
    },
    "XRP": {
-    "fr": -0.00005681610663825,
-    "oi": 123625988,
-    "px": 0.797975,
-    "dOi24": 3.7,
-    "dOi1": 1.7,
-    "ls": 2.39
+    "fr": -0.000050737452577099995,
+    "oi": 123209954,
+    "px": 0.7973250000000001,
+    "dOi24": 3.4,
+    "dOi1": 1.3,
+    "ls": 2.43
    }
   }
  },
  "ledger": {
-  "entries": 6718,
+  "entries": 6720,
   "init": 274,
   "since": "2026-11-16T09:59:34.351Z",
-  "pending": 4015
+  "pending": 4017
  },
  "watch": {
-  "lastCheck": "2026-12-09T07:09:38.040Z",
+  "lastCheck": "2026-12-09T07:21:06.471Z",
   "sources": {
    "edgar:NVDA": {
-    "ok": false,
-    "err": "HTTP 403"
+    "ok": true,
+    "n": 60
    },
    "news:英伟达审计师辞任/更换": {
     "ok": true,
-    "n": 14
+    "n": 13
    },
    "news:英伟达季报提交/逾期": {
-    "ok": false,
-    "err": "HTTP 429"
+    "ok": true,
+    "n": 100
    },
    "news:英伟达交易所不合规/退市": {
-    "ok": true,
-    "n": 26
+    "ok": false,
+    "err": "HTTP 429"
    }
   },
   "status": {
    "NVDA": {
-    "name": "英伟达"
+    "name": "英伟达",
+    "expect": [
+     {
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "note": "三季度季报(10-Q)",
+      "deadline": "2026-12-09T22:30:00Z",
+      "filed": false,
+      "hoursLeft": 15.1
+     }
+    ],
+    "recent": [
+     {
+      "form": "144",
+      "filed": "2026-12-07",
+      "items": [],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000192109426001293/xsl144X01/primary_doc.xml"
+     },
+     {
+      "form": "NT 10-Q",
+      "filed": "2026-12-04",
+      "items": [],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+     },
+     {
+      "form": "4",
+      "filed": "2026-12-04",
+      "items": [],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000119764726000015/xslF345X06/wk-form4_1796419973.xml"
+     },
+     {
+      "form": "3",
+      "filed": "2026-12-02",
+      "items": [],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000119764926000015/xslF345X06/wk-form3_1796262602.xml"
+     },
+     {
+      "form": "4",
+      "filed": "2026-11-23",
+      "items": [],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml"
+     },
+     {
+      "form": "8-K",
+      "filed": "2026-11-23",
+      "items": [
+       "5.02",
+       "9.01"
+      ],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
+     }
+    ]
    }
   },
   "news": [
@@ -172,34 +223,6 @@
    },
    {
     "label": "英伟达审计师辞任/更换",
-    "title": "PwC reportedly weighs resigning as Nvidia’s auditor - Crypto Briefing",
-    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE91VkhVQ19LejZqYlJoOWwxSnBMWE5rRmxubzR2aGk0c0d6SWM2Y1gzM1hPQ3VYTEtTVGdETC1LbWxsb0tCZHRKZFd6S0swMG05Wmd6VlhpdUJqOHNCODFzV3dLRmJKWE84ckQyOWhQUFpKSk1MWDVwOVBsdFUxY3M?oc=5",
-    "pub": "Tue, 08 Dec 2026 19:54:54 GMT",
-    "source": "Crypto Briefing"
-   },
-   {
-    "label": "英伟达审计师辞任/更换",
-    "title": "PwC reportedly weighs resigning as Nvidia’s auditor after control weaknesses disclosure - PrimeXBT",
-    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc29UX3RabmpLaTFQWGVtT3cxWk5GU1did2RzVEU4Rk04bkszOWJoRzd0d1pONGVHTGQ1VHR5WlpwSW9NbExGUkxObjlzZDJsOHRQQWNjR0NnZThLczFvNGFMSmhmOHJiaXY3NEtfODV6ZkdOeHJoMkdLci01RlB6bXFyZ0ZFcjNuNHB0bFBvVm9RRDdzREMzYUdjSXc4dUtZYll2TjNfYjl5Ukk?oc=5",
-    "pub": "Tue, 08 Dec 2026 20:02:16 GMT",
-    "source": "PrimeXBT"
-   },
-   {
-    "label": "英伟达审计师辞任/更换",
-    "title": "ETF Movement | CSOP 2x Short NVIDIA (07388) surges over 9% in early trading as NVIDIA's internal control crisis intensifies; PwC may resign as auditor - 富途牛牛",
-    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUXRhd2o5ZnlIaE5MVkgxMXJJZUpRM3VHbDMtSG0tdHphMGFVMXFXcHhVZkdfcGJsN3BiX1F2czhMb0Z0ZGptdF9jQ3J0Yjc4ZlJkT2ZXQXNSV3YyUnlVaWtoNWh5d2VFal9Lc1V5TWMwNHNua2pSNEN1bEtFdHdURVg1SWluU3YxalpRY2JkWjRwdHJ6QzRxSmpXY0Y?oc=5",
-    "pub": "Wed, 09 Dec 2026 03:40:35 GMT",
-    "source": "富途牛牛"
-   },
-   {
-    "label": "英伟达审计师辞任/更换",
-    "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
-    "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
-    "source": "TradingView"
-   },
-   {
-    "label": "英伟达审计师辞任/更换",
     "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - 富途牛牛",
     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
     "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
@@ -214,23 +237,52 @@
    },
    {
     "label": "英伟达审计师辞任/更换",
+    "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1jcUdzWW5keEc2aklGU3k0LU54Slp2elMxeTdZR1BmZnZvU3ltSkk4ejh6b3gtTXR5M0V1eUhBbVBDdElrWFBSOWluTE5ESjJ5bzlIOHVTdWVJYlQxSFF3RDRXWi05SzF3SVpv?oc=5",
+    "pub": "Wed, 09 Dec 2026 02:35:00 GMT",
+    "source": "TradingView"
+   },
+   {
+    "label": "英伟达审计师辞任/更换",
+    "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBhUXo0eW1OZl9Ja24zQ21NOXB5eUJKR2QzRmtRazZLMDkwYjZpaFRiNEh2SFFDLUJLNEdCZGtrWEFyQkhqb2QzQ1NmZk9aZEcwWG4yUWJlRlpTejRvWmp4OXl1Yl90WFhVVk5F?oc=5",
+    "pub": "Wed, 09 Dec 2026 03:53:00 GMT",
+    "source": "TradingView"
+   },
+   {
+    "label": "英伟达审计师辞任/更换",
     "title": "富途早报| 市场料12月加息25个基点，明年预测与声明措辞成焦点；英伟达逼近10Q提交最后期限，普华永道被爆考虑辞任审计师；“大空头”伯里披露做空网安股龙头 - 富途牛牛",
     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb0tBTjZEbnVyZWZEYnJFZUFfMjIxaFBqUHhPLTZaX0RDb3pXM0ZfN05lVGZyUmRmT0FrYjl3VUVWZGVOUUhfb2dGVWI3SVAzcjFSWHh1Rmlsb01oRUZIVzVkeG9lRms3dUU1T2FRWW9FZmpyNkFIT0swTXhrSFJVRkZBb2owV2N3ZFRvSHdvU3paY0NSY0k2Tnp3?oc=5",
     "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
     "source": "富途牛牛"
+   },
+   {
+    "label": "英伟达季报提交/逾期",
+    "title": "Nvidia Just Missed Its 10-Q Deadline. Here's What I'm Doing With the Stock - The Motley Fool",
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOS09wa2c3Qkp4eFFpREFNV3ZWX2tvMXQ4aXdnMjVVZDc4Y01VWXRkUXVxVW5IT3g2RlFBcS1XQ2tLZmZodVV1d2pOTmpUVHZ4cUQ3TUZaQlFkaXpFNzd5NU9MSU1EeWlDSVpNTkhPdUJlNElvUzV0R1FYMlF5bVl2UWE3bEM0cmdQSWRrZDNVTnV0bFJoMFZWVEpWalEyTFZsa0FMdVBxanpqbE12eF96bTYzbzFXdGM?oc=5",
+    "pub": "Mon, 07 Dec 2026 16:56:55 GMT",
+    "source": "The Motley Fool"
+   },
+   {
+    "label": "英伟达季报提交/逾期",
+    "title": "Nvidia Missed The 10-Q. The Stock Got The Bill. - TalkMarkets - Howl.Link",
+    "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBDOVJxZFlZNm15NldheUpETTlOY21rT29rTzV3MW9ISGlva3NiVVhQVXFmMnZ4NmFuNURr?oc=5",
+    "pub": "Tue, 08 Dec 2026 18:50:00 GMT",
+    "source": "Howl.Link"
    }
   ],
   "log": [
-   "[2026-12-09T07:09:38.040Z] 盯梢检查:0 条新提醒 | edgar:NVDA:HTTP 403 news:英伟达审计师辞任/更换:ok news:英伟达季报提交/逾期:HTTP 429 news:英伟达交易所不合规/退市:ok"
+   "[2026-12-09T07:21:06.471Z] 盯梢检查:4 条新提醒 | edgar:NVDA:ok news:英伟达审计师辞任/更换:ok news:英伟达季报提交/逾期:ok news:英伟达交易所不合规/退市:HTTP 429",
+   "[DRY RUN] 盯梢提醒未发信:🔔 盯梢:英伟达:提交了延期通知 NT 10-Q 等4条"
   ]
  },
- "emailSubject": "QUANT 测试｜BTC $47,756 (24h +0.5%)｜震荡｜总闸关｜SRR 0",
+ "emailSubject": "QUANT 测试｜BTC $48,130 (24h +1.5%)｜震荡｜总闸关｜SRR 0",
  "log": [
-  "衍生品:215 个币,来源 okx+hl,多空比来源 okx",
-  "扫描完成(Top250):震荡 · BTC $47,756 · 覆盖215 · SRR 0 · 多头159 · 回避/偏空46",
+  "衍生品:214 个币,来源 okx+hl,多空比来源 okx",
+  "扫描完成(Top250):震荡 · BTC $48,130 · 覆盖216 · SRR 0 · 多头158 · 回避/偏空45",
   "提醒:0条新触发 / 4条处于触发状态;简报时段:未到;发邮件",
-  "账本:新记 3 条,回填 37 条,累计 6718 条",
-  "[DRY RUN] 未发信。主题:QUANT 测试｜BTC $47,756 (24h +0.5%)｜震荡｜总闸关｜SRR 0",
+  "账本:新记 5 条,回填 37 条,累计 6720 条",
+  "[DRY RUN] 未发信。主题:QUANT 测试｜BTC $48,130 (24h +1.5%)｜震荡｜总闸关｜SRR 0",
   "          邮件已写入 out/email.html"
  ]
 }
