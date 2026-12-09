@@ -92,7 +92,7 @@
         "all": [
           "nvidia",
           "10-q|quarterly report|quarterly filing",
-          "files|filed|submit|miss|late|deadline passes|fails"
+          "\\bfiles\\b|\\bfiled\\b|submits|submitted|misses|missed|deadline pass|fails to file"
         ]
       },
       {
