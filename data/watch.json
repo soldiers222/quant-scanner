@@ -1,13 +1,13 @@
 {
- "lastCheck": "2026-12-09T07:51:28.120Z",
+ "lastCheck": "2026-12-09T08:47:14.871Z",
  "sources": {
   "edgar:NVDA": {
-   "ok": false,
-   "err": "HTTP 403"
+   "ok": true,
+   "n": 60
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 15
+   "n": 16
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -15,12 +15,63 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 27
+   "n": 28
   }
  },
  "status": {
   "NVDA": {
-   "name": "英伟达"
+   "name": "英伟达",
+   "expect": [
+    {
+     "form": "10-Q",
+     "period": "2026-10-25",
+     "note": "三季度季报(10-Q)",
+     "deadline": "2026-12-09T22:30:00Z",
+     "filed": false,
+     "hoursLeft": 13.7
+    }
+   ],
+   "recent": [
+    {
+     "form": "144",
+     "filed": "2026-12-07",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000192109426001293/xsl144X01/primary_doc.xml"
+    },
+    {
+     "form": "NT 10-Q",
+     "filed": "2026-12-04",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    },
+    {
+     "form": "4",
+     "filed": "2026-12-04",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000119764726000015/xslF345X06/wk-form4_1796419973.xml"
+    },
+    {
+     "form": "3",
+     "filed": "2026-12-02",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000119764926000015/xslF345X06/wk-form3_1796262602.xml"
+    },
+    {
+     "form": "4",
+     "filed": "2026-11-23",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-23",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
+    }
+   ]
   }
  },
  "news": [
@@ -40,24 +91,10 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "Nvidia 10-Q Delay: Quarterly Report Late as Company Withdraws Reliance on PwC Controls Report - Tech Times",
-   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPcTZfVU95a2VuRlFSWF92MHU3MGticnREbkJiNG55bXdrSFdVODhUMFh2UVUxTzg3cGZvTFFqY2VJNWh1UWplX3Bsdm1iZ2pWM3A1b19LOGpidWdOY0FDMlFaWi1fcENIcV9McUk4cmtPZGdCUmJTc0tQQmE4Um5PMmlWTU9mTDJsTjZFM2s1d1R6UENkTTRPbWw4TUNuT2VCTDN2V2pvWE5NMHZWVWswVC12NGUyTFRiR25LeHJTYmswcWVnNkJsT3FWZDlHLWpfcHZvOWxmbTU?oc=5",
-   "pub": "Mon, 07 Dec 2026 10:43:53 GMT",
-   "source": "Tech Times"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
    "title": "ETF Movement | CSOP 2x Short NVIDIA (07388) surges over 9% in early trading as NVIDIA's internal control crisis intensifies; PwC may resign as auditor - 富途牛牛",
    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUXRhd2o5ZnlIaE5MVkgxMXJJZUpRM3VHbDMtSG0tdHphMGFVMXFXcHhVZkdfcGJsN3BiX1F2czhMb0Z0ZGptdF9jQ3J0Yjc4ZlJkT2ZXQXNSV3YyUnlVaWtoNWh5d2VFal9Lc1V5TWMwNHNua2pSNEN1bEtFdHdURVg1SWluU3YxalpRY2JkWjRwdHJ6QzRxSmpXY0Y?oc=5",
    "pub": "Wed, 09 Dec 2026 03:40:35 GMT",
    "source": "富途牛牛"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "Nvidia Withdraws PwC Reliance as Two Brokerages Cut Targets and Senator Urges China Chip Halt - ad-hoc-news.de",
-   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQNnRJWWViby1XRlY4OXpheUNaWlJvdWFjT3hMc3ZWSmtJaldDcWRrZEJDYU1DUGhQZUhVaV8wX2hqeng2Vm9PSC02OWxwRXJuOHZaZG1rODhLeG5odDlBRzh0WGdFMVFCSV9pRXNKdzk2cVpMNTBxVkVkNmZnUHIyaTktODN1ZW50LXVQOWFDNTNiV2tYU3ZHMzlDYmR6a0tKS3R5Tkp2ZVV1NnZWYjRtQ2lPX2tScXlUNVpCek9ubGdVXzVEVmhkWjc2ZTFDQl9WalpwV29kSmFpcjlnRDdVVnk0Q01jYmhuaTZJR0V5SHJCUjZTZmRQWg?oc=5",
-   "pub": "Mon, 07 Dec 2026 16:33:22 GMT",
-   "source": "ad-hoc-news.de"
   },
   {
    "label": "英伟达审计师辞任/更换",
@@ -82,20 +119,95 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期 - 驱动之家",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBXODhZbGZqOTBEWEJCRWdqakNJOHpGcHI1cVFLNHR6c1dQejV5LXBFTk82S2FrQnZMbTFNeExwQzRVSWhpaFJfVlQySERoTVJNbnZvUG9jODc?oc=5",
-   "pub": "Wed, 09 Dec 2026 07:31:00 GMT",
-   "source": "驱动之家"
+   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5ZjVBUllBemNkQWV2ZXcyTmJ5WHppYjVENWJCc0htb1l4elUyWWIwb25NVk42SzZUal9UWmsxSjd1ZGZEdnE4UVMzWXo3QXlmVDJPYUViQjh5MzNHR1ZjUDFKanBKOXJzR1E?oc=5",
+   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
+   "source": "TradingView"
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
-   "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
-   "source": "TradingView"
+   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - 富途牛牛",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
+   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
+   "source": "富途牛牛"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "ETF异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经 - 英为财情 Investing.com",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rekZMN2NSRGtGZzJWX0l0WlRmLWNoQnc3QVNGMF81WFlHcExVeHZzeGJ1RmR5bnkxVmJtbDgyRnhzdzNsdWZ3eDBzY0Vic0Q0Rm5xcFZoVnMyRUxIX2N6S2h0UGRlbE05Ty1Ed25tTlc?oc=5",
+   "pub": "Wed, 09 Dec 2026 03:30:00 GMT",
+   "source": "英为财情 Investing.com"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动# - Sohu",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbkNjSmJ4SWdZcjRGZ1pDUHgzOE5hRW1MTWx1ZWhSV05aR1VBZjNROTNNQVRMZjJPLUN6N2toQlRsbWJPRzlpOFEzMmEwS2p2RmE2dGhQTjd1aFJ3NGJLZl9jaHhaUlVNbzh4LWdjTlk0eXUzaC1nSUFLRnlXV0JxenhJOWdrNlk4YU00Yg?oc=5",
+   "pub": "Wed, 09 Dec 2026 06:42:05 GMT",
+   "source": "Sohu"
   }
  ],
- "seen": [],
+ "seen": [
+  "0001921094-26-001293",
+  "0001045810-26-000095",
+  "0001197647-26-000015",
+  "0001197649-26-000015",
+  "0001696841-26-000016",
+  "0001045810-26-000090",
+  "0001921094-26-001223",
+  "0001045810-26-000088",
+  "0001045810-26-000084",
+  "0001045810-26-000082",
+  "0001197647-26-000013",
+  "0002152188-26-000007",
+  "0001197647-26-000011",
+  "0001696841-26-000014",
+  "0001199039-26-000016",
+  "0001921094-26-001040",
+  "0001243821-26-000007",
+  "0001283854-26-000010",
+  "0001696841-26-000012",
+  "0001588670-26-000014",
+  "0001197649-26-000012",
+  "0001958244-26-000615",
+  "0002152188-26-000005",
+  "0001199039-26-000014",
+  "0001197647-26-000009",
+  "0002152188-26-000003",
+  "0001045810-26-000078",
+  "0001199039-26-000012",
+  "0001696841-26-000010",
+  "0001628280-26-060177",
+  "0001104659-26-103913",
+  "0001921094-26-000969",
+  "0001045810-26-000075",
+  "0001045810-26-000073",
+  "0001347842-26-000015",
+  "0001045810-26-000069",
+  "0001045810-26-000065",
+  "0001310264-26-000008",
+  "0001197647-26-000007",
+  "0001045810-26-000062",
+  "0001310264-26-000002",
+  "0001197647-26-000005",
+  "0001045810-26-000060",
+  "0001045810-26-000056",
+  "0001199039-26-000009",
+  "0001725292-26-000004",
+  "0001197652-26-000007",
+  "0001768670-26-000004",
+  "0001284116-26-000004",
+  "0001197650-26-000002",
+  "0001219888-26-000002",
+  "0001818224-26-000006",
+  "0001197647-26-000003",
+  "0001199039-26-000007",
+  "0001696841-26-000008",
+  "0001283854-26-000008",
+  "0001588670-26-000012",
+  "0001347842-26-000013",
+  "0001197649-26-000010",
+  "0001950047-26-006396"
+ ],
  "newsSeen": [
   "pwc reportedly weighs resigning as nvidia’s auditor",
   "pwc reportedly weighs resigning as nvidia’s auditor after control weaknesses disclosure",
@@ -136,6 +248,7 @@
   "news:nvidia missed the 10-q. the stock got the bill.",
   "news:nvidia stock faces heat before late 10-q filing",
   "news:英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期",
-  "news:美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#"
+  "news:美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#",
+  "NVDA:0001045810-26-000095"
  ]
 }
