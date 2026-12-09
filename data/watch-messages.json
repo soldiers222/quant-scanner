@@ -1,5 +1,40 @@
 [
  {
+  "id": "watch:2026-12-09T22:10:33.691Z",
+  "time": "2026-12-09T22:10:33.691Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:新闻线索:英伟达季报提交/逾期 等8条",
+  "lines": [
+   "新闻线索:英伟达季报提交/逾期",
+   "Reuters withdraws its report that Nvidia has filed its quarterly 10-Q report with the US Securities and Exchange Commission - marketscreener.com",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files delayed 10-Q revealing 'multiple securities lawsuits' to Megaspeed, Jensen Huang's salary falls to $1 - Yahoo Finance",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia Files Delayed 10-Q, Discloses Government Probes - The Defiant",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia Files Delayed 10-Q After Missing Deadline Over Internal Control Weaknesses - PrimeXBT",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files delayed quarterly report as governance, China chip scrutiny mounts - The Mighty 790 KFGO",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia Files Latest 10-Q Quarterly Report; Shares Rise After Hours - www.marketscreener.com",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files delayed 10-Q; CEO Jensen Huang’s base salary reduced to $1 By Investing.com - Investing.com South Africa",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files delayed quarterly report, discloses internal control weaknesses - Crypto Briefing"
+  ],
+  "keys": [
+   "news:reuters withdraws its report that nvidia has filed its quarterly 10-q report with the us securities and exchange commiss",
+   "news:nvidia files delayed 10-q revealing 'multiple securities lawsuits' to megaspeed, jensen huang's salary falls to $1",
+   "news:nvidia files delayed 10-q, discloses government probes",
+   "news:nvidia files delayed 10-q after missing deadline over internal control weaknesses",
+   "news:nvidia files delayed quarterly report as governance, china chip scrutiny mounts",
+   "news:nvidia files latest 10-q quarterly report; shares rise after hours",
+   "news:nvidia files delayed 10-q; ceo jensen huang’s base salary reduced to $1 by investing.com",
+   "news:nvidia files delayed quarterly report, discloses internal control weaknesses"
+  ]
+ },
+ {
   "id": "watch:2026-12-09T21:55:13.492Z",
   "time": "2026-12-09T21:55:13.492Z",
   "src": "watch",
