@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T13:19:08.576Z",
+ "lastCheck": "2026-12-09T13:23:25.313Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 19
+   "n": 21
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 32
+   "n": 34
   }
  },
  "status": {
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 9.2
+     "hoursLeft": 9.1
     }
    ],
    "recent": [
@@ -133,17 +133,17 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "ETF异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师 - 凤凰网",
-   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UV0NxcXc1dDVieU5KTHVjUXNXTng1aUdtbDhpeXNieU1nMmdfNG96R01adnRsckxNdXd4UWQzaFR6SE5fWnIybnJlWTE?oc=5",
-   "pub": "Wed, 09 Dec 2026 03:30:41 GMT",
-   "source": "凤凰网"
+   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5ZjVBUllBemNkQWV2ZXcyTmJ5WHppYjVENWJCc0htb1l4elUyWWIwb25NVk42SzZUal9UWmsxSjd1ZGZEdnE4UVMzWXo3QXlmVDJPYUViQjh5MzNHR1ZjUDFKanBKOXJzR1E?oc=5",
+   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
+   "source": "TradingView"
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1jcUdzWW5keEc2aklGU3k0LU54Slp2elMxeTdZR1BmZnZvU3ltSkk4ejh6b3gtTXR5M0V1eUhBbVBDdElrWFBSOWluTE5ESjJ5bzlIOHVTdWVJYlQxSFF3RDRXWi05SzF3SVpv?oc=5",
-   "pub": "Wed, 09 Dec 2026 02:35:00 GMT",
-   "source": "TradingView"
+   "title": "美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应冷淡 ｜#美股资讯# #英伟达# #市场信号# - Sohu",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbGlkOFA4cDY0YmVFY1ZfeEdocE9oLUZFbFc5REdFTmc2SkVVMkpUeWdlcEM1SXZKZGxCZUtEeHFQbGhfVks0bUNTTDVjWUJJM0lad0I0bVg2Njl4TUpSZUE4eXE5TkF2VGk5UHRYMTFqRUNGNUpvXzNqUWZZNGxKS1JVSmdwTHRJZHgwQw?oc=5",
+   "pub": "Wed, 09 Dec 2026 12:34:05 GMT",
+   "source": "Sohu"
   }
  ],
  "seen": [
@@ -229,7 +229,8 @@
   "英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期",
   "美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#",
   "etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师",
-  "futu morning brief | the market expects a 25-basis-point rate hike in december, with next year's forecasts and the wordi"
+  "futu morning brief | the market expects a 25-basis-point rate hike in december, with next year's forecasts and the wordi",
+  "美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应冷淡 ｜#美股资讯# #英伟达# #市场信号#"
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -253,6 +254,7 @@
   "news:美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#",
   "NVDA:0001045810-26-000095",
   "news:etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师",
-  "news:futu morning brief | the market expects a 25-basis-point rate hike in december, with next year's forecasts and the wordi"
+  "news:futu morning brief | the market expects a 25-basis-point rate hike in december, with next year's forecasts and the wordi",
+  "news:美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应冷淡 ｜#美股资讯# #英伟达# #市场信号#"
  ]
 }
