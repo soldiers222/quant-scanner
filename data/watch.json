@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T09:38:07.720Z",
+ "lastCheck": "2026-12-09T10:33:34.592Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 28
+   "n": 30
   }
  },
  "status": {
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 12.9
+     "hoursLeft": 11.9
     }
    ],
    "recent": [
@@ -119,17 +119,10 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
-   "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
-   "source": "TradingView"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
+   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5ZjVBUllBemNkQWV2ZXcyTmJ5WHppYjVENWJCc0htb1l4elUyWWIwb25NVk42SzZUal9UWmsxSjd1ZGZEdnE4UVMzWXo3QXlmVDJPYUViQjh5MzNHR1ZjUDFKanBKOXJzR1E?oc=5",
    "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
-   "source": "富途牛牛"
+   "source": "TradingView"
   },
   {
    "label": "英伟达审计师辞任/更换",
@@ -144,6 +137,13 @@
    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbkNjSmJ4SWdZcjRGZ1pDUHgzOE5hRW1MTWx1ZWhSV05aR1VBZjNROTNNQVRMZjJPLUN6N2toQlRsbWJPRzlpOFEzMmEwS2p2RmE2dGhQTjd1aFJ3NGJLZl9jaHhaUlVNbzh4LWdjTlk0eXUzaC1nSUFLRnlXV0JxenhJOWdrNlk4YU00Yg?oc=5",
    "pub": "Wed, 09 Dec 2026 06:42:05 GMT",
    "source": "Sohu"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
+   "title": "富途早报| 市场料12月加息25个基点，明年预测与声明措辞成焦点；英伟达逼近10Q提交最后期限，普华永道被爆考虑辞任审计师；“大空头”伯里披露做空网安股龙头 - 富途牛牛",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb0tBTjZEbnVyZWZEYnJFZUFfMjIxaFBqUHhPLTZaX0RDb3pXM0ZfN05lVGZyUmRmT0FrYjl3VUVWZGVOUUhfb2dGVWI3SVAzcjFSWHh1Rmlsb01oRUZIVzVkeG9lRms3dUU1T2FRWW9FZmpyNkFIT0swTXhrSFJVRkZBb2owV2N3ZFRvSHdvU3paY0NSY0k2Tnp3?oc=5",
+   "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
+   "source": "富途牛牛"
   }
  ],
  "seen": [
