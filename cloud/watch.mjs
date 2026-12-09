@@ -114,14 +114,15 @@ async function fetchNews(q) {
     return { title: g('title'), link: g('link'), pub: g('pubDate'), source: g('source') };
   });
 }
-// 推测性标题(如果…会怎样、可能、会不会)不算
-const SPECULATIVE = /\b(if|could|would|may|might|whether|what happens|what if|should)\b|\?|？|如果|若|会不会|是否|可能/i;
-function newsMatch(rule, it) {
+// 推测性标题(如果…会怎样、会不会)不算;"据报/考虑/传闻"这类保留,但标成传闻、降一级
+const SPECULATIVE = /\b(if|could|would|might|whether|what happens|what if|should)\b|\?|？|如果|若|会不会|是否/i;
+const RUMOR = /reportedly|weigh|consider|mull|explor|plans? to|may |rumou?r|sources say|据报|据悉|考虑|传闻|恐|拟|或将|可能/i;
+function newsMatch(rule, it, maxAgeH) {
   const t = it.title;
   if (!(rule.all || []).every((p) => new RegExp(p, 'i').test(t))) return false;
   if (SPECULATIVE.test(t)) return false;
   const age = nowMs() - new Date(it.pub).getTime();
-  return !(age > 48 * 3600_000);
+  return !(age > maxAgeH * 3600_000);
 }
 
 /* ---------- 一次检查 ---------- */
@@ -149,12 +150,15 @@ export async function checkOnce(cfg, st) {
     try {
       const items = await fetchNews(rule);
       sources[`news:${rule.label}`] = { ok: true, n: items.length };
-      for (const it of items.filter((x) => newsMatch(rule, x))) {
+      // 第一次运行只报24小时内的,免得把前几天的旧闻一股脑推过来
+      for (const it of items.filter((x) => newsMatch(rule, x, firstRun ? 24 : 48))) {
         const id = it.title.toLowerCase().replace(/\s+-\s+[^-]+$/, '').slice(0, 120);   // 同一标题不同转载算一条
         newsHits.push({ label: rule.label, ...it });
         if (newsSeen.has(id)) continue;
         newsSeen.add(id);
-        alerts.push({ key: `news:${id}`, level: rule.level || 'imp', title: `新闻线索:${rule.label}`, lines: [it.title, `${it.source || ''} · ${it.pub}`, '(新闻,未经官方文件确认;以SEC申报为准)'], link: it.link });
+        const rumor = RUMOR.test(it.title);
+        alerts.push({ key: `news:${id}`, level: rumor ? 'imp' : (rule.level || 'imp'), title: `${rumor ? '传闻' : '新闻线索'}:${rule.label}`,
+          lines: [it.title, `${it.source || ''} · ${it.pub}`, rumor ? '(标题本身是"据报/考虑"之类的说法,不是既成事实;以SEC申报为准)' : '(新闻,未经官方文件确认;以SEC申报为准)'], link: it.link });
       }
     } catch (e) { sources[`news:${rule.label}`] = { ok: false, err: String(e.message || e).slice(0, 100) }; }
   }
