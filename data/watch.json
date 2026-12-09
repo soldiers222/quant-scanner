@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T20:40:19.682Z",
+ "lastCheck": "2026-12-09T21:30:41.374Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 27
+   "n": 25
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 18
+   "n": 16
   }
  },
  "status": {
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 1.8
+     "hoursLeft": 1
     }
    ],
    "recent": [
@@ -112,6 +112,13 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
+   "title": "U.S. Stock Preview | The Federal Reserve's FOMC interest rate decision will be announced at 03:00 tonight; Jensen Huang will attend a closed-door House hearing at 23:00 tonight, and PwC is reportedly considering resigning as NVIDIA's auditor; Synopsys ro - 富途牛牛",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOE9qNnMtSnI2UFpzamJ4NjFzcGhaS3dXam81dmFGdXZRS2JBc0RLQ1BKN3poc0RyMTI0NW9LNXo4QXlrZUVIU1pBQjJJVGVod29BM3pjWjBPeU50TmNpRkFucXpaa20wdHN2QXZvbVQtTG5mNGgzaEdKVElmT2ZWZTFqU2ZZdFM0UGdxTWoyQXdlTmFYeEIxelB1LWVkZFlBeVE?oc=5",
+   "pub": "Wed, 09 Dec 2026 12:46:54 GMT",
+   "source": "富途牛牛"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
    "title": "PwC reportedly weighs resigning as Nvidia’s auditor - Crypto Briefing",
    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE91VkhVQ19LejZqYlJoOWwxSnBMWE5rRmxubzR2aGk0c0d6SWM2Y1gzM1hPQ3VYTEtTVGdETC1LbWxsb0tCZHRKZFd6S0swMG05Wmd6VlhpdUJqOHNCODFzV3dLRmJKWE84ckQyOWhQUFpKSk1MWDVwOVBsdFUxY3M?oc=5",
    "pub": "Tue, 08 Dec 2026 19:54:54 GMT",
@@ -136,13 +143,6 @@
    "title": "Futu Morning Brief | The market expects a 25-basis-point rate hike in December, with next year's forecasts and the wording of the statement taking center stage; NVIDIA is approaching the 10-Q filing deadline, and PwC is reportedly considering resigning as au - 富途牛牛",
    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNEdvNDI2WC16TC1ETGNZVUQyeVZMQlowd0tXVGR0RTMtOTN5WkxCaWgxM05hU0dmMjl0dHBJU3QzSkljV1FPWkJ5ck9nQ3ZvVTJYeXlVUlR0TnAwa1VScl9hbFJzdC1YV1hYQXpGdjJZU0FPeWszdHU3WUVUX0czQ3BrRnllZjJsSFpCei1xYnd0SDZvZ2xIOFNKUTNLUQ?oc=5",
    "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
-   "source": "富途牛牛"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
-   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
    "source": "富途牛牛"
   }
  ],
@@ -233,7 +233,8 @@
   "美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应冷淡 ｜#美股资讯# #英伟达# #市场信号#",
   "美股讯号 | 英伟达审计师变动引发股价波动，普华永道考虑辞职 ｜#美股资讯# #英伟达# #股价波动#",
   "美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应谨慎 ｜#美股资讯# #英伟达# #市场事件#",
-  "美股前瞻| 美联储fomc利率决议今夜03:00公布；黄仁勋今晚23:00出席众议院闭门听证会，普华永道据报考虑辞任英伟达审计师；新思科技绩后涨近4%，lululemon绩后跌近8%；博通将于盘后发财报"
+  "美股前瞻| 美联储fomc利率决议今夜03:00公布；黄仁勋今晚23:00出席众议院闭门听证会，普华永道据报考虑辞任英伟达审计师；新思科技绩后涨近4%，lululemon绩后跌近8%；博通将于盘后发财报",
+  "u.s. stock preview | the federal reserve's fomc interest rate decision will be announced at 03:00 tonight; jensen huang "
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -261,6 +262,7 @@
   "news:美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应冷淡 ｜#美股资讯# #英伟达# #市场信号#",
   "news:美股讯号 | 英伟达审计师变动引发股价波动，普华永道考虑辞职 ｜#美股资讯# #英伟达# #股价波动#",
   "news:美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应谨慎 ｜#美股资讯# #英伟达# #市场事件#",
-  "news:美股前瞻| 美联储fomc利率决议今夜03:00公布；黄仁勋今晚23:00出席众议院闭门听证会，普华永道据报考虑辞任英伟达审计师；新思科技绩后涨近4%，lululemon绩后跌近8%；博通将于盘后发财报"
+  "news:美股前瞻| 美联储fomc利率决议今夜03:00公布；黄仁勋今晚23:00出席众议院闭门听证会，普华永道据报考虑辞任英伟达审计师；新思科技绩后涨近4%，lululemon绩后跌近8%；博通将于盘后发财报",
+  "news:u.s. stock preview | the federal reserve's fomc interest rate decision will be announced at 03:00 tonight; jensen huang "
  ]
 }

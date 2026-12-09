@@ -1,5 +1,20 @@
 [
  {
+  "id": "watch:2026-12-09T21:30:41.376Z",
+  "time": "2026-12-09T21:30:41.376Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:传闻:英伟达审计师辞任/更换",
+  "lines": [
+   "U.S. Stock Preview | The Federal Reserve's FOMC interest rate decision will be announced at 03:00 tonight; Jensen Huang will attend a closed-door House hearing at 23:00 tonight, and PwC is reportedly considering resigning as NVIDIA's auditor; Synopsys ro - 富途牛牛",
+   "富途牛牛 · Wed, 09 Dec 2026 12:46:54 GMT",
+   "(标题本身是\"据报/考虑\"之类的说法,不是既成事实;以SEC申报为准)"
+  ],
+  "keys": [
+   "news:u.s. stock preview | the federal reserve's fomc interest rate decision will be announced at 03:00 tonight; jensen huang "
+  ]
+ },
+ {
   "id": "watch:2026-12-09T18:54:52.620Z",
   "time": "2026-12-09T18:54:52.620Z",
   "src": "watch",
