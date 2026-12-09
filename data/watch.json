@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T22:35:03.774Z",
+ "lastCheck": "2026-12-09T22:50:24.274Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 16
+   "n": 15
   }
  },
  "status": {
@@ -262,7 +262,9 @@
   "watch nvidia files delayed 10-q report before final sec deadline",
   "nvidia files delayed 10-q revealing 'multiple securities lawsuits' related to megaspeed, jensen huang's salary falls to ",
   "watch nvidia files delayed 10-q ahead of final deadline, warns of 'material' fines",
-  "nvidia files delayed 10-q with reporting controls still ineffective"
+  "nvidia files delayed 10-q with reporting controls still ineffective",
+  "nvidia files delayed 10-q revealing 'multiple securities lawsuits' related to ceo jensen huang and megaspeed",
+  "nvidia files delayed quarterly report just before deadline; jensen huang's base salary cut to $1, forfeits $189 million "
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -317,6 +319,8 @@
   "news:watch nvidia files delayed 10-q report before final sec deadline",
   "news:nvidia files delayed 10-q revealing 'multiple securities lawsuits' related to megaspeed, jensen huang's salary falls to ",
   "news:watch nvidia files delayed 10-q ahead of final deadline, warns of 'material' fines",
-  "news:nvidia files delayed 10-q with reporting controls still ineffective"
+  "news:nvidia files delayed 10-q with reporting controls still ineffective",
+  "news:nvidia files delayed 10-q revealing 'multiple securities lawsuits' related to ceo jensen huang and megaspeed",
+  "news:nvidia files delayed quarterly report just before deadline; jensen huang's base salary cut to $1, forfeits $189 million "
  ]
 }

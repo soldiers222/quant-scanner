@@ -1,5 +1,22 @@
 [
  {
+  "id": "watch:2026-12-09T22:50:24.275Z",
+  "time": "2026-12-09T22:50:24.275Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:新闻线索:英伟达季报提交/逾期 等2条",
+  "lines": [
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files delayed 10-Q revealing 'multiple securities lawsuits' related to CEO Jensen Huang and Megaspeed - Yahoo Finance Singapore",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia Files Delayed Quarterly Report Just Before Deadline; Jensen Huang's Base Salary Cut to $1, Forfeits $189 Million in Equity - finance.biggo.com"
+  ],
+  "keys": [
+   "news:nvidia files delayed 10-q revealing 'multiple securities lawsuits' related to ceo jensen huang and megaspeed",
+   "news:nvidia files delayed quarterly report just before deadline; jensen huang's base salary cut to $1, forfeits $189 million "
+  ]
+ },
+ {
   "id": "watch:2026-12-09T22:35:03.776Z",
   "time": "2026-12-09T22:35:03.776Z",
   "src": "watch",
