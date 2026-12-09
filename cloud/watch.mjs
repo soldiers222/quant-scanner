@@ -128,7 +128,9 @@ function newsMatch(rule, it, maxAgeH) {
 /* ---------- 一次检查 ---------- */
 export async function checkOnce(cfg, st, { news = true } = {}) {
   const w = cfg.watch || {};
-  const firstRun = !st.seen;
+  // 分开判断:SEC 以前一直没连上(已见列表为空)时,第一次连上也按"首次"处理,只报7天内的重大事项,不把旧申报全推一遍
+  const firstRun = !(st.seen && st.seen.length);
+  const newsFirst = !(st.newsSeen && st.newsSeen.length);
   const alerts = [], status = {}, sources = {};
   const seenAll = new Set(st.seen || []);
   for (const co of w.edgar || []) {
@@ -159,7 +161,7 @@ export async function checkOnce(cfg, st, { news = true } = {}) {
       catch (e) { if (e.status !== 429) throw e; await new Promise((r) => setTimeout(r, 10_000)); items = await fetchNews(rule); }
       sources[`news:${rule.label}`] = { ok: true, n: items.length };
       // 第一次运行只报24小时内的,免得把前几天的旧闻一股脑推过来
-      for (const it of items.filter((x) => newsMatch(rule, x, firstRun ? 24 : 48))) {
+      for (const it of items.filter((x) => newsMatch(rule, x, newsFirst ? 24 : 48))) {
         const id = it.title.toLowerCase().replace(/\s+-\s+[^-]+$/, '').slice(0, 120);   // 同一标题不同转载算一条
         newsHits.push({ label: rule.label, ...it });
         if (newsSeen.has(id)) continue;
