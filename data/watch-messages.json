@@ -1,5 +1,37 @@
 [
  {
+  "id": "watch:2026-12-09T22:25:54.297Z",
+  "time": "2026-12-09T22:25:54.297Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:新闻线索:英伟达季报提交/逾期 等7条",
+  "lines": [
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia warns of stock volatility and investor lawsuits as it finally files its 10-Q - MarketWatch",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia cuts Huang's salary to $1 per year, files 10-Q (NVDA:NASDAQ) - Seeking Alpha",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files delayed 10-Q report in nick of time; Jensen Huang takes $1 annual salary - New York Post",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files its late 10-Q, says SEC, DOJ and Commerce are investigating - MLQ.ai",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia Files Delayed 10-Q Quarterly Report - marketscreener.com",
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files delayed 10-Q: $115.8B quarter stands, controls not effective - Invezz",
+   "新闻线索:英伟达季报提交/逾期",
+   "Watch Nvidia Files Delayed 10-Q Report Before Final SEC Deadline - Bloomberg"
+  ],
+  "keys": [
+   "news:nvidia warns of stock volatility and investor lawsuits as it finally files its 10-q",
+   "news:nvidia cuts huang's salary to $1 per year, files 10-q (nvda:nasdaq)",
+   "news:nvidia files delayed 10-q report in nick of time; jensen huang takes $1 annual salary",
+   "news:nvidia files its late 10-q, says sec, doj and commerce are investigating",
+   "news:nvidia files delayed 10-q quarterly report",
+   "news:nvidia files delayed 10-q: $115.8b quarter stands, controls not effective",
+   "news:watch nvidia files delayed 10-q report before final sec deadline"
+  ]
+ },
+ {
   "id": "watch:2026-12-09T22:10:33.691Z",
   "time": "2026-12-09T22:10:33.691Z",
   "src": "watch",

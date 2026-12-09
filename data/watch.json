@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T22:10:33.690Z",
+ "lastCheck": "2026-12-09T22:25:54.296Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 25
+   "n": 26
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 16
+   "n": 15
   }
  },
  "status": {
@@ -252,7 +252,14 @@
   "nvidia files delayed quarterly report as governance, china chip scrutiny mounts",
   "nvidia files latest 10-q quarterly report; shares rise after hours",
   "nvidia files delayed 10-q; ceo jensen huang’s base salary reduced to $1 by investing.com",
-  "nvidia files delayed quarterly report, discloses internal control weaknesses"
+  "nvidia files delayed quarterly report, discloses internal control weaknesses",
+  "nvidia warns of stock volatility and investor lawsuits as it finally files its 10-q",
+  "nvidia cuts huang's salary to $1 per year, files 10-q (nvda:nasdaq)",
+  "nvidia files delayed 10-q report in nick of time; jensen huang takes $1 annual salary",
+  "nvidia files its late 10-q, says sec, doj and commerce are investigating",
+  "nvidia files delayed 10-q quarterly report",
+  "nvidia files delayed 10-q: $115.8b quarter stands, controls not effective",
+  "watch nvidia files delayed 10-q report before final sec deadline"
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -297,6 +304,13 @@
   "news:nvidia files delayed quarterly report as governance, china chip scrutiny mounts",
   "news:nvidia files latest 10-q quarterly report; shares rise after hours",
   "news:nvidia files delayed 10-q; ceo jensen huang’s base salary reduced to $1 by investing.com",
-  "news:nvidia files delayed quarterly report, discloses internal control weaknesses"
+  "news:nvidia files delayed quarterly report, discloses internal control weaknesses",
+  "news:nvidia warns of stock volatility and investor lawsuits as it finally files its 10-q",
+  "news:nvidia cuts huang's salary to $1 per year, files 10-q (nvda:nasdaq)",
+  "news:nvidia files delayed 10-q report in nick of time; jensen huang takes $1 annual salary",
+  "news:nvidia files its late 10-q, says sec, doj and commerce are investigating",
+  "news:nvidia files delayed 10-q quarterly report",
+  "news:nvidia files delayed 10-q: $115.8b quarter stands, controls not effective",
+  "news:watch nvidia files delayed 10-q report before final sec deadline"
  ]
 }
