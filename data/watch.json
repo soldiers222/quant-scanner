@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T07:11:13.405Z",
+ "lastCheck": "2026-12-09T07:26:19.378Z",
  "sources": {
   "edgar:NVDA": {
    "ok": false,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 12
+   "n": 14
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -112,7 +112,8 @@
   "five days to file: why nvidia's late 10-q is weighing on the stock",
   "nvidia aims to submit delayed quarterly filing by dec 9 even as some directors favour more time: report",
   "etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif",
-  "nvidia missed the 10-q. the stock got the bill."
+  "nvidia missed the 10-q. the stock got the bill.",
+  "nvidia stock faces heat before late 10-q filing"
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -130,6 +131,7 @@
   "news:five days to file: why nvidia's late 10-q is weighing on the stock",
   "news:nvidia aims to submit delayed quarterly filing by dec 9 even as some directors favour more time: report",
   "news:etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif",
-  "news:nvidia missed the 10-q. the stock got the bill."
+  "news:nvidia missed the 10-q. the stock got the bill.",
+  "news:nvidia stock faces heat before late 10-q filing"
  ]
 }
