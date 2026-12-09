@@ -1,5 +1,20 @@
 [
  {
+  "id": "watch:2026-12-09T07:01:08.601Z",
+  "time": "2026-12-09T07:01:08.601Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:传闻:英伟达审计师辞任/更换",
+  "lines": [
+   "ETF Movement | CSOP 2x Short NVIDIA (07388) surges over 9% in early trading as NVIDIA's internal control crisis intensifies; PwC may resign as auditor - 富途牛牛",
+   "富途牛牛 · Wed, 09 Dec 2026 03:40:35 GMT",
+   "(标题本身是\"据报/考虑\"之类的说法,不是既成事实;以SEC申报为准)"
+  ],
+  "keys": [
+   "news:etf movement | csop 2x short nvidia (07388) surges over 9% in early trading as nvidia's internal control crisis intensif"
+  ]
+ },
+ {
   "id": "watch:2026-12-09T06:59:28.370Z",
   "time": "2026-12-09T06:59:28.370Z",
   "src": "watch",
