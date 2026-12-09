@@ -30,6 +30,7 @@ jobs:
         run: node cloud/selftest.mjs
         env:
           CG_DEMO_KEY: ${{ secrets.CG_DEMO_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
       - name: 保存自检结果
         run: |
           git config user.name "quant-scan-bot"
