@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T19:45:58.912Z",
+ "lastCheck": "2026-12-09T20:40:19.682Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 20
+   "n": 18
   }
  },
  "status": {
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 2.7
+     "hoursLeft": 1.8
     }
    ],
    "recent": [
@@ -91,6 +91,13 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
+   "title": "ETF Movement | CSOP 2x Short NVIDIA (07388) surges over 9% in early trading as NVIDIA's internal control crisis intensifies; PwC may resign as auditor - Moomoo",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeEJMN0VvS1pTcUFFdlhVSWhtY2FPSUM3S0JfMkplY091TFQxR1lISWtrTTV6OVJVUW1RNi1GZklBcmszc1E2VTlNT0dqYkQ4UnVsRFZxNm00Y1ZNX1pwMGhlZGVBNWFTNVZPZzhGa1NOc1BsV3VrN2pOU19Ea0RhblFjeDNvWk91bEh5TXlDS2Qtd2drXzJHNmFiUi1idw?oc=5",
+   "pub": "Wed, 09 Dec 2026 03:56:54 GMT",
+   "source": "Moomoo"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
    "title": "ETF Movement | CSOP 2x Short NVIDIA (07388) surges over 9% in early trading as NVIDIA's internal control crisis intensifies; PwC may resign as auditor - 富途牛牛",
    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUXRhd2o5ZnlIaE5MVkgxMXJJZUpRM3VHbDMtSG0tdHphMGFVMXFXcHhVZkdfcGJsN3BiX1F2czhMb0Z0ZGptdF9jQ3J0Yjc4ZlJkT2ZXQXNSV3YyUnlVaWtoNWh5d2VFal9Lc1V5TWMwNHNua2pSNEN1bEtFdHdURVg1SWluU3YxalpRY2JkWjRwdHJ6QzRxSmpXY0Y?oc=5",
    "pub": "Wed, 09 Dec 2026 03:40:35 GMT",
@@ -137,13 +144,6 @@
    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
    "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
    "source": "富途牛牛"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "ETF异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经 - 英为财情 Investing.com",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rekZMN2NSRGtGZzJWX0l0WlRmLWNoQnc3QVNGMF81WFlHcExVeHZzeGJ1RmR5bnkxVmJtbDgyRnhzdzNsdWZ3eDBzY0Vic0Q0Rm5xcFZoVnMyRUxIX2N6S2h0UGRlbE05Ty1Ed25tTlc?oc=5",
-   "pub": "Wed, 09 Dec 2026 03:30:00 GMT",
-   "source": "英为财情 Investing.com"
   }
  ],
  "seen": [
