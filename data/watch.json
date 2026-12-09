@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T21:39:50.299Z",
+ "lastCheck": "2026-12-09T21:44:53.194Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -27,11 +27,27 @@
      "period": "2026-10-25",
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
-     "filed": false,
-     "hoursLeft": 0.8
+     "filed": true,
+     "filedOn": "2026-12-09",
+     "onTime": true,
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
     }
    ],
    "recent": [
+    {
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-12-09",
+     "items": [
+      "5.02"
+     ],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
+    },
     {
      "form": "144",
      "filed": "2026-12-07",
@@ -55,21 +71,6 @@
      "filed": "2026-12-02",
      "items": [],
      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000119764926000015/xslF345X06/wk-form3_1796262602.xml"
-    },
-    {
-     "form": "4",
-     "filed": "2026-11-23",
-     "items": [],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml"
-    },
-    {
-     "form": "8-K",
-     "filed": "2026-11-23",
-     "items": [
-      "5.02",
-      "9.01"
-     ],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
     }
    ]
   }
@@ -206,7 +207,9 @@
   "0001588670-26-000012",
   "0001347842-26-000013",
   "0001197649-26-000010",
-  "0001950047-26-006396"
+  "0001950047-26-006396",
+  "0001045810-26-000101",
+  "0001045810-26-000100"
  ],
  "newsSeen": [
   "pwc reportedly weighs resigning as nvidia’s auditor",
@@ -265,6 +268,8 @@
   "news:美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应谨慎 ｜#美股资讯# #英伟达# #市场事件#",
   "news:美股前瞻| 美联储fomc利率决议今夜03:00公布；黄仁勋今晚23:00出席众议院闭门听证会，普华永道据报考虑辞任英伟达审计师；新思科技绩后涨近4%，lululemon绩后跌近8%；博通将于盘后发财报",
   "news:u.s. stock preview | the federal reserve's fomc interest rate decision will be announced at 03:00 tonight; jensen huang ",
-  "news:nvidia files its quarterly 10-q report with the us securities and exchange commission"
+  "news:nvidia files its quarterly 10-q report with the us securities and exchange commission",
+  "NVDA:0001045810-26-000100:5.02",
+  "NVDA:expect:10-Q:2026-10-25:filed"
  ]
 }
