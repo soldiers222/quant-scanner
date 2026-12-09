@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T18:54:52.619Z",
+ "lastCheck": "2026-12-09T19:45:58.912Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 26
+   "n": 27
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 22
+   "n": 20
   }
  },
  "status": {
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 3.6
+     "hoursLeft": 2.7
     }
    ],
    "recent": [
