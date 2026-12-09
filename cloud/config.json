@@ -14,23 +14,49 @@
   "_majors": "主流币。盯盘页和邮件里的衍生品表列这几个;它们创7日新高/新低时自动提醒。",
 
   "levels": [
-    { "s": "btc", "dir": "below", "price": 62000, "note": "11/15周末低点(币安$62,006);跌破=下行延续" },
-    { "s": "btc", "dir": "below", "price": 60000, "note": "整数关口" },
-    { "s": "btc", "dir": "below", "price": 58566, "note": "12个月低点(7/1)" },
-    { "s": "btc", "dir": "above", "price": 68000, "note": "收回200周均线一带(约$67,922),周末跌破处" },
-    { "s": "btc", "dir": "above", "price": 73000, "note": "200日均线附近,11月中旬跌破处" },
-    { "s": "eth", "dir": "below", "price": 1711, "note": "11/15周末低点(7/8以来最低)" },
-    { "s": "eth", "dir": "above", "price": 2000, "note": "11/13失守的整数位" },
-    { "s": "sol", "dir": "below", "price": 67.5, "note": "11/15周末低点一带(云端扫描记录$67.76)" },
-    { "s": "sol", "dir": "above", "price": 81.5, "note": "11/13收盘价,周末下跌的起点" },
-    { "s": "bnb", "dir": "below", "price": 568, "note": "11/15周末低点一带(云端扫描记录$568.55)" },
-    { "s": "xrp", "dir": "below", "price": 0.9, "note": "11/15周末低点一带(云端扫描记录$0.9047)" },
-    { "s": "xrp", "dir": "above", "price": 1.04, "note": "11/13收盘价,周末下跌的起点" }
+    { "s": "btc", "dir": "below", "price": 41300, "note": "12/5暴跌低点(7日最低约$41,334);跌破=新一轮下跌" },
+    { "s": "btc", "dir": "below", "price": 45000, "note": "整数位,反弹的支撑" },
+    { "s": "btc", "dir": "above", "price": 48400, "note": "低点后的反弹高点(云端扫描记录$48,371)" },
+    { "s": "btc", "dir": "above", "price": 50000, "note": "整数关口" },
+    { "s": "btc", "dir": "above", "price": 56400, "note": "暴跌前12/1-12/3区间下沿;站上=暴跌被修复一大半" },
+    { "s": "eth", "dir": "below", "price": 1280, "note": "12/5暴跌低点" },
+    { "s": "eth", "dir": "above", "price": 1510, "note": "低点后的反弹高点" },
+    { "s": "eth", "dir": "above", "price": 1586, "note": "暴跌前区间下沿" },
+    { "s": "sol", "dir": "below", "price": 53.9, "note": "12/5暴跌低点" },
+    { "s": "sol", "dir": "above", "price": 62.7, "note": "低点后的反弹高点" },
+    { "s": "sol", "dir": "above", "price": 67, "note": "暴跌前区间下沿" },
+    { "s": "bnb", "dir": "below", "price": 413, "note": "12/6暴跌低点" },
+    { "s": "bnb", "dir": "above", "price": 467, "note": "低点后的反弹高点" },
+    { "s": "bnb", "dir": "above", "price": 540, "note": "暴跌前区间下沿" },
+    { "s": "xrp", "dir": "below", "price": 0.708, "note": "12/5暴跌低点" },
+    { "s": "xrp", "dir": "above", "price": 0.811, "note": "低点后的反弹高点" },
+    { "s": "xrp", "dir": "above", "price": 0.898, "note": "暴跌前区间下沿" }
   ],
-  "_levels": "盯盘价位。s=币种,dir=below(跌破)/above(站上),price=价位,note=备注。价格穿过时推送一次;回去再穿会再推。这些是11/16按公开数据预设的参考位,不是预测,行情走远了要更新。",
+  "_levels": "盯盘价位。s=币种,dir=below(跌破)/above(站上),price=价位,note=备注。价格穿过时推送一次;回去再穿会再推。这些是12/9按云端扫描记录重设的参考位(暴跌低点、反弹高点、暴跌前区间下沿),不是预测,行情走远了要更新。",
 
   "positions": [],
   "_positions": "持仓。例:{ \"s\": \"sol\", \"side\": \"long\", \"entry\": 71.2, \"stop\": 67, \"target\": 81, \"lev\": 3, \"note\": \"\" }。side=long/short,lev=杠杆(可省)。触及止损/目标、或持仓币出现急跌/跑输大盘/顶部被拒等不利标记时推送。仓库公开时这里的内容别人看得到。",
+
+  "watch": {
+    "everyMin": 5,
+    "edgar": [
+      { "name": "英伟达", "ticker": "NVDA", "cik": "0001045810",
+        "expect": [ { "form": "10-Q", "period": "2026-10-25", "deadline": "2026-12-09T22:30:00Z", "note": "三季度季报(10-Q)" } ] }
+    ],
+    "news": [
+      { "label": "英伟达审计师辞任/更换", "q": "Nvidia PwC", "level": "crit",
+        "all": ["nvidia|英伟达", "pwc|pricewaterhouse|auditor|审计", "resign|quit|dismiss|fire[sd]?|steps? down|withdr|drops?|replace|辞|解聘|退出"] },
+      { "label": "英伟达审计师辞任/更换", "q": "Nvidia auditor resigns", "level": "crit",
+        "all": ["nvidia", "pwc|pricewaterhouse|auditor", "resign|quit|dismiss|fire[sd]?|steps? down|withdr|drops?|replace"] },
+      { "label": "英伟达审计师辞任/更换", "q": "英伟达 普华永道 审计", "level": "crit",
+        "all": ["英伟达|nvidia", "普华永道|审计|pwc", "辞|解聘|退出|更换|终止"] },
+      { "label": "英伟达季报提交/逾期", "q": "Nvidia 10-Q", "level": "imp",
+        "all": ["nvidia", "10-q|quarterly report|quarterly filing", "files|filed|submit|miss|late|deadline passes|fails"] },
+      { "label": "英伟达交易所不合规/退市", "q": "Nvidia Nasdaq deficiency notice", "level": "crit",
+        "all": ["nvidia", "deficiency|non-?compliance|delist"] }
+    ]
+  },
+  "_watch": "公司公告盯梢。edgar=直接读 SEC 官方申报(季报是否按时、8-K 审计师变更/财报不可依赖/不合规通知/高管变动);expect 里写预期的季报和截止时间(UTC)。news=新闻搜索,标题必须同时命中 all 里每一组关键词才算,推测性标题(如果/可能/会不会)不算。每次接力等待期间每 everyMin 分钟查一次,有新情况立刻发邮件并写进App消息。想盯别的公司:照英伟达的格式加一条,cik 在 SEC 网站查。",
 
   "watchlist": [],
   "_watchlist": "自选标的(小写symbol),例如 [\"sol\",\"ena\",\"render\"]。邮件里会单列,并按下面的阈值触发提醒。",

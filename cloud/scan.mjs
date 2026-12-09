@@ -1,4 +1,4 @@
-// QUANT Terminal — 云端定时扫描 + 邮件推送 (v6.1)
+// QUANT Terminal — 云端定时扫描 + 邮件推送 (v6.2)
 //
 // 做法:用无头浏览器打开仓库里的 index.html(就是手机上那个App),等它扫完,
 // 从 window.__QS.snapshot() 取结果。判定逻辑只有 index.html 里那一份 ——
@@ -132,7 +132,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<'
 const pctHtml = (v) => `<span style="color:${v >= 0 ? '#0a7d4b' : '#c0392b'}">${v >= 0 ? '+' : ''}${(v ?? 0).toFixed(1)}%</span>`;
 const bjTime = (iso) => new Date(iso).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
 
-function buildEmail(snap, alerts, isDigest, lastRunIso, ledger) {
+function buildEmail(snap, alerts, isDigest, lastRunIso, ledger, watch) {
   const gate = snap.gate;
   const movers = alerts.filter((a) => a.mover).map((a) => a.mover);
   const others = alerts.filter((a) => !a.mover);
@@ -199,6 +199,24 @@ function buildEmail(snap, alerts, isDigest, lastRunIso, ledger) {
     html += table(['标的', '方向', '入场', '现价', '盈亏', '止损 / 目标', '标记'], board.positions.map((P) => [
       `<b>${esc(P.s)}</b>`, `${P.side === 'long' ? '多' : '空'}${P.lev > 1 ? ' ' + P.lev + 'x' : ''}`, `$${fmtPrice(P.entry)}`, `$${fmtPrice(P.p)}`, pctHtml(P.pnl),
       `${P.stop ? '$' + fmtPrice(P.stop) : '—'} / ${P.target ? '$' + fmtPrice(P.target) : '—'}`, esc(P.tags.join(' ') || '—')]));
+  }
+
+  // ---- v6.2: 公告盯梢(英伟达等)的当前状态 ----
+  if (watch?.status && Object.keys(watch.status).length) {
+    html += h2('公告盯梢');
+    const rows = [];
+    for (const [tk, st] of Object.entries(watch.status)) {
+      for (const e of st.expect || []) {
+        const s2 = e.filed ? `<b style="color:${e.onTime ? '#0a7d4b' : '#c0392b'}">已提交${e.onTime ? '(按时)' : '(逾期)'}</b> ${esc(e.filedOn)}`
+          : e.missed ? '<b style="color:#c0392b">截止已过,仍未提交</b>' : `未提交,距截止约 ${e.hoursLeft ?? '—'} 小时`;
+        rows.push([`<b>${esc(st.name || tk)}</b>`, esc(e.note || e.form), s2]);
+      }
+      const crit = (st.recent || []).filter((f) => /^8-K/.test(f.form) && f.items.some((i) => ['4.01', '4.02', '3.01'].includes(i)));
+      rows.push([`<b>${esc(st.name || tk)}</b>`, '近期重大8-K(审计师变更/财报不可依赖/不合规)', crit.length ? `<b style="color:#c0392b">${crit.map((f) => esc(f.filed + ' 第' + f.items.join(',') + '项')).join('；')}</b>` : '无']);
+    }
+    const ok = Object.values(watch.sources || {}).every((v) => v.ok);
+    html += table(['公司', '事项', '状态'], rows);
+    html += `<div style="font-size:12px;color:#777;margin:-8px 0 12px">最近检查 ${esc(bjTime(watch.lastCheck))}(北京),每5分钟一次${ok ? '' : ';<span style="color:#c0392b">部分数据源本次没连上</span>'}。有新情况会单独发"盯梢"邮件。</div>`;
   }
 
   html += h2('宏观');
@@ -299,6 +317,7 @@ const prev = await readJson(path.join(DATA, 'latest.json'));
 const state = await readJson(path.join(DATA, 'state.json'), {});
 
 const slot = dueDigestSlot(cfg, state);
+const watch = await readJson(path.join(DATA, 'watch.json'));   // v6.2: 盯梢状态(由接力等待期间的 watch.mjs 写入)
 
 // ---- v6.0: 衍生品。抓不到不影响扫描,报告里那一段不出现而已 ----
 let derivs = null;
@@ -348,7 +367,7 @@ try {
 let sent = false, sendError = null;
 if (shouldSend) {
   // 发信失败(密码错、SMTP被拒等)不能连扫描结果一起丢:先记下错误,结果照常保存,最后再让任务标红
-  try { sent = await sendEmail(buildEmail(snap, fresh, !!slot, state.lastRun, ledger), snap); }
+  try { sent = await sendEmail(buildEmail(snap, fresh, !!slot, state.lastRun, ledger, watch), snap); }
   catch (e) { sendError = e; console.log(`::error::邮件发送失败: ${e.message}`); }
 }
 

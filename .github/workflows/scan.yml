@@ -90,7 +90,8 @@ jobs:
           git pull --rebase --autostash
           git push
 
-  # 接力:等 55 分钟后触发下一次扫描。
+  # 接力:等 55 分钟后触发下一次扫描。等待期间每 5 分钟做一次"公告盯梢"(cloud/watch.mjs):
+  # 读 SEC 官方申报和新闻,发现季报逾期、审计师变更等情况立刻发邮件、写进 App 消息。
   # 只有"这次真的扫了"才接力 —— 被最小间隔跳过的那次不接,所以任何时候只有一条接力在跑,不会越接越多。
   # 扫描失败(比如行情接口一时不通)也照样接,不让一次失败把接力打断。
   next:
@@ -104,17 +105,44 @@ jobs:
     environment: hourly-tick
     permissions:
       actions: write   # 触发下一次运行
+      contents: write  # 盯梢有新提醒时把状态推上去,App 才能马上看到
     steps:
-      - name: 等到点再触发
+      # 这三步失败也不能断接力(最后一步只要 gh 命令就能触发下一次)
+      - uses: actions/checkout@v4
+        continue-on-error: true
+
+      - uses: actions/setup-node@v4
+        continue-on-error: true
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        continue-on-error: true
+
+      - name: 等待期间盯梢,到点再触发
         env:
           GH_TOKEN: ${{ github.token }}
           STARTED: ${{ needs.scan.outputs.started }}
           WAIT_MIN: 55
+          WATCH_GIT: '1'
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           # 私有仓库的 Actions 分钟数有限,空等一小时会把额度耗光:私有时不接力,只靠 GitHub 自带定时
           if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = "true" ]; then
             echo "::warning::仓库是私有的,不启用接力(避免耗尽 Actions 分钟数)"; exit 0
           fi
+          git config user.name "quant-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$(( STARTED + WAIT_MIN * 60 ))
+          # 盯梢出错不能影响接力:失败了就照常空等
+          timeout $(( WAIT_MIN * 60 + 120 )) node cloud/watch.mjs --until "$end" --every 5 || echo "::warning::盯梢出错,改为空等"
           elapsed=$(( $(date +%s) - STARTED ))
           remain=$(( WAIT_MIN * 60 - elapsed ))
           if [ "$remain" -gt 0 ]; then

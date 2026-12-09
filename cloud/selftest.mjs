@@ -17,6 +17,12 @@ const r = spawnSync(process.execPath, ['cloud/scan.mjs'], {
 });
 const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(tmp, f), 'utf8')); } catch { return null; } };
 const latest = read('latest.json'), derivs = read('derivs.json'), summary = read('ledger/summary.json');
+// 盯梢:真实查一次 SEC 和新闻(不发信、不推送、写临时目录),看数据源能不能通
+const w = spawnSync(process.execPath, ['cloud/watch.mjs', '--once'], {
+  cwd: ROOT, encoding: 'utf8', timeout: 3 * 60_000,
+  env: { ...process.env, QS_DRY_RUN: '1', WATCH_GIT: '0', QS_DATA_DIR: tmp },
+});
+const watch = read('watch.json');
 let subject = null;
 try { subject = fs.readFileSync(path.join(ROOT, 'out', 'email.html'), 'utf8').split('\n')[0].replace(/^<!-- | -->$/g, ''); } catch {}
 
@@ -37,6 +43,7 @@ const result = {
     majors: Object.fromEntries((derivs.majors || []).map((s) => [s, derivs.coins?.[s] || null])),
   } : null,
   ledger: summary ? { entries: summary.entries, init: summary.init, since: summary.since, pending: summary.pending } : null,
+  watch: watch ? { lastCheck: watch.lastCheck, sources: watch.sources, status: watch.status, news: watch.news, log: (w.stdout || '').split('\n').filter(Boolean).slice(-6) } : { error: (w.stderr || w.stdout || '').slice(-400) },
   emailSubject: subject,
   log: `${r.stdout || ''}\n${r.stderr || ''}`.split('\n').filter(Boolean).slice(-60),
 };
