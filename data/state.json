@@ -1,8 +1,15 @@
 {
  "lastDigestSlot": "2026-12-09T12:00:00.000Z",
  "activeAlertKeys": [
+  "btc24:up",
   "lvl:BTC:above:48400",
-  "h1:STRK:2026-12-09T20:44"
+  "lvl:BTC:above:50000",
+  "lvl:XRP:above:0.811",
+  "h1:ZETA:2026-12-09T21:39",
+  "h1:CASHCAT:2026-12-09T21:39",
+  "h1:MORPHO:2026-12-09T21:39",
+  "h1:BANANAS31:2026-12-09T21:39",
+  "h1:ZRO:2026-12-09T21:39"
  ],
- "lastRun": "2026-12-09T20:44:14.380Z"
+ "lastRun": "2026-12-09T21:39:13.779Z"
 }
