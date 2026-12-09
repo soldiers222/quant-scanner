@@ -1,5 +1,25 @@
 [
  {
+  "id": "watch:2026-12-09T22:35:03.776Z",
+  "time": "2026-12-09T22:35:03.776Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:新闻线索:英伟达季报提交/逾期 等3条",
+  "lines": [
+   "新闻线索:英伟达季报提交/逾期",
+   "Nvidia files delayed 10-Q revealing 'multiple securities lawsuits' related to Megaspeed, Jensen Huang's salary falls to $1 - Yahoo Finance",
+   "新闻线索:英伟达季报提交/逾期",
+   "Watch Nvidia Files Delayed 10-Q Ahead of Final Deadline, Warns of 'Material' Fines - Bloomberg",
+   "新闻线索:英伟达季报提交/逾期",
+   "NVIDIA Files Delayed 10-Q With Reporting Controls Still Ineffective - Unite.AI"
+  ],
+  "keys": [
+   "news:nvidia files delayed 10-q revealing 'multiple securities lawsuits' related to megaspeed, jensen huang's salary falls to ",
+   "news:watch nvidia files delayed 10-q ahead of final deadline, warns of 'material' fines",
+   "news:nvidia files delayed 10-q with reporting controls still ineffective"
+  ]
+ },
+ {
   "id": "watch:2026-12-09T22:25:54.297Z",
   "time": "2026-12-09T22:25:54.297Z",
   "src": "watch",

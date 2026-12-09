@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T22:30:57.643Z",
+ "lastCheck": "2026-12-09T22:35:03.774Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 15
+   "n": 16
   }
  },
  "status": {
@@ -259,7 +259,10 @@
   "nvidia files its late 10-q, says sec, doj and commerce are investigating",
   "nvidia files delayed 10-q quarterly report",
   "nvidia files delayed 10-q: $115.8b quarter stands, controls not effective",
-  "watch nvidia files delayed 10-q report before final sec deadline"
+  "watch nvidia files delayed 10-q report before final sec deadline",
+  "nvidia files delayed 10-q revealing 'multiple securities lawsuits' related to megaspeed, jensen huang's salary falls to ",
+  "watch nvidia files delayed 10-q ahead of final deadline, warns of 'material' fines",
+  "nvidia files delayed 10-q with reporting controls still ineffective"
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -311,6 +314,9 @@
   "news:nvidia files its late 10-q, says sec, doj and commerce are investigating",
   "news:nvidia files delayed 10-q quarterly report",
   "news:nvidia files delayed 10-q: $115.8b quarter stands, controls not effective",
-  "news:watch nvidia files delayed 10-q report before final sec deadline"
+  "news:watch nvidia files delayed 10-q report before final sec deadline",
+  "news:nvidia files delayed 10-q revealing 'multiple securities lawsuits' related to megaspeed, jensen huang's salary falls to ",
+  "news:watch nvidia files delayed 10-q ahead of final deadline, warns of 'material' fines",
+  "news:nvidia files delayed 10-q with reporting controls still ineffective"
  ]
 }
