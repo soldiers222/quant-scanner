@@ -126,7 +126,7 @@ function newsMatch(rule, it, maxAgeH) {
 }
 
 /* ---------- 一次检查 ---------- */
-export async function checkOnce(cfg, st) {
+export async function checkOnce(cfg, st, { news = true } = {}) {
   const w = cfg.watch || {};
   const firstRun = !st.seen;
   const alerts = [], status = {}, sources = {};
@@ -146,9 +146,17 @@ export async function checkOnce(cfg, st) {
     }
   }
   const newsSeen = new Set(st.newsSeen || []), newsHits = [];
-  for (const rule of w.news || []) {
+  // 新闻源对频繁请求会回 429:新闻每15分钟查一次(SEC仍每5分钟),几路之间错开3秒,被限流就等10秒再试一次
+  if (!news) {
+    for (const [k, v] of Object.entries(st.sources || {})) if (k.startsWith('news:')) sources[k] = v;
+    newsHits.push(...(st.news || []));
+  }
+  for (const rule of news ? (w.news || []) : []) {
     try {
-      const items = await fetchNews(rule);
+      await new Promise((r) => setTimeout(r, env.QS_WATCH_MOCK_NEWS ? 0 : 3000));
+      let items;
+      try { items = await fetchNews(rule); }
+      catch (e) { if (e.status !== 429) throw e; await new Promise((r) => setTimeout(r, 10_000)); items = await fetchNews(rule); }
       sources[`news:${rule.label}`] = { ok: true, n: items.length };
       // 第一次运行只报24小时内的,免得把前几天的旧闻一股脑推过来
       for (const it of items.filter((x) => newsMatch(rule, x, firstRun ? 24 : 48))) {
@@ -216,9 +224,9 @@ function gitPush(msg) {
   }
 }
 
-async function runOnce(cfg) {
+async function runOnce(cfg, opts) {
   const st = await readJson(STATE_FILE, {});
-  const { fresh, next } = await checkOnce(cfg, st);
+  const { fresh, next } = await checkOnce(cfg, st, opts);
   await fs.mkdir(DATA, { recursive: true });
   await fs.writeFile(STATE_FILE, JSON.stringify(next, null, 1));
   const src = Object.entries(next.sources).map(([k, v]) => `${k}:${v.ok ? 'ok' : v.err}`).join(' ');
@@ -235,9 +243,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const cfg = await readJson(path.join(ROOT, 'cloud', 'config.json'), {});
   if (!cfg.watch) { console.log('config.json 里没有 watch 设置,跳过'); process.exit(0); }
   const until = Number(arg('--until') || 0), every = Math.max(1, Number(arg('--every') || cfg.watch.everyMin || 5));
-  let last;
+  let last, n = 0;
+  const newsEvery = Math.max(1, Math.round((cfg.watch.newsEveryMin || 15) / every));
   do {
-    try { last = await runOnce(cfg); } catch (e) { console.log(`::warning::盯梢检查出错: ${e.message}`); }
+    try { last = await runOnce(cfg, { news: n++ % newsEvery === 0 }); } catch (e) { console.log(`::warning::盯梢检查出错: ${e.message}`); }
     const wait = Math.min(every * 60_000, until * 1000 - Date.now());
     if (!until || wait <= 0) break;
     await new Promise((r) => setTimeout(r, wait));
