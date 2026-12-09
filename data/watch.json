@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T10:33:34.592Z",
+ "lastCheck": "2026-12-09T11:23:42.304Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "news:英伟达审计师辞任/更换": {
    "ok": true,
-   "n": 17
+   "n": 16
   },
   "news:英伟达季报提交/逾期": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 30
+   "n": 31
   }
  },
  "status": {
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 11.9
+     "hoursLeft": 11.1
     }
    ],
    "recent": [
@@ -227,7 +227,8 @@
   "nvidia missed the 10-q. the stock got the bill.",
   "nvidia stock faces heat before late 10-q filing",
   "英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期",
-  "美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#"
+  "美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#",
+  "etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师"
  ],
  "alerted": [
   "news:pwc reportedly weighs resigning as nvidia’s auditor",
@@ -249,6 +250,7 @@
   "news:nvidia stock faces heat before late 10-q filing",
   "news:英伟达内斗升级！合作22年的普华永道传考虑退出：季报恐再延期",
   "news:美股讯号 | 普华永道考虑辞去英伟达审计师职务，股价下跌超1% ｜#美股资讯# #英伟达# #股价波动#",
-  "NVDA:0001045810-26-000095"
+  "NVDA:0001045810-26-000095",
+  "news:etf异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师"
  ]
 }
