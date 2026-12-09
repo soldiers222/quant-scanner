@@ -1,10 +1,10 @@
 {
- "time": "2026-12-09T06:59:02.064Z",
+ "time": "2026-12-09T07:09:38.049Z",
  "ok": true,
  "exitCode": 0,
  "scan": {
   "version": "6.2",
-  "time": "2026-12-09T06:59:00.094Z",
+  "time": "2026-12-09T07:09:35.902Z",
   "regime": "震荡",
   "pool": 250,
   "covered": 215,
@@ -16,15 +16,15 @@
   "btc": {
    "s": "BTC",
    "id": "bitcoin",
-   "p": 47645,
-   "mc": 958896634526,
+   "p": 47756,
+   "mc": 960582603372,
    "warn": [],
-   "c1h": 0.1127,
+   "c1h": 0.1228,
    "mvSrc": "cg",
-   "c24": 0.09999,
-   "c7": -20.8697,
-   "c30": -36.3747,
-   "rsi": 53
+   "c24": 0.46004,
+   "c7": -20.4608,
+   "c30": -36.021,
+   "rsi": 56
   },
   "gate": {
    "closed": true,
@@ -32,19 +32,13 @@
    "monetaryTight": true
   },
   "srr": [],
-  "longs": 160,
+  "longs": 159,
   "avoid": 24,
   "shorts": 22,
-  "alerts": [
-   "FF 1小时(CoinGecko字段,可能滞后) +8.5%,现价 $0.0592",
-   "BTW 1小时(CoinGecko字段,可能滞后) -7.1%,现价 $1.94",
-   "ICNT 1小时(CoinGecko字段,可能滞后) +6.9%,现价 $0.2892",
-   "BSV 1小时(CoinGecko字段,可能滞后) -3.7%,现价 $15.33",
-   "ZETA 1小时(CoinGecko字段,可能滞后) -3.5%,现价 $0.0636"
-  ]
+  "alerts": []
  },
  "derivs": {
-  "time": "2026-12-09T06:58:57.870Z",
+  "time": "2026-12-09T07:09:33.171Z",
   "sources": {
    "bybit": {
     "ok": false,
@@ -54,17 +48,17 @@
     "ok": false,
     "err": "HTTP 451"
    },
-   "hl": {
-    "ok": true,
-    "n": 179,
-    "fr": 179,
-    "oi": 179
-   },
    "okx": {
     "ok": true,
     "n": 544,
     "fr": 544,
     "oi": 544
+   },
+   "hl": {
+    "ok": true,
+    "n": 179,
+    "fr": 179,
+    "oi": 179
    },
    "ls_binance": {
     "ok": false,
@@ -79,58 +73,58 @@
    }
   },
   "lsFrom": "okx",
-  "coins": 213,
+  "coins": 215,
   "majors": {
    "BTC": {
-    "fr": 0.000019795941756150002,
-    "oi": 3653754515,
-    "px": 47600.95,
-    "dOi24": -3.8,
-    "dOi1": 0.5,
-    "ls": 1.74
+    "fr": 0.0000560913815959,
+    "oi": 3681276208,
+    "px": 48395.55,
+    "dOi24": -3,
+    "dOi1": 1.3,
+    "ls": 1.73
    },
    "ETH": {
-    "fr": -0.00010511120601779999,
-    "oi": 2024145260,
-    "px": 1415.6999999999998,
-    "dOi24": -1.2,
-    "dOi1": -0.1,
-    "ls": 2.97
+    "fr": -0.00007392016155745,
+    "oi": 2039940845,
+    "px": 1440.51,
+    "dOi24": -0.5,
+    "dOi1": 0.7,
+    "ls": 2.98
    },
    "SOL": {
-    "fr": -0.0000283252501287,
-    "oi": 401243757,
-    "px": 59.454,
-    "dOi24": -3,
-    "dOi1": -0.4,
+    "fr": 0.000011911710763700002,
+    "oi": 408586369,
+    "px": 60.5855,
+    "dOi24": -1.2,
+    "dOi1": 1.4,
     "ls": 3.04
    },
    "BNB": {
-    "fr": -0.000006577392735199999,
-    "oi": 45219535,
-    "px": 445.335,
-    "dOi24": 0.1,
-    "dOi1": -0.7,
-    "ls": 1.57
+    "fr": 0.000013291388301650001,
+    "oi": 46056680,
+    "px": 451.69,
+    "dOi24": 1.9,
+    "dOi1": 1.1,
+    "ls": 1.58
    },
    "XRP": {
-    "fr": -0.00007442580181255001,
-    "oi": 121150779,
-    "px": 0.7847470000000001,
-    "dOi24": 1.6,
-    "dOi1": -0.4,
-    "ls": 2.4
+    "fr": -0.00005681610663825,
+    "oi": 123625988,
+    "px": 0.797975,
+    "dOi24": 3.7,
+    "dOi1": 1.7,
+    "ls": 2.39
    }
   }
  },
  "ledger": {
-  "entries": 6710,
+  "entries": 6718,
   "init": 274,
   "since": "2026-11-16T09:59:34.351Z",
-  "pending": 4022
+  "pending": 4015
  },
  "watch": {
-  "lastCheck": "2026-12-09T06:59:02.055Z",
+  "lastCheck": "2026-12-09T07:09:38.040Z",
   "sources": {
    "edgar:NVDA": {
     "ok": false,
@@ -138,15 +132,15 @@
    },
    "news:英伟达审计师辞任/更换": {
     "ok": true,
-    "n": 12
+    "n": 14
    },
    "news:英伟达季报提交/逾期": {
-    "ok": true,
-    "n": 100
+    "ok": false,
+    "err": "HTTP 429"
    },
    "news:英伟达交易所不合规/退市": {
     "ok": true,
-    "n": 25
+    "n": 26
    }
   },
   "status": {
@@ -199,10 +193,10 @@
    },
    {
     "label": "英伟达审计师辞任/更换",
-    "title": "ETF异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经 - 英为财情 Investing.com",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rekZMN2NSRGtGZzJWX0l0WlRmLWNoQnc3QVNGMF81WFlHcExVeHZzeGJ1RmR5bnkxVmJtbDgyRnhzdzNsdWZ3eDBzY0Vic0Q0Rm5xcFZoVnMyRUxIX2N6S2h0UGRlbE05Ty1Ed25tTlc?oc=5",
-    "pub": "Wed, 09 Dec 2026 03:30:00 GMT",
-    "source": "英为财情 Investing.com"
+    "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
+    "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
+    "source": "TradingView"
    },
    {
     "label": "英伟达审计师辞任/更换",
@@ -213,31 +207,30 @@
    },
    {
     "label": "英伟达审计师辞任/更换",
-    "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1jcUdzWW5keEc2aklGU3k0LU54Slp2elMxeTdZR1BmZnZvU3ltSkk4ejh6b3gtTXR5M0V1eUhBbVBDdElrWFBSOWluTE5ESjJ5bzlIOHVTdWVJYlQxSFF3RDRXWi05SzF3SVpv?oc=5",
-    "pub": "Wed, 09 Dec 2026 02:35:00 GMT",
-    "source": "TradingView"
+    "title": "ETF异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经 - 英为财情 Investing.com",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rekZMN2NSRGtGZzJWX0l0WlRmLWNoQnc3QVNGMF81WFlHcExVeHZzeGJ1RmR5bnkxVmJtbDgyRnhzdzNsdWZ3eDBzY0Vic0Q0Rm5xcFZoVnMyRUxIX2N6S2h0UGRlbE05Ty1Ed25tTlc?oc=5",
+    "pub": "Wed, 09 Dec 2026 03:30:00 GMT",
+    "source": "英为财情 Investing.com"
    },
    {
     "label": "英伟达审计师辞任/更换",
-    "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBhUXo0eW1OZl9Ja24zQ21NOXB5eUJKR2QzRmtRazZLMDkwYjZpaFRiNEh2SFFDLUJLNEdCZGtrWEFyQkhqb2QzQ1NmZk9aZEcwWG4yUWJlRlpTejRvWmp4OXl1Yl90WFhVVk5F?oc=5",
-    "pub": "Wed, 09 Dec 2026 03:53:00 GMT",
-    "source": "TradingView"
+    "title": "富途早报| 市场料12月加息25个基点，明年预测与声明措辞成焦点；英伟达逼近10Q提交最后期限，普华永道被爆考虑辞任审计师；“大空头”伯里披露做空网安股龙头 - 富途牛牛",
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb0tBTjZEbnVyZWZEYnJFZUFfMjIxaFBqUHhPLTZaX0RDb3pXM0ZfN05lVGZyUmRmT0FrYjl3VUVWZGVOUUhfb2dGVWI3SVAzcjFSWHh1Rmlsb01oRUZIVzVkeG9lRms3dUU1T2FRWW9FZmpyNkFIT0swTXhrSFJVRkZBb2owV2N3ZFRvSHdvU3paY0NSY0k2Tnp3?oc=5",
+    "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
+    "source": "富途牛牛"
    }
   ],
   "log": [
-   "[2026-12-09T06:59:02.055Z] 盯梢检查:8 条新提醒 | edgar:NVDA:HTTP 403 news:英伟达审计师辞任/更换:ok news:英伟达季报提交/逾期:ok news:英伟达交易所不合规/退市:ok",
-   "[DRY RUN] 盯梢提醒未发信:🔔 盯梢:传闻:英伟达审计师辞任/更换 等8条"
+   "[2026-12-09T07:09:38.040Z] 盯梢检查:0 条新提醒 | edgar:NVDA:HTTP 403 news:英伟达审计师辞任/更换:ok news:英伟达季报提交/逾期:HTTP 429 news:英伟达交易所不合规/退市:ok"
   ]
  },
- "emailSubject": "⚠️ QUANT 提醒｜1h异动5个: FF +8.5% BTW -7.1% ICNT +6.9% 等｜BTC $47,645 (24h +0.1%)｜震荡｜总闸关｜SRR 0",
+ "emailSubject": "QUANT 测试｜BTC $47,756 (24h +0.5%)｜震荡｜总闸关｜SRR 0",
  "log": [
-  "衍生品:213 个币,来源 hl+okx,多空比来源 okx",
-  "扫描完成(Top250):震荡 · BTC $47,645 · 覆盖215 · SRR 0 · 多头160 · 回避/偏空46",
-  "提醒:5条新触发 / 5条处于触发状态;简报时段:未到;发邮件",
-  "账本:新记 1 条,回填 0 条,累计 6710 条",
-  "[DRY RUN] 未发信。主题:⚠️ QUANT 提醒｜1h异动5个: FF +8.5% BTW -7.1% ICNT +6.9% 等｜BTC $47,645 (24h +0.1%)｜震荡｜总闸关｜SRR 0",
+  "衍生品:215 个币,来源 okx+hl,多空比来源 okx",
+  "扫描完成(Top250):震荡 · BTC $47,756 · 覆盖215 · SRR 0 · 多头159 · 回避/偏空46",
+  "提醒:0条新触发 / 4条处于触发状态;简报时段:未到;发邮件",
+  "账本:新记 3 条,回填 37 条,累计 6718 条",
+  "[DRY RUN] 未发信。主题:QUANT 测试｜BTC $47,756 (24h +0.5%)｜震荡｜总闸关｜SRR 0",
   "          邮件已写入 out/email.html"
  ]
 }
