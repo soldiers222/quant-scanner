@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-09T16:04:50.166Z",
+ "lastCheck": "2026-12-09T16:59:46.724Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "news:英伟达交易所不合规/退市": {
    "ok": true,
-   "n": 26
+   "n": 24
   }
  },
  "status": {
@@ -28,7 +28,7 @@
      "note": "三季度季报(10-Q)",
      "deadline": "2026-12-09T22:30:00Z",
      "filed": false,
-     "hoursLeft": 6.4
+     "hoursLeft": 5.5
     }
    ],
    "recent": [
@@ -119,6 +119,13 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
+   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - 富途牛牛",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnh3Z280cWQyaEhlZ0UxbGVvaFNOLTRWcTRRWVlHakRrN1FqanlXSVY2OGppZF9lY3VYTGZPVHpsd3lpbE55X1FjWktYaGVhM3doU0EtbmJUVktZdFRXalEwUlFmbUdlSGRYWnh3S0k0RjkzVEZJN241d2JiM1Zocy1mUFhmZnYtVDU5Nm5jcVRwRWN1Z2VPNDlHNlRFS1gtSm5mdmwzaG1EQQ?oc=5",
+   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
+   "source": "富途牛牛"
+  },
+  {
+   "label": "英伟达审计师辞任/更换",
    "title": "ETF异动 | 南方两倍做空英伟达(07388)早盘涨超9% 英伟达内控危机持续发酵普华永道恐辞任审计师提供者智通财经 - 英为财情 Investing.com",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rekZMN2NSRGtGZzJWX0l0WlRmLWNoQnc3QVNGMF81WFlHcExVeHZzeGJ1RmR5bnkxVmJtbDgyRnhzdzNsdWZ3eDBzY0Vic0Q0Rm5xcFZoVnMyRUxIX2N6S2h0UGRlbE05Ty1Ed25tTlc?oc=5",
    "pub": "Wed, 09 Dec 2026 03:30:00 GMT",
@@ -126,9 +133,9 @@
   },
   {
    "label": "英伟达审计师辞任/更换",
-   "title": "普华永道据报考虑辞任英伟达审计师，双方审计合作已持续22年 - TradingView",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5ZjVBUllBemNkQWV2ZXcyTmJ5WHppYjVENWJCc0htb1l4elUyWWIwb25NVk42SzZUal9UWmsxSjd1ZGZEdnE4UVMzWXo3QXlmVDJPYUViQjh5MzNHR1ZjUDFKanBKOXJzR1E?oc=5",
-   "pub": "Wed, 09 Dec 2026 02:35:52 GMT",
+   "title": "美股异动丨英伟达夜盘跌超1%，普华永道据报考虑辞任审计师 - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Jb2hHMVdYZ1czdm1KeFRNWGlXOGxnZmJKRGxwU01iUkFDem1MVmVJc0FaSlhPQ0VHY25kT25ONHo4N3hld3BvN2Z0Z3Nxb0xOdVdxM0lFZ3pYSEwyMnhZbjRLWE5pOXEzTUE?oc=5",
+   "pub": "Wed, 09 Dec 2026 03:53:56 GMT",
    "source": "TradingView"
   },
   {
@@ -136,13 +143,6 @@
    "title": "美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应冷淡 ｜#美股资讯# #英伟达# #市场信号# - Sohu",
    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbGlkOFA4cDY0YmVFY1ZfeEdocE9oLUZFbFc5REdFTmc2SkVVMkpUeWdlcEM1SXZKZGxCZUtEeHFQbGhfVks0bUNTTDVjWUJJM0lad0I0bVg2Njl4TUpSZUE4eXE5TkF2VGk5UHRYMTFqRUNGNUpvXzNqUWZZNGxKS1JVSmdwTHRJZHgwQw?oc=5",
    "pub": "Wed, 09 Dec 2026 12:34:05 GMT",
-   "source": "Sohu"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "美股讯号 | 普华永道考虑辞任英伟达审计师，市场反应谨慎 ｜#美股资讯# #英伟达# #市场事件# - Sohu",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQa3QzQnBINmJSVjJ4cXZkckRFQVJDZW1PSTl4N1FzekVYdEdtdDZNWE5WdGxZc0V0OGxVZXY4dWFHZFU1OFVfcS1nM0I2Mll1M0M5VXVkTjJVOHlrRlExRFZVbjFkT2hsUEtqcmY2am1MaUtiUWJfZVVJR2NueHl3SkZXUndncHhZMmowUA?oc=5",
-   "pub": "Wed, 09 Dec 2026 13:02:00 GMT",
    "source": "Sohu"
   }
  ],
