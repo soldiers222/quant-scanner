@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-10T21:28:32.331Z",
+ "lastCheck": "2026-12-10T22:23:36.045Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -13,41 +13,39 @@
    "recent": [
     {
      "form": "4",
-     "filed": "2026-12-09",
+     "filed": "2026-12-10",
      "items": [],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml"
-    },
-    {
-     "form": "10-Q",
-     "filed": "2026-12-09",
-     "items": [],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-    },
-    {
-     "form": "8-K",
-     "filed": "2026-12-09",
-     "items": [
-      "5.02"
-     ],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
-    },
-    {
-     "form": "144",
-     "filed": "2026-12-07",
-     "items": [],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000192109426001293/xsl144X01/primary_doc.xml"
-    },
-    {
-     "form": "NT 10-Q",
-     "filed": "2026-12-04",
-     "items": [],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000124382126000009/xslF345X06/wk-form4_1796940724.xml"
     },
     {
      "form": "4",
-     "filed": "2026-12-04",
+     "filed": "2026-12-10",
      "items": [],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000119764726000015/xslF345X06/wk-form4_1796419973.xml"
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000018/xslF345X06/wk-form4_1796940679.xml"
+    },
+    {
+     "form": "4",
+     "filed": "2026-12-10",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000128385426000012/xslF345X06/wk-form4_1796940636.xml"
+    },
+    {
+     "form": "4",
+     "filed": "2026-12-10",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000215218826000009/xslF345X06/wk-form4_1796940574.xml"
+    },
+    {
+     "form": "4",
+     "filed": "2026-12-10",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000016/xslF345X06/wk-form4_1796940517.xml"
+    },
+    {
+     "form": "4",
+     "filed": "2026-12-09",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml"
     }
    ]
   }
@@ -116,7 +114,12 @@
   "0001950047-26-006396",
   "0001045810-26-000101",
   "0001045810-26-000100",
-  "0001818224-26-000008"
+  "0001818224-26-000008",
+  "0001243821-26-000009",
+  "0001696841-26-000018",
+  "0001283854-26-000012",
+  "0002152188-26-000009",
+  "0001588670-26-000016"
  ],
  "newsSeen": [
   "pwc reportedly weighs resigning as nvidia’s auditor",
