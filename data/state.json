@@ -1,9 +1,8 @@
 {
  "lastDigestSlot": "2026-12-10T00:00:00.000Z",
  "activeAlertKeys": [
-  "lvl:BTC:above:48400",
-  "lvl:XRP:above:0.811",
-  "h1:CKB:2026-12-10T07:45"
+  "h1:RITUAL:2026-12-10T08:40",
+  "h1:EDEN:2026-12-10T08:40"
  ],
- "lastRun": "2026-12-10T07:45:48.818Z"
+ "lastRun": "2026-12-10T08:40:49.525Z"
 }
