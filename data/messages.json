@@ -1,5 +1,18 @@
 [
  {
+  "id": "cloud:2026-12-10T07:45:53.845Z",
+  "time": "2026-12-10T07:45:53.845Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 1 个:CKB -4.8%",
+  "lines": [
+   "CKB 55分 -4.8% · $0.001337 · 24h +1.4% ⚠MICRO/EXTENDED · RPE-3 MOM+ ATL-N"
+  ],
+  "keys": [
+   "h1:CKB:2026-12-10T07:45"
+  ]
+ },
+ {
   "id": "cloud:2026-12-10T06:50:44.456Z",
   "time": "2026-12-10T06:50:44.456Z",
   "src": "cloud",
@@ -2044,27 +2057,6 @@
    "h1:CKB:2026-12-06T06:04",
    "h1:STRK:2026-12-06T06:04",
    "h1:NEXO:2026-12-06T06:04"
-  ]
- },
- {
-  "id": "cloud:2026-12-06T05:08:56.039Z",
-  "time": "2026-12-06T05:08:56.039Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 5 个:CKB -13.3% ZK -5.4% BTW -5.3% 等",
-  "lines": [
-   "CKB 55分 -13.3% · $0.001523 · 24h +49.8% ⚠MICRO/EXTENDED · RPE-1 MOM+ ATL-N",
-   "ZK 55分 -5.4% · $0.005990 · 24h +17.0% ⚠MICRO · ATL-N",
-   "BTW 55分 -5.3% · $2.49 · 24h -20.2% ⚠POST-PUMP/EXTENDED · RPE-2 MOM+ CRASH",
-   "STRK 55分 -4.0% · $0.0566 · 24h +42.6% ⚠EXTENDED · RPE-1 MOM+ ATL-N",
-   "RITUAL 55分 -3.9% · $0.0520 · 24h -26.5% ⚠MICRO/POST-PUMP/EXTENDED · MOM+ CRASH"
-  ],
-  "keys": [
-   "h1:CKB:2026-12-06T05:08",
-   "h1:ZK:2026-12-06T05:08",
-   "h1:BTW:2026-12-06T05:08",
-   "h1:STRK:2026-12-06T05:08",
-   "h1:RITUAL:2026-12-06T05:08"
   ]
  }
 ]
