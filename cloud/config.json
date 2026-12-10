@@ -45,69 +45,12 @@
         "name": "英伟达",
         "ticker": "NVDA",
         "cik": "0001045810",
-        "expect": [
-          {
-            "form": "10-Q",
-            "period": "2026-10-25",
-            "deadline": "2026-12-09T22:30:00Z",
-            "note": "三季度季报(10-Q)"
-          }
-        ]
+        "expect": []
       }
     ],
-    "news": [
-      {
-        "label": "英伟达审计师辞任/更换",
-        "q": "Nvidia PwC",
-        "level": "crit",
-        "all": [
-          "nvidia|英伟达",
-          "pwc|pricewaterhouse|auditor|审计",
-          "resign|quit|dismiss|fired|steps? down|terminat|new auditor|replac\\w* (its |as )?auditor|auditor (change|switch)|辞任|辞去|辞职|解聘|更换审计|终止合作|不再担任"
-        ]
-      },
-      {
-        "label": "英伟达审计师辞任/更换",
-        "q": "Nvidia auditor resigns",
-        "level": "crit",
-        "all": [
-          "nvidia",
-          "pwc|pricewaterhouse|auditor",
-          "resign|quit|dismiss|fired|steps? down|terminat|new auditor|replac\\w* (its |as )?auditor|auditor (change|switch)"
-        ]
-      },
-      {
-        "label": "英伟达审计师辞任/更换",
-        "q": "英伟达 普华永道 审计",
-        "level": "crit",
-        "all": [
-          "英伟达|nvidia",
-          "普华永道|审计|pwc",
-          "辞任|辞去|辞职|解聘|更换审计|终止合作|不再担任"
-        ]
-      },
-      {
-        "label": "英伟达季报提交/逾期",
-        "q": "Nvidia 10-Q",
-        "level": "imp",
-        "all": [
-          "nvidia",
-          "10-q|quarterly report|quarterly filing",
-          "\\bfiles\\b|\\bfiled\\b|submits|submitted|misses|missed|deadline pass|fails to file"
-        ]
-      },
-      {
-        "label": "英伟达交易所不合规/退市",
-        "q": "Nvidia Nasdaq deficiency notice",
-        "level": "crit",
-        "all": [
-          "nvidia",
-          "deficiency|non-?compliance|delist"
-        ]
-      }
-    ]
+    "news": []
   },
-  "_watch": "公司公告盯梢。edgar=直接读 SEC 官方申报(季报是否按时、8-K 审计师变更/财报不可依赖/不合规通知/高管变动);expect 里写预期的季报和截止时间(UTC)。news=新闻搜索,标题必须同时命中 all 里每一组关键词才算,推测性标题(如果/可能/会不会)不算。每次接力等待期间 SEC 每 everyMin 分钟查一次、新闻每 newsEveryMin 分钟查一次,有新情况立刻发邮件并写进App消息。想盯别的公司:照英伟达的格式加一条,cik 在 SEC 网站查。",
+  "_watch": "12/10 起:英伟达季报已按时提交,预期季报和新闻搜索已关闭,只保留 SEC 重大 8-K(审计师变更/财报不可依赖/交易所不合规/高管变动)。要恢复新闻搜索,把旧的 news 规则加回来(见 git 历史)。公司公告盯梢。edgar=直接读 SEC 官方申报(季报是否按时、8-K 审计师变更/财报不可依赖/不合规通知/高管变动);expect 里写预期的季报和截止时间(UTC)。news=新闻搜索,标题必须同时命中 all 里每一组关键词才算,推测性标题(如果/可能/会不会)不算。每次接力等待期间 SEC 每 everyMin 分钟查一次、新闻每 newsEveryMin 分钟查一次,有新情况立刻发邮件并写进App消息。想盯别的公司:照英伟达的格式加一条,cik 在 SEC 网站查。",
 
   "watchlist": [],
   "_watchlist": "自选标的(小写symbol),例如 [\"sol\",\"ena\",\"render\"]。邮件里会单列,并按下面的阈值触发提醒。",
