@@ -1,5 +1,20 @@
 [
  {
+  "id": "watch:2026-12-10T00:00:58.724Z",
+  "time": "2026-12-10T00:00:58.724Z",
+  "src": "watch",
+  "kind": "alert",
+  "title": "盯梢:新闻线索:英伟达季报提交/逾期",
+  "lines": [
+   "Nvidia Files Delayed 10-Q Report Before Final SEC Deadline - Yahoo Finance",
+   "Yahoo Finance · Wed, 09 Dec 2026 22:12:13 GMT",
+   "(新闻,未经官方文件确认;以SEC申报为准)"
+  ],
+  "keys": [
+   "news:nvidia files delayed 10-q report before final sec deadline"
+  ]
+ },
+ {
   "id": "watch:2026-12-09T23:45:38.125Z",
   "time": "2026-12-09T23:45:38.125Z",
   "src": "watch",
