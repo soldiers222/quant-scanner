@@ -1,38 +1,15 @@
 {
- "lastCheck": "2026-12-10T00:21:18.163Z",
+ "lastCheck": "2026-12-10T01:14:55.686Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
    "n": 60
-  },
-  "news:英伟达审计师辞任/更换": {
-   "ok": true,
-   "n": 25
-  },
-  "news:英伟达季报提交/逾期": {
-   "ok": true,
-   "n": 100
-  },
-  "news:英伟达交易所不合规/退市": {
-   "ok": true,
-   "n": 17
   }
  },
  "status": {
   "NVDA": {
    "name": "英伟达",
-   "expect": [
-    {
-     "form": "10-Q",
-     "period": "2026-10-25",
-     "note": "三季度季报(10-Q)",
-     "deadline": "2026-12-09T22:30:00Z",
-     "filed": true,
-     "filedOn": "2026-12-09",
-     "onTime": true,
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-    }
-   ],
+   "expect": [],
    "recent": [
     {
      "form": "4",
@@ -75,78 +52,7 @@
    ]
   }
  },
- "news": [
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "PwC reportedly weighs resigning as Nvidia’s auditor - Crypto Briefing",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE91VkhVQ19LejZqYlJoOWwxSnBMWE5rRmxubzR2aGk0c0d6SWM2Y1gzM1hPQ3VYTEtTVGdETC1LbWxsb0tCZHRKZFd6S0swMG05Wmd6VlhpdUJqOHNCODFzV3dLRmJKWE84ckQyOWhQUFpKSk1MWDVwOVBsdFUxY3M?oc=5",
-   "pub": "Tue, 08 Dec 2026 19:54:54 GMT",
-   "source": "Crypto Briefing"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "PwC reportedly weighs resigning as Nvidia’s auditor after control weaknesses disclosure - PrimeXBT",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc29UX3RabmpLaTFQWGVtT3cxWk5GU1did2RzVEU4Rk04bkszOWJoRzd0d1pONGVHTGQ1VHR5WlpwSW9NbExGUkxObjlzZDJsOHRQQWNjR0NnZThLczFvNGFMSmhmOHJiaXY3NEtfODV6ZkdOeHJoMkdLci01RlB6bXFyZ0ZFcjNuNHB0bFBvVm9RRDdzREMzYUdjSXc4dUtZYll2TjNfYjl5Ukk?oc=5",
-   "pub": "Tue, 08 Dec 2026 20:02:16 GMT",
-   "source": "PrimeXBT"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "ETF Movement | CSOP 2x Short NVIDIA (07388) surges over 9% in early trading as NVIDIA's internal control crisis intensifies; PwC may resign as auditor - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUXRhd2o5ZnlIaE5MVkgxMXJJZUpRM3VHbDMtSG0tdHphMGFVMXFXcHhVZkdfcGJsN3BiX1F2czhMb0Z0ZGptdF9jQ3J0Yjc4ZlJkT2ZXQXNSV3YyUnlVaWtoNWh5d2VFal9Lc1V5TWMwNHNua2pSNEN1bEtFdHdURVg1SWluU3YxalpRY2JkWjRwdHJ6QzRxSmpXY0Y?oc=5",
-   "pub": "Wed, 09 Dec 2026 03:40:35 GMT",
-   "source": "富途牛牛"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "U.S. Stock Preview | The Federal Reserve's FOMC interest rate decision will be announced at 03:00 tonight; Jensen Huang will attend a closed-door House hearing at 23:00 tonight, and PwC is reportedly considering resigning as NVIDIA's auditor; Synopsys ro - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOE9qNnMtSnI2UFpzamJ4NjFzcGhaS3dXam81dmFGdXZRS2JBc0RLQ1BKN3poc0RyMTI0NW9LNXo4QXlrZUVIU1pBQjJJVGVod29BM3pjWjBPeU50TmNpRkFucXpaa20wdHN2QXZvbVQtTG5mNGgzaEdKVElmT2ZWZTFqU2ZZdFM0UGdxTWoyQXdlTmFYeEIxelB1LWVkZFlBeVE?oc=5",
-   "pub": "Wed, 09 Dec 2026 12:46:54 GMT",
-   "source": "富途牛牛"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "Futu Morning Brief | The market expects a 25-basis-point rate hike in December, with next year's forecasts and the wording of the statement taking center stage; NVIDIA is approaching the 10-Q filing deadline, and PwC is reportedly considering resigning as au - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNEdvNDI2WC16TC1ETGNZVUQyeVZMQlowd0tXVGR0RTMtOTN5WkxCaWgxM05hU0dmMjl0dHBJU3QzSkljV1FPWkJ5ck9nQ3ZvVTJYeXlVUlR0TnAwa1VScl9hbFJzdC1YV1hYQXpGdjJZU0FPeWszdHU3WUVUX0czQ3BrRnllZjJsSFpCei1xYnd0SDZvZ2xIOFNKUTNLUQ?oc=5",
-   "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
-   "source": "富途牛牛"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "PwC reportedly weighs resigning as Nvidia’s auditor - Crypto Briefing",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE91VkhVQ19LejZqYlJoOWwxSnBMWE5rRmxubzR2aGk0c0d6SWM2Y1gzM1hPQ3VYTEtTVGdETC1LbWxsb0tCZHRKZFd6S0swMG05Wmd6VlhpdUJqOHNCODFzV3dLRmJKWE84ckQyOWhQUFpKSk1MWDVwOVBsdFUxY3M?oc=5",
-   "pub": "Tue, 08 Dec 2026 19:54:54 GMT",
-   "source": "Crypto Briefing"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "PwC reportedly weighs resigning as Nvidia’s auditor after control weaknesses disclosure - PrimeXBT",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc29UX3RabmpLaTFQWGVtT3cxWk5GU1did2RzVEU4Rk04bkszOWJoRzd0d1pONGVHTGQ1VHR5WlpwSW9NbExGUkxObjlzZDJsOHRQQWNjR0NnZThLczFvNGFMSmhmOHJiaXY3NEtfODV6ZkdOeHJoMkdLci01RlB6bXFyZ0ZFcjNuNHB0bFBvVm9RRDdzREMzYUdjSXc4dUtZYll2TjNfYjl5Ukk?oc=5",
-   "pub": "Tue, 08 Dec 2026 20:02:16 GMT",
-   "source": "PrimeXBT"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "U.S. Stock Preview | The Federal Reserve's FOMC interest rate decision will be announced at 03:00 tonight; Jensen Huang will attend a closed-door House hearing at 23:00 tonight, and PwC is reportedly considering resigning as NVIDIA's auditor; Synopsys ro - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOE9qNnMtSnI2UFpzamJ4NjFzcGhaS3dXam81dmFGdXZRS2JBc0RLQ1BKN3poc0RyMTI0NW9LNXo4QXlrZUVIU1pBQjJJVGVod29BM3pjWjBPeU50TmNpRkFucXpaa20wdHN2QXZvbVQtTG5mNGgzaEdKVElmT2ZWZTFqU2ZZdFM0UGdxTWoyQXdlTmFYeEIxelB1LWVkZFlBeVE?oc=5",
-   "pub": "Wed, 09 Dec 2026 12:46:54 GMT",
-   "source": "富途牛牛"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "ETF Movement | CSOP 2x Short NVIDIA (07388) surges over 9% in early trading as NVIDIA's internal control crisis intensifies; PwC may resign as auditor - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUXRhd2o5ZnlIaE5MVkgxMXJJZUpRM3VHbDMtSG0tdHphMGFVMXFXcHhVZkdfcGJsN3BiX1F2czhMb0Z0ZGptdF9jQ3J0Yjc4ZlJkT2ZXQXNSV3YyUnlVaWtoNWh5d2VFal9Lc1V5TWMwNHNua2pSNEN1bEtFdHdURVg1SWluU3YxalpRY2JkWjRwdHJ6QzRxSmpXY0Y?oc=5",
-   "pub": "Wed, 09 Dec 2026 03:40:35 GMT",
-   "source": "富途牛牛"
-  },
-  {
-   "label": "英伟达审计师辞任/更换",
-   "title": "Futu Morning Brief | The market expects a 25-basis-point rate hike in December, with next year's forecasts and the wording of the statement taking center stage; NVIDIA is approaching the 10-Q filing deadline, and PwC is reportedly considering resigning as au - 富途牛牛",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNEdvNDI2WC16TC1ETGNZVUQyeVZMQlowd0tXVGR0RTMtOTN5WkxCaWgxM05hU0dmMjl0dHBJU3QzSkljV1FPWkJ5ck9nQ3ZvVTJYeXlVUlR0TnAwa1VScl9hbFJzdC1YV1hYQXpGdjJZU0FPeWszdHU3WUVUX0czQ3BrRnllZjJsSFpCei1xYnd0SDZvZ2xIOFNKUTNLUQ?oc=5",
-   "pub": "Tue, 08 Dec 2026 23:56:34 GMT",
-   "source": "富途牛牛"
-  }
- ],
+ "news": [],
  "seen": [
   "0001921094-26-001293",
   "0001045810-26-000095",
