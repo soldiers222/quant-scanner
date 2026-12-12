@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-12T16:45:34.612Z",
+  "time": "2026-12-12T16:45:34.612Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:CASINO +254.1% FIGHT -9.7% PIEVERSE +4.2%",
+  "lines": [
+   "CASINO 1h +254.1% · $0.0819 · 24h +532.9% ⚠MICRO/EXTENDED · MOM+",
+   "FIGHT 55分 -9.7% · $0.0278 · 24h -21.2% ⚠MICRO/POST-PUMP · RPE-2 MOM+ CRASH",
+   "PIEVERSE 55分 +4.2% · $4.47 · 24h -3.6% ⚠POST-PUMP · MOM+"
+  ],
+  "keys": [
+   "h1:CASINO:2026-12-12T16:45",
+   "h1:FIGHT:2026-12-12T16:45",
+   "h1:PIEVERSE:2026-12-12T16:45"
+  ]
+ },
+ {
   "id": "cloud:2026-12-12T15:50:10.470Z",
   "time": "2026-12-12T15:50:10.470Z",
   "src": "cloud",
@@ -1952,23 +1969,6 @@
    "h1:BTW:2026-12-08T21:44",
    "h1:BSV:2026-12-08T21:44",
    "h1:FF:2026-12-08T21:44"
-  ]
- },
- {
-  "id": "cloud:2026-12-08T20:48:56.086Z",
-  "time": "2026-12-08T20:48:56.086Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 3 个:FF -5.9% ZETA +3.9% WIN +3.6%",
-  "lines": [
-   "FF 55分 -5.9% · $0.0477 · 24h -5.5% · ATL-N WEAK",
-   "ZETA 55分 +3.9% · $0.0543 · 24h +1.1% ⚠MICRO/EXTENDED · RPE-3 MOM+ ATL-N",
-   "WIN 55分 +3.6% · $0.000055 · 24h +21.5% ⚠MICRO · ATL-N"
-  ],
-  "keys": [
-   "h1:FF:2026-12-08T20:48",
-   "h1:ZETA:2026-12-08T20:48",
-   "h1:WIN:2026-12-08T20:48"
   ]
  }
 ]
