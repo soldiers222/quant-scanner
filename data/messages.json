@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-13T17:34:31.153Z",
+  "time": "2026-12-13T17:34:31.153Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:RITUAL +9.4% EDEN +4.7% PREDICT -4.1%",
+  "lines": [
+   "RITUAL 55分 +9.4% · $0.0500 · 24h -7.0% ⚠MICRO · RPE-2 TRRP? WEAK",
+   "EDEN 55分 +4.7% · $0.1293 · 24h +39.0% ⚠MICRO/EXTENDED · MOM+ ATL-N",
+   "PREDICT 55分 -4.1% · $0.8076 · 24h -2.8% ⚠MICRO · QCI"
+  ],
+  "keys": [
+   "h1:RITUAL:2026-12-13T17:34",
+   "h1:EDEN:2026-12-13T17:34",
+   "h1:PREDICT:2026-12-13T17:34"
+  ]
+ },
+ {
   "id": "cloud:2026-12-13T16:39:41.185Z",
   "time": "2026-12-13T16:39:41.185Z",
   "src": "cloud",
@@ -1824,33 +1841,6 @@
   "keys": [
    "h1:FIGHT:2026-12-09T22:34",
    "h1:RITUAL:2026-12-09T22:34"
-  ]
- },
- {
-  "id": "cloud:2026-12-09T21:39:18.593Z",
-  "time": "2026-12-09T21:39:18.593Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "BTC 24h +5.9%,现价 $50194 等8条",
-  "lines": [
-   "BTC 24h +5.9%,现价 $50194",
-   "BTC 站上 $50000(现价 $50194) —— 整数关口",
-   "XRP 站上 $0.8110(现价 $0.8156) —— 低点后的反弹高点",
-   "ZETA 55分 +6.1% · $0.0334 · 24h -33.8% ⚠MICRO · ATL-N CRASH",
-   "CASHCAT 55分 +4.3% · $0.0526 · 24h +14.5% ⚠MICRO · RPE-1 VEX",
-   "MORPHO 55分 +4.1% · $1.27 · 24h +1.0% · RPE-2",
-   "BANANAS31 55分 -3.9% · $0.005124 · 24h +13.4% ⚠MICRO · ATL-N HCEP",
-   "ZRO 55分 +3.1% · $0.6816 · 24h +6.1% · RPE-3 VEX ATL-N WEAK"
-  ],
-  "keys": [
-   "btc24:up",
-   "lvl:BTC:above:50000",
-   "lvl:XRP:above:0.811",
-   "h1:ZETA:2026-12-09T21:39",
-   "h1:CASHCAT:2026-12-09T21:39",
-   "h1:MORPHO:2026-12-09T21:39",
-   "h1:BANANAS31:2026-12-09T21:39",
-   "h1:ZRO:2026-12-09T21:39"
   ]
  }
 ]
