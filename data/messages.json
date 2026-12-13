@@ -1,5 +1,18 @@
 [
  {
+  "id": "cloud:2026-12-13T18:29:36.444Z",
+  "time": "2026-12-13T18:29:36.444Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 1 个:RITUAL -13.1%",
+  "lines": [
+   "RITUAL 55分 -13.1% · $0.0434 · 24h -22.1% ⚠MICRO · CRASH TRRP? WEAK"
+  ],
+  "keys": [
+   "h1:RITUAL:2026-12-13T18:29"
+  ]
+ },
+ {
   "id": "cloud:2026-12-13T17:34:31.153Z",
   "time": "2026-12-13T17:34:31.153Z",
   "src": "cloud",
@@ -1826,21 +1839,6 @@
   ],
   "keys": [
    "h1:STRK:2026-12-09T23:29"
-  ]
- },
- {
-  "id": "cloud:2026-12-09T22:34:32.142Z",
-  "time": "2026-12-09T22:34:32.142Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:FIGHT -3.7% RITUAL +3.6%",
-  "lines": [
-   "FIGHT 55分 -3.7% · $0.0278 · 24h +16.1% ⚠MICRO",
-   "RITUAL 1h +3.6% · $0.0426 · 24h -16.5% ⚠MICRO · CRASH WEAK"
-  ],
-  "keys": [
-   "h1:FIGHT:2026-12-09T22:34",
-   "h1:RITUAL:2026-12-09T22:34"
   ]
  }
 ]
