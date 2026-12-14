@@ -1,5 +1,26 @@
 [
  {
+  "id": "cloud:2026-12-14T04:36:44.830Z",
+  "time": "2026-12-14T04:36:44.830Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 5 个:EDEN -5.8% CKB +3.3% RITUAL -3.2% 等",
+  "lines": [
+   "EDEN 55分 -5.8% · $0.1345 · 24h +78.3% ⚠MICRO/EXTENDED · MOM+",
+   "CKB 55分 +3.3% · $0.001253 · 24h +5.9% ⚠MICRO · RPE-3 VEX ATL-N WEAK",
+   "RITUAL 55分 -3.2% · $0.0456 · 24h -16.8% ⚠MICRO · CRASH TRRP? WEAK",
+   "IDOL 55分 -3.2% · $0.0269 · 24h -2.0% ⚠MICRO",
+   "FIGHT 55分 +3.2% · $0.0388 · 24h +16.2% ⚠MICRO/EXTENDED · MOM+"
+  ],
+  "keys": [
+   "h1:EDEN:2026-12-14T04:36",
+   "h1:CKB:2026-12-14T04:36",
+   "h1:RITUAL:2026-12-14T04:36",
+   "h1:IDOL:2026-12-14T04:36",
+   "h1:FIGHT:2026-12-14T04:36"
+  ]
+ },
+ {
   "id": "cloud:2026-12-14T03:41:19.617Z",
   "time": "2026-12-14T03:41:19.617Z",
   "src": "cloud",
@@ -1815,21 +1836,6 @@
    "h1:RITUAL:2026-12-10T09:36",
    "h1:EDEN:2026-12-10T09:36",
    "h1:MON:2026-12-10T09:36"
-  ]
- },
- {
-  "id": "cloud:2026-12-10T08:40:53.960Z",
-  "time": "2026-12-10T08:40:53.960Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:RITUAL +16.5% EDEN +5.4%",
-  "lines": [
-   "RITUAL 55分 +16.5% · $0.0514 · 24h +9.3% ⚠MICRO · RPE-3 VEX WEAK",
-   "EDEN 55分 +5.4% · $0.1458 · 24h +43.3% ⚠MICRO/EXTENDED · MOM+"
-  ],
-  "keys": [
-   "h1:RITUAL:2026-12-10T08:40",
-   "h1:EDEN:2026-12-10T08:40"
   ]
  }
 ]
