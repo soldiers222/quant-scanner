@@ -1,5 +1,25 @@
 [
  {
+  "id": "cloud:2026-12-16T12:21:50.309Z",
+  "time": "2026-12-16T12:21:50.309Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "简报｜近56分钟异动 4 个:PREDICT +7.5% RITUAL -5.4% JELLYJELLY +3.5% 等",
+  "lines": [
+   "弱势震荡 · BTC $43917 (24h -3.4%) · 总闸关 · SRR 0 · 多头154 · 回避/偏空35",
+   "PREDICT 56分 +7.5% · $0.7712 · 24h +9.4% ⚠MICRO · RPE-1 VEX TRRP?",
+   "RITUAL 1h -5.4% · $0.0350 · 24h -13.5% ⚠MICRO · ATL-N CRASH WEAK",
+   "JELLYJELLY 56分 +3.5% · $0.0630 · 24h +39.0% ⚠MICRO · MOM+",
+   "FLUID 56分 -3.5% · $0.9496 · 24h +4.3% ⚠MICRO · VEX ATL-N"
+  ],
+  "keys": [
+   "h1:PREDICT:2026-12-16T12:21",
+   "h1:RITUAL:2026-12-16T12:21",
+   "h1:JELLYJELLY:2026-12-16T12:21",
+   "h1:FLUID:2026-12-16T12:21"
+  ]
+ },
+ {
   "id": "cloud:2026-12-16T11:25:49.834Z",
   "time": "2026-12-16T11:25:49.834Z",
   "src": "cloud",
@@ -1929,27 +1949,6 @@
    "h1:NMR:2026-12-12T09:24",
    "h1:BTW:2026-12-12T09:24",
    "h1:TFUEL:2026-12-12T09:24"
-  ]
- },
- {
-  "id": "cloud:2026-12-12T08:29:01.693Z",
-  "time": "2026-12-12T08:29:01.693Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 5 个:BTW +7.8% CASHCAT +5.1% PROS +3.4% 等",
-  "lines": [
-   "BTW 55分 +7.8% · $3.85 · 24h +0.4% · RPE-1 MOM+",
-   "CASHCAT 55分 +5.1% · $0.0574 · 24h +16.6% ⚠MICRO",
-   "PROS 55分 +3.4% · $0.7388 · 24h +18.3% ⚠MICRO · RPE-1 MOM+",
-   "PREDICT 55分 -3.4% · $0.7801 · 24h +0.0% ⚠MICRO · QCI",
-   "FIGHT 55分 -3.3% · $0.0302 · 24h -16.9% ⚠MICRO/POST-PUMP · RPE-2 MOM+ CRASH"
-  ],
-  "keys": [
-   "h1:BTW:2026-12-12T08:29",
-   "h1:CASHCAT:2026-12-12T08:29",
-   "h1:PROS:2026-12-12T08:29",
-   "h1:PREDICT:2026-12-12T08:29",
-   "h1:FIGHT:2026-12-12T08:29"
   ]
  }
 ]
