@@ -1,9 +1,9 @@
 {
  "lastDigestSlot": "2026-12-16T12:00:00.000Z",
  "activeAlertKeys": [
+  "regime:弱势震荡",
   "lvl:BTC:below:45000",
-  "h1:FF:2026-12-16T20:38",
-  "h1:ZBCN:2026-12-16T20:38"
+  "h1:FIGHT:2026-12-16T21:33"
  ],
- "lastRun": "2026-12-16T20:37:56.831Z"
+ "lastRun": "2026-12-16T21:33:32.148Z"
 }
