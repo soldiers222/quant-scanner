@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-16T21:28:19.371Z",
+ "lastCheck": "2026-12-16T22:23:55.405Z",
  "sources": {
   "edgar:NVDA": {
    "ok": true,
@@ -11,6 +11,12 @@
    "name": "英伟达",
    "expect": [],
    "recent": [
+    {
+     "form": "4",
+     "filed": "2026-12-16",
+     "items": [],
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml"
+    },
     {
      "form": "144",
      "filed": "2026-12-14",
@@ -40,12 +46,6 @@
      "filed": "2026-12-11",
      "items": [],
      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000128385426000014/xslF345X06/wk-form4_1797026567.xml"
-    },
-    {
-     "form": "4",
-     "filed": "2026-12-11",
-     "items": [],
-     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000020/xslF345X06/wk-form4_1797026527.xml"
     }
    ]
   }
@@ -126,7 +126,8 @@
   "0002152188-26-000012",
   "0001283854-26-000014",
   "0001696841-26-000020",
-  "0001921094-26-001326"
+  "0001921094-26-001326",
+  "0001696841-26-000022"
  ],
  "newsSeen": [
   "pwc reportedly weighs resigning as nvidia’s auditor",
