@@ -2,8 +2,7 @@
  "lastDigestSlot": "2026-12-17T00:00:00.000Z",
  "activeAlertKeys": [
   "lvl:BTC:below:45000",
-  "h1:RAIN:2026-12-17T02:09",
-  "h1:PIEVERSE:2026-12-17T02:09"
+  "h1:LIT:2026-12-17T03:04"
  ],
- "lastRun": "2026-12-17T02:09:24.176Z"
+ "lastRun": "2026-12-17T03:04:20.503Z"
 }
