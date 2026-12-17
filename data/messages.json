@@ -1,5 +1,28 @@
 [
  {
+  "id": "cloud:2026-12-17T21:28:10.013Z",
+  "time": "2026-12-17T21:28:10.013Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 6 个:PROM -4.7% O -4.7% PIEVERSE -3.6% 等",
+  "lines": [
+   "PROM 1h -4.7% · $3.92 · 24h -14.3% ⚠MICRO · RPE-2 ATL-N CRASH TRRP? WEAK",
+   "O 55分 -4.7% · $1.05 · 24h -7.0% ⚠POST-PUMP · MOM+",
+   "PIEVERSE 55分 -3.6% · $4.01 · 24h -14.4% · RPE-2 CRASH",
+   "FIGHT 55分 +3.3% · $0.0377 · 24h -5.7% ⚠MICRO · MOM+ TRRP?",
+   "SKY 55分 +3.3% · $0.0483 · 24h +16.9%",
+   "INIT 55分 -3.0% · $0.2357 · 24h +41.3% ⚠MICRO · HCEP"
+  ],
+  "keys": [
+   "h1:PROM:2026-12-17T21:28",
+   "h1:O:2026-12-17T21:28",
+   "h1:PIEVERSE:2026-12-17T21:28",
+   "h1:FIGHT:2026-12-17T21:28",
+   "h1:SKY:2026-12-17T21:28",
+   "h1:INIT:2026-12-17T21:28"
+  ]
+ },
+ {
   "id": "cloud:2026-12-17T20:33:21.974Z",
   "time": "2026-12-17T20:33:21.974Z",
   "src": "cloud",
@@ -1969,23 +1992,6 @@
   ],
   "keys": [
    "h1:RITUAL:2026-12-13T18:29"
-  ]
- },
- {
-  "id": "cloud:2026-12-13T17:34:31.153Z",
-  "time": "2026-12-13T17:34:31.153Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 3 个:RITUAL +9.4% EDEN +4.7% PREDICT -4.1%",
-  "lines": [
-   "RITUAL 55分 +9.4% · $0.0500 · 24h -7.0% ⚠MICRO · RPE-2 TRRP? WEAK",
-   "EDEN 55分 +4.7% · $0.1293 · 24h +39.0% ⚠MICRO/EXTENDED · MOM+ ATL-N",
-   "PREDICT 55分 -4.1% · $0.8076 · 24h -2.8% ⚠MICRO · QCI"
-  ],
-  "keys": [
-   "h1:RITUAL:2026-12-13T17:34",
-   "h1:EDEN:2026-12-13T17:34",
-   "h1:PREDICT:2026-12-13T17:34"
   ]
  }
 ]
