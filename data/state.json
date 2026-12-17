@@ -1,8 +1,8 @@
 {
  "lastDigestSlot": "2026-12-17T00:00:00.000Z",
  "activeAlertKeys": [
-  "lvl:BTC:below:45000",
-  "h1:NOT:2026-12-17T05:50"
+  "h1:FIGR_HELOC:2026-12-17T06:45",
+  "h1:FLOKI:2026-12-17T06:45"
  ],
- "lastRun": "2026-12-17T05:50:06.467Z"
+ "lastRun": "2026-12-17T06:45:06.444Z"
 }
