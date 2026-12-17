@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-17T22:23:38.089Z",
+  "time": "2026-12-17T22:23:38.089Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:JELLYJELLY -5.1% O +4.8% PROM -3.3%",
+  "lines": [
+   "JELLYJELLY 55分 -5.1% · $0.0666 · 24h -0.3% ⚠MICRO · MOM+",
+   "O 55分 +4.8% · $1.10 · 24h -5.6% ⚠POST-PUMP · MOM+",
+   "PROM 55分 -3.3% · $3.79 · 24h -17.2% ⚠MICRO · RPE-2 ATL-N CRASH TRRP? WEAK"
+  ],
+  "keys": [
+   "h1:JELLYJELLY:2026-12-17T22:23",
+   "h1:O:2026-12-17T22:23",
+   "h1:PROM:2026-12-17T22:23"
+  ]
+ },
+ {
   "id": "cloud:2026-12-17T21:28:10.013Z",
   "time": "2026-12-17T21:28:10.013Z",
   "src": "cloud",
@@ -1979,19 +1996,6 @@
   ],
   "keys": [
    "h1:PI:2026-12-13T19:24"
-  ]
- },
- {
-  "id": "cloud:2026-12-13T18:29:36.444Z",
-  "time": "2026-12-13T18:29:36.444Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 1 个:RITUAL -13.1%",
-  "lines": [
-   "RITUAL 55分 -13.1% · $0.0434 · 24h -22.1% ⚠MICRO · CRASH TRRP? WEAK"
-  ],
-  "keys": [
-   "h1:RITUAL:2026-12-13T18:29"
   ]
  }
 ]
