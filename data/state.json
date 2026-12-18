@@ -2,10 +2,7 @@
  "lastDigestSlot": "2026-12-18T00:00:00.000Z",
  "activeAlertKeys": [
   "lvl:BTC:below:45000",
-  "h1:BEAM:2026-12-18T03:55",
-  "h1:JELLYJELLY:2026-12-18T03:55",
-  "h1:O:2026-12-18T03:55",
-  "h1:NMR:2026-12-18T03:55"
+  "h1:JELLYJELLY:2026-12-18T04:50"
  ],
- "lastRun": "2026-12-18T03:55:10.602Z"
+ "lastRun": "2026-12-18T04:50:18.260Z"
 }
