@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-18T18:39:02.375Z",
+  "time": "2026-12-18T18:39:02.375Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:LISTA +9.4% INIT -5.0% JELLYJELLY +3.0%",
+  "lines": [
+   "LISTA 55分 +9.4% · $0.1311 · 24h +45.4% ⚠MICRO · HCEP",
+   "INIT 55分 -5.0% · $0.2626 · 24h +11.5% ⚠MICRO/EXTENDED · MOM+ VEX",
+   "JELLYJELLY 55分 +3.0% · $0.0759 · 24h +0.0% ⚠MICRO · MOM+"
+  ],
+  "keys": [
+   "h1:LISTA:2026-12-18T18:39",
+   "h1:INIT:2026-12-18T18:39",
+   "h1:JELLYJELLY:2026-12-18T18:39"
+  ]
+ },
+ {
   "id": "cloud:2026-12-18T17:43:46.678Z",
   "time": "2026-12-18T17:43:46.678Z",
   "src": "cloud",
@@ -1992,25 +2009,6 @@
   "keys": [
    "h1:O:2026-12-14T15:38",
    "h1:BTW:2026-12-14T15:38"
-  ]
- },
- {
-  "id": "cloud:2026-12-14T14:43:11.899Z",
-  "time": "2026-12-14T14:43:11.899Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 4 个:EDEN +8.8% FIGHT +7.0% PREDICT -5.3% 等",
-  "lines": [
-   "EDEN 55分 +8.8% · $0.1651 · 24h +39.5% ⚠MICRO/EXTENDED · MOM+",
-   "FIGHT 55分 +7.0% · $0.0398 · 24h +8.4% ⚠MICRO/EXTENDED · MOM+ VEX",
-   "PREDICT 55分 -5.3% · $0.6568 · 24h -22.7% ⚠MICRO · RPE-2 CRASH",
-   "BTW 55分 +3.6% · $4.31 · 24h -1.1% ⚠EXTENDED · MOM+"
-  ],
-  "keys": [
-   "h1:EDEN:2026-12-14T14:43",
-   "h1:FIGHT:2026-12-14T14:43",
-   "h1:PREDICT:2026-12-14T14:43",
-   "h1:BTW:2026-12-14T14:43"
   ]
  }
 ]
