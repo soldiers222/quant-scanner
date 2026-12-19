@@ -1,10 +1,11 @@
 {
  "lastDigestSlot": "2026-12-19T12:00:00.000Z",
  "activeAlertKeys": [
+  "srr:ENA",
   "lvl:ETH:above:1510",
-  "h1:INIT:2026-12-19T19:30",
-  "h1:JELLYJELLY:2026-12-19T19:30",
-  "h1:USELESS:2026-12-19T19:30"
+  "h1:TEMO:2026-12-19T20:25",
+  "h1:INIT:2026-12-19T20:25",
+  "h1:GENIUS:2026-12-19T20:25"
  ],
- "lastRun": "2026-12-19T19:30:20.548Z"
+ "lastRun": "2026-12-19T20:25:32.806Z"
 }
