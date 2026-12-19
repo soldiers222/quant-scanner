@@ -1,8 +1,12 @@
 {
- "lastDigestSlot": "2026-12-19T00:00:00.000Z",
+ "lastDigestSlot": "2026-12-19T12:00:00.000Z",
  "activeAlertKeys": [
   "btc24:up",
-  "lvl:ETH:above:1510"
+  "lvl:ETH:above:1510",
+  "hi7:SOL:2026-12-19",
+  "hi7:XRP:2026-12-19",
+  "h1:KNTQ:2026-12-19T12:08",
+  "h1:INIT:2026-12-19T12:08"
  ],
- "lastRun": "2026-12-19T11:13:15.327Z"
+ "lastRun": "2026-12-19T12:08:26.694Z"
 }
