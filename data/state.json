@@ -1,8 +1,9 @@
 {
- "lastDigestSlot": "2026-12-18T12:00:00.000Z",
+ "lastDigestSlot": "2026-12-19T00:00:00.000Z",
  "activeAlertKeys": [
   "lvl:ETH:above:1510",
-  "h1:GALA:2026-12-18T23:15"
+  "h1:RITUAL:2026-12-19T00:10",
+  "h1:O:2026-12-19T00:10"
  ],
- "lastRun": "2026-12-18T23:15:22.546Z"
+ "lastRun": "2026-12-19T00:10:33.068Z"
 }
