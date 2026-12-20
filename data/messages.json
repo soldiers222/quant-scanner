@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-20T09:19:01.046Z",
+  "time": "2026-12-20T09:19:01.046Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:SKYAI +14.8% BTW -4.7% INIT +3.9%",
+  "lines": [
+   "SKYAI 55分 +14.8% · $0.0826 · 24h +31.6% ⚠MICRO/EXTENDED · MOM+ ATL-N",
+   "BTW 55分 -4.7% · $2.87 · 24h -19.5% · CRASH WEAK",
+   "INIT 55分 +3.9% · $0.3129 · 24h +0.5% ⚠MICRO/EXTENDED · MOM+"
+  ],
+  "keys": [
+   "h1:SKYAI:2026-12-20T09:19",
+   "h1:BTW:2026-12-20T09:19",
+   "h1:INIT:2026-12-20T09:19"
+  ]
+ },
+ {
   "id": "cloud:2026-12-20T08:23:44.755Z",
   "time": "2026-12-20T08:23:44.755Z",
   "src": "cloud",
@@ -1793,26 +1810,6 @@
    "lo7:XRP:2026-12-16",
    "h1:ICNT:2026-12-16T13:16",
    "h1:SPK:2026-12-16T13:16"
-  ]
- },
- {
-  "id": "cloud:2026-12-16T12:21:50.309Z",
-  "time": "2026-12-16T12:21:50.309Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "简报｜近56分钟异动 4 个:PREDICT +7.5% RITUAL -5.4% JELLYJELLY +3.5% 等",
-  "lines": [
-   "弱势震荡 · BTC $43917 (24h -3.4%) · 总闸关 · SRR 0 · 多头154 · 回避/偏空35",
-   "PREDICT 56分 +7.5% · $0.7712 · 24h +9.4% ⚠MICRO · RPE-1 VEX TRRP?",
-   "RITUAL 1h -5.4% · $0.0350 · 24h -13.5% ⚠MICRO · ATL-N CRASH WEAK",
-   "JELLYJELLY 56分 +3.5% · $0.0630 · 24h +39.0% ⚠MICRO · MOM+",
-   "FLUID 56分 -3.5% · $0.9496 · 24h +4.3% ⚠MICRO · VEX ATL-N"
-  ],
-  "keys": [
-   "h1:PREDICT:2026-12-16T12:21",
-   "h1:RITUAL:2026-12-16T12:21",
-   "h1:JELLYJELLY:2026-12-16T12:21",
-   "h1:FLUID:2026-12-16T12:21"
   ]
  }
 ]
