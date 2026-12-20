@@ -1,9 +1,9 @@
 {
- "lastDigestSlot": "2026-12-19T12:00:00.000Z",
+ "lastDigestSlot": "2026-12-20T00:00:00.000Z",
  "activeAlertKeys": [
   "srr:ENA",
   "lvl:ETH:above:1510",
-  "h1:GNO:2026-12-19T23:11"
+  "h1:O:2026-12-20T00:06"
  ],
- "lastRun": "2026-12-19T23:11:42.260Z"
+ "lastRun": "2026-12-20T00:06:32.464Z"
 }
