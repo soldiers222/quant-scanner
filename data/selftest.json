@@ -1,50 +1,51 @@
 {
- "time": "2026-12-10T00:18:55.194Z",
+ "time": "2026-12-21T23:27:33.172Z",
  "ok": true,
  "exitCode": 0,
  "scan": {
   "version": "6.2",
-  "time": "2026-12-10T00:18:54.539Z",
-  "regime": "Risk-On",
+  "time": "2026-12-21T23:27:32.678Z",
+  "regime": "弱势震荡",
   "pool": 250,
-  "covered": 212,
+  "covered": 218,
   "dropped": {
-   "stock": 37,
+   "stock": 31,
    "bad": 1,
    "dup": 0
   },
   "btc": {
    "s": "BTC",
    "id": "bitcoin",
-   "p": 50192,
-   "mc": 1010009582709,
+   "p": 44984,
+   "mc": 905276422852,
    "warn": [],
-   "c1h": -0.3474497190620873,
-   "mvSrc": "scan",
-   "c24": 5.84318,
-   "c7": -14.6689,
-   "c30": -32.8927,
-   "rsi": 67
+   "c1h": 0.4397,
+   "mvSrc": "cg",
+   "c24": -2.93758,
+   "c7": -2.7915,
+   "c30": -25.3416,
+   "rsi": 33
   },
   "gate": {
    "closed": true,
    "priceDowntrend": true,
    "monetaryTight": true
   },
-  "srr": [],
-  "longs": 154,
-  "avoid": 12,
-  "shorts": 31,
+  "srr": [
+   "ENA"
+  ],
+  "longs": 144,
+  "avoid": 16,
+  "shorts": 17,
   "alerts": [
-   "ALLO 近49分钟 -5.4%,现价 $0.1523",
-   "CASHCAT 近49分钟 +5.2%,现价 $0.0564",
-   "PONS 近49分钟 +5.0%,现价 $0.1446",
-   "RITUAL 近49分钟 +4.9%,现价 $0.0454",
-   "ZEC 近49分钟 +3.0%,现价 $796.53"
+   "BTC 跌破 $45000(现价 $44984) —— 整数位,反弹的支撑",
+   "INIT 1小时(CoinGecko字段,可能滞后) -11.3%,现价 $0.2331",
+   "ICNT 1小时(CoinGecko字段,可能滞后) +7.6%,现价 $0.4758",
+   "SKYAI 1小时(CoinGecko字段,可能滞后) -5.4%,现价 $0.0516"
   ]
  },
  "derivs": {
-  "time": "2026-12-10T00:18:53.370Z",
+  "time": "2026-12-21T23:27:28.646Z",
   "sources": {
    "binance": {
     "ok": false,
@@ -54,17 +55,17 @@
     "ok": false,
     "err": "HTTP 403"
    },
-   "hl": {
-    "ok": true,
-    "n": 179,
-    "fr": 179,
-    "oi": 179
-   },
    "okx": {
     "ok": true,
-    "n": 545,
-    "fr": 545,
-    "oi": 545
+    "n": 558,
+    "fr": 558,
+    "oi": 558
+   },
+   "hl": {
+    "ok": true,
+    "n": 178,
+    "fr": 178,
+    "oi": 178
    },
    "ls_binance": {
     "ok": false,
@@ -79,58 +80,58 @@
    }
   },
   "lsFrom": "okx",
-  "coins": 214,
+  "coins": 213,
   "majors": {
    "BTC": {
-    "fr": 0.0000036858683062999993,
-    "oi": 3850069706,
-    "px": 50181.8,
-    "dOi24": 5,
-    "dOi1": 0.5,
-    "ls": 1.47
+    "fr": -0.0000123163400529,
+    "oi": 3510966627,
+    "px": 44932.6,
+    "dOi24": 0.8,
+    "dOi1": 0.2,
+    "ls": 2.86
    },
    "ETH": {
-    "fr": -0.00004647030113915,
-    "oi": 2124380700,
-    "px": 1504.7849999999999,
-    "dOi24": 5.3,
-    "dOi1": 0.1,
-    "ls": 2.22
+    "fr": 0.0000630857481757,
+    "oi": 2042732429,
+    "px": 1480.995,
+    "dOi24": -6.1,
+    "dOi1": -0.8,
+    "ls": 2.75
    },
    "SOL": {
-    "fr": 0.000030244557814699996,
-    "oi": 412339102,
-    "px": 62.085,
-    "dOi24": 2.4,
-    "dOi1": -0.1,
-    "ls": 2.89
+    "fr": 0.000071793509243,
+    "oi": 437238818,
+    "px": 57.9025,
+    "dOi24": 2.2,
+    "dOi1": 0.7,
+    "ls": 3.31
    },
    "BNB": {
-    "fr": 0.000030660933218600007,
-    "oi": 46866347,
-    "px": 456.04499999999996,
-    "dOi24": 2.4,
-    "dOi1": 0.6,
-    "ls": 1.65
+    "fr": 0.000016849693745250002,
+    "oi": 52091280,
+    "px": 440.6375,
+    "dOi24": -1.1,
+    "dOi1": 0.2,
+    "ls": 2.41
    },
    "XRP": {
-    "fr": 2.224169071499996e-7,
-    "oi": 121640686,
-    "px": 0.81162,
-    "dOi24": -0.1,
-    "dOi1": 0.1,
-    "ls": 2.42
+    "fr": 0.00003063336195165,
+    "oi": 117587967,
+    "px": 0.75225,
+    "dOi24": 0,
+    "dOi1": 0,
+    "ls": 2.39
    }
   }
  },
  "ledger": {
-  "entries": 6928,
+  "entries": 10144,
   "init": 274,
   "since": "2026-11-16T09:59:34.351Z",
-  "pending": 4050
+  "pending": 3738
  },
  "watch": {
-  "lastCheck": "2026-12-10T00:18:55.186Z",
+  "lastCheck": "2026-12-21T23:27:33.166Z",
   "sources": {
    "edgar:NVDA": {
     "ok": true,
@@ -144,57 +145,55 @@
     "recent": [
      {
       "form": "4",
-      "filed": "2026-12-09",
+      "filed": "2026-12-16",
       "items": [],
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml"
-     },
-     {
-      "form": "10-Q",
-      "filed": "2026-12-09",
-      "items": [],
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-     },
-     {
-      "form": "8-K",
-      "filed": "2026-12-09",
-      "items": [
-       "5.02"
-      ],
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml"
      },
      {
       "form": "144",
-      "filed": "2026-12-07",
+      "filed": "2026-12-14",
       "items": [],
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000192109426001293/xsl144X01/primary_doc.xml"
-     },
-     {
-      "form": "NT 10-Q",
-      "filed": "2026-12-04",
-      "items": [],
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000192109426001326/xsl144X01/primary_doc.xml"
      },
      {
       "form": "4",
-      "filed": "2026-12-04",
+      "filed": "2026-12-11",
       "items": [],
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000119764726000015/xslF345X06/wk-form4_1796419973.xml"
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000124382126000011/xslF345X06/wk-form4_1797026742.xml"
+     },
+     {
+      "form": "4",
+      "filed": "2026-12-11",
+      "items": [],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml"
+     },
+     {
+      "form": "4",
+      "filed": "2026-12-11",
+      "items": [],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000215218826000012/xslF345X06/wk-form4_1797026626.xml"
+     },
+     {
+      "form": "4",
+      "filed": "2026-12-11",
+      "items": [],
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000128385426000014/xslF345X06/wk-form4_1797026567.xml"
      }
     ]
    }
   },
   "news": [],
   "log": [
-   "[2026-12-10T00:18:55.186Z] 盯梢检查:0 条新提醒 | edgar:NVDA:ok"
+   "[2026-12-21T23:27:33.166Z] 盯梢检查:0 条新提醒 | edgar:NVDA:ok"
   ]
  },
- "emailSubject": "⚠️ QUANT 定时简报+提醒｜近49分异动5个: ALLO -5.4% CASHCAT +5.2% PONS +5.0% 等｜BTC $50,192 (24h +5.8%)｜Risk-On｜总闸关｜SRR 0",
+ "emailSubject": "⚠️ QUANT 提醒｜1h异动3个: INIT -11.3% ICNT +7.6% SKYAI -5.4%｜BTC $44,984 (24h -2.9%)｜弱势震荡｜总闸关｜SRR 1",
  "log": [
-  "衍生品:214 个币,来源 hl+okx,多空比来源 okx",
-  "扫描完成(Top250):Risk-On · BTC $50,192 · 覆盖212 · SRR 0 · 多头154 · 回避/偏空43",
-  "提醒:5条新触发 / 9条处于触发状态;简报时段:到点;发邮件",
-  "账本:新记 9 条,回填 43 条,累计 6928 条",
-  "[DRY RUN] 未发信。主题:⚠️ QUANT 定时简报+提醒｜近49分异动5个: ALLO -5.4% CASHCAT +5.2% PONS +5.0% 等｜BTC $50,192 (24h +5.8%)｜Risk-On｜总闸关｜SRR 0",
+  "衍生品:213 个币,来源 okx+hl,多空比来源 okx",
+  "扫描完成(Top250):弱势震荡 · BTC $44,984 · 覆盖218 · SRR 1 · 多头144 · 回避/偏空33",
+  "提醒:4条新触发 / 5条处于触发状态;简报时段:未到;发邮件",
+  "账本:新记 4 条,回填 18 条,累计 10144 条",
+  "[DRY RUN] 未发信。主题:⚠️ QUANT 提醒｜1h异动3个: INIT -11.3% ICNT +7.6% SKYAI -5.4%｜BTC $44,984 (24h -2.9%)｜弱势震荡｜总闸关｜SRR 1",
   "          邮件已写入 out/email.html"
  ]
 }
