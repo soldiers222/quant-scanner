@@ -1,0 +1,60 @@
+name: btc-monitor
+
+# BTC 实时盯盘:一次运行约 5 小时 20 分,结束时触发下一次(接力)。定时触发只当保险。
+# 同一时间只有一个在跑;新的一轮启动后会补齐空档里的行情。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 */2 * * *'
+  push:
+    branches: [main]
+    paths: ['cloud/monitor/**', '.github/workflows/monitor.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: btc-monitor
+  cancel-in-progress: ${{ github.event_name == 'push' }}   # 改了代码就换成新版
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: 连接检查
+        run: node cloud/monitor/run.mjs --smoke
+      - name: 盯盘
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MON_GIT: '1'
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          CLAUDE_FIRE_URL: ${{ secrets.CLAUDE_FIRE_URL }}
+          CLAUDE_FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
+        run: |
+          git config user.name "quant-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = "true" ]; then
+            echo "::warning::仓库是私有的,不启用盯盘(避免耗尽 Actions 分钟数)"; exit 0
+          fi
+          start=$(date +%s)
+          node cloud/monitor/run.mjs --minutes 320 || echo "::error::盯盘程序异常退出"
+          # 跑得太短说明有故障:不接力,等定时触发再试,避免反复空转
+          if [ $(( $(date +%s) - start )) -gt 600 ]; then
+            gh workflow run monitor.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "已触发下一轮"
+          fi

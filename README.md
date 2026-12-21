@@ -135,3 +135,13 @@ npm ci
 QS_DRY_RUN=1 QS_FORCE_EMAIL=1 QS_MOCK=cloud/fixtures/sample-markets.json node cloud/scan.mjs
 # 不发信，邮件写到 out/email.html。样例行情是合成数据，仅用于测试流程。
 ```
+
+## BTC 实时盯盘(monitor)
+
+`cloud/monitor/` 持续接收 BTC 永续合约的公开行情,命中规则就发邮件;填了 `CLAUDE_FIRE_URL` 和 `CLAUDE_FIRE_TOKEN` 两个密钥后,同时唤起 Claude 任务。只发信号,不下单,不读取账户。
+
+- 入场信号带入场价、止损、止盈、张数;发出后按价格虚拟跟踪,到 1.5R、止盈、止损、超时再提醒。
+- 规则在 `engine.mjs`,回放用同一份代码:`node cloud/monitor/replay.mjs <历史数据目录> --all`。
+- 改参数:在 `cloud/config.json` 里加 `"monitor": { ... }`,会覆盖 `engine.mjs` 的默认值。
+- 停用:Actions → btc-monitor → Disable workflow。
+- 状态和最近的提醒在 `data/monitor.json`。

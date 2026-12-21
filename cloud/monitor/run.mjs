@@ -1,0 +1,187 @@
+// BTC 实时盯盘:持续接收行情,命中规则就发邮件,并(可选)唤起 Claude 任务。只发信号,不下单,不接触账户。
+// 用法: node cloud/monitor/run.mjs --minutes 320     | --smoke 只检查连接和数据,不发信号
+// 环境变量: SMTP_* / MAIL_TO(与扫描器共用);CLAUDE_FIRE_URL、CLAUDE_FIRE_TOKEN(可选);MON_GIT=1 提交状态;QS_DRY_RUN=1 不发信不唤起
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { DEFAULTS, evaluate, shocks, rangeBreak, derivEvents, allow, track } from './engine.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), env = process.env;
+const DATA = env.QS_DATA_DIR || path.join(ROOT, 'data'), STATE = path.join(DATA, 'monitor.json');
+const INST = 'BTC_USDC-PERPETUAL';
+const URLS = env.MON_WS_URL ? [env.MON_WS_URL] : ['wss://drb.coinbase.com/ws/api/v2', 'wss://www.deribit.com/ws/api/v2'];
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? Number(process.argv[i + 1]) : d; };
+const SMOKE = process.argv.includes('--smoke'), MINUTES = arg('--minutes', 320), DRY = env.QS_DRY_RUN === '1';
+const now = () => Date.now() / 1000 + Number(env.MON_CLOCK_OFFSET || 0);   // 偏移只用于离线测试
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const bj = (t) => new Date((t + 8 * 3600) * 1000).toISOString().slice(0, 16).replace('T', ' ');
+const readJson = async (p, fb) => { try { return JSON.parse(await fs.readFile(p, 'utf8')); } catch { return fb; } };
+const cfg = { ...DEFAULTS, ...((await readJson(path.join(ROOT, 'cloud/config.json'), {})).monitor || {}) };
+const WAKE_CAP = cfg.wakePerDay ?? 20;
+const st = await readJson(STATE, {});
+st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= [];
+
+/* ---------- 行情连接 ---------- */
+let ws, seq = 1, lastMsg = 0, price = null, hist = []; const waits = new Map();
+function connect(url) {
+  return new Promise((ok, bad) => {
+    const s = new WebSocket(url), t = setTimeout(() => { s.close(); bad(new Error('连接超时')); }, 15000);
+    s.onopen = () => { clearTimeout(t); ws = s; lastMsg = Date.now(); ok(); };
+    s.onerror = (e) => { clearTimeout(t); bad(new Error(e.message || '连接失败')); };
+    s.onclose = () => { if (ws === s) ws = null; for (const w of waits.values()) w.bad(new Error('连接断开')); waits.clear(); };
+    s.onmessage = (m) => {
+      lastMsg = Date.now(); let j; try { j = JSON.parse(m.data); } catch { return; }
+      if (j.id && waits.has(j.id)) { const w = waits.get(j.id); waits.delete(j.id); j.error ? w.bad(new Error(JSON.stringify(j.error))) : w.ok(j.result); }
+      else if (j.method === 'heartbeat' && j.params?.type === 'test_request') rpc('public/test', {}).catch(() => {});
+      else if (j.method === 'subscription' && j.params?.data?.last_price) onPrice(j.params.data.last_price);
+    };
+  });
+}
+function rpc(method, params) {
+  return new Promise((ok, bad) => {
+    if (!ws) return bad(new Error('未连接'));
+    const id = seq++, t = setTimeout(() => { waits.delete(id); bad(new Error(`${method} 超时`)); }, 15000);
+    waits.set(id, { ok: (r) => { clearTimeout(t); ok(r); }, bad: (e) => { clearTimeout(t); bad(e); } });
+    ws.send(JSON.stringify({ jsonrpc: '2.0', id, method, params }));
+  });
+}
+async function candles(res, sec, n) {   // 只返回已收完的
+  const t = now(), r = await rpc('public/get_tradingview_chart_data', { instrument_name: INST, resolution: res, start_timestamp: Math.floor((t - sec * (n + 1)) * 1000), end_timestamp: Math.floor(t * 1000) });
+  return r.ticks.map((k, i) => [k / 1000, r.open[i], r.high[i], r.low[i], r.close[i], r.volume[i]]).filter((k) => k[0] + sec <= t);
+}
+let urlIdx = 0, downSince = null;
+async function ensure() {
+  if (ws && Date.now() - lastMsg < 60000) return true;
+  if (ws) { try { ws.close(); } catch {} ws = null; }
+  downSince ||= Date.now();
+  const url = URLS[urlIdx++ % URLS.length];
+  try {
+    await connect(url);
+    await rpc('public/set_heartbeat', { interval: 30 });
+    await rpc('public/subscribe', { channels: [`ticker.${INST}.100ms`] });
+    const m = await candles('1', 60, 245);      // 用1分钟线补齐断线期间的价格,急涨急跌判断不留空档
+    hist = m.map((k) => [k[0] + 60, k[4]]);
+    console.log(`已连接 ${url},断开 ${Math.round((Date.now() - downSince) / 1000)} 秒`); downSince = null; urlIdx--; return true;
+  } catch (e) {
+    console.log(`::warning::连接失败 ${url}: ${e.message}`); try { ws?.close(); } catch {} ws = null;
+    if (Date.now() - downSince > 600000) await emit({ type: 'health', key: 'health:feed', title: '盯盘行情中断超过10分钟,正在重连' }, false);
+    await sleep(3000); return false;
+  }
+}
+
+/* ---------- 提醒 ---------- */
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+async function mail(subject, lines) {
+  if (DRY) { console.log(`[DRY] 邮件: ${subject}\n  ${lines.join('\n  ')}`); return; }
+  if (['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'MAIL_TO'].some((k) => !env[k])) { console.log('::warning::邮件未配置'); return; }
+  const { default: nm } = await import('nodemailer'); const port = Number(env.SMTP_PORT || 465);
+  await nm.createTransport({ host: env.SMTP_HOST, port, secure: port === 465, auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } })
+    .sendMail({ from: env.MAIL_FROM || `"BTC 盯盘" <${env.SMTP_USER}>`, to: env.MAIL_TO, subject, text: lines.join('\n'), html: `<div style="font-family:sans-serif;line-height:1.7">${lines.map((l) => `<div>${esc(l)}</div>`).join('')}</div>` });
+}
+async function wake(payload) {
+  st.wakes = st.wakes.filter((t) => t > now() - 86400);
+  if (st.wakes.length >= WAKE_CAP) { console.log('唤起次数已到每日上限'); return '已到每日上限'; }
+  if (DRY) { st.wakes.push(now()); console.log('[DRY] 唤起:', JSON.stringify(payload)); return '测试'; }
+  if (!env.CLAUDE_FIRE_URL || !env.CLAUDE_FIRE_TOKEN) return '未配置';
+  if (!/^https:\/\/api\.anthropic\.com\//.test(env.CLAUDE_FIRE_URL)) return '地址不对,未发送';
+  st.wakes.push(now());
+  try {   // 不自动重试:接口没有去重,重试可能开出两个会话
+    const r = await fetch(env.CLAUDE_FIRE_URL, { method: 'POST', signal: AbortSignal.timeout(20000), headers: { Authorization: `Bearer ${env.CLAUDE_FIRE_TOKEN}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text: JSON.stringify(payload) }) });
+    return r.ok ? '已唤起' : `失败 HTTP ${r.status}`;
+  } catch (e) { return `失败 ${e.name}`; }
+}
+let dirty = false;
+async function emit(ev, doWake, extra = []) {
+  const t = now(); if (ev.key && !allow(st.sent, ev, t, cfg)) return false;
+  if (SMOKE) return false;
+  const how = doWake ? await wake({ source: 'btc-monitor', time: new Date(t * 1000).toISOString(), price, ...ev }) : '仅邮件';
+  st.events = [{ t: Math.round(t), title: ev.title, price, how }, ...st.events].slice(0, 200); dirty = true;
+  console.log(`[${bj(t)}] ${ev.title} | ${price} | ${how}`);
+  try { await mail(`${ev.type === 'entry' ? '🎯' : ev.type === 'health' ? '⚠️' : '🔔'} ${ev.title}`, [`${bj(t)} 北京,现价 ${price}`, ...extra, `Claude:${how}`, '本邮件由 GitHub 自动发出,仅为规则信号,未下单。']); }
+  catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
+  return true;
+}
+const queue = []; let lastPt = 0;
+function onPrice(p) {
+  price = p; const t = now();
+  if (t - lastPt < 5) return; lastPt = t;
+  hist.push([t, p]); while (hist.length && hist[0][0] < t - 15000) hist.shift();
+  if (!SMOKE) for (const e of shocks(hist, t, p, cfg)) if (!queue.some((q) => q.key === e.key)) queue.push(e);
+}
+
+/* ---------- 扫描器状态(每小时更新一次的 regime/持仓量/费率) ---------- */
+let ctx = {};
+async function loadCtx() {
+  try {
+    let l, d;
+    if (env.MON_GIT === '1') {
+      execFileSync('git', ['fetch', '-q', '--depth', '1', 'origin', 'main'], { cwd: ROOT, stdio: 'pipe', timeout: 60000 });
+      const show = (f) => JSON.parse(execFileSync('git', ['show', `FETCH_HEAD:data/${f}`], { cwd: ROOT, maxBuffer: 3e7 }));
+      l = show('latest.json'); d = show('derivs.json');
+    } else { l = await readJson(path.join(DATA, 'latest.json')); d = await readJson(path.join(DATA, 'derivs.json')); }
+    const b = d?.coins?.BTC || {}, at = Date.parse(l.time) / 1000, stale = now() - at > 3 * 3600;
+    ctx = { at, stale, regime: stale ? null : l.regime, gateClosed: l.gate?.closed, fr: b.fr ?? 0, dOi1: b.dOi1 ?? 0 };
+    if (stale) await emit({ type: 'health', key: 'health:scan', title: '扫描器超过3小时没更新,暂停入场信号' }, false);
+    else if (st.ctxAt !== at) { for (const e of derivEvents(ctx, st.ctx, cfg)) await emit(e, false); st.ctxAt = at; st.ctx = ctx; }
+  } catch (e) { console.log(`::warning::读取扫描器状态失败: ${e.message}`); if (!ctx.at || now() - ctx.at > 3 * 3600) ctx = {}; }
+}
+/* ---------- 每根5m收完 ---------- */
+async function onClose() {
+  const [m5, h1, d1] = await Promise.all([candles('5', 300, 300), candles('60', 3600, 60), candles('1D', 86400, 30)]);
+  if (m5.length < 13 || h1.length < 25 || d1.length < 10) throw new Error(`K线不足 ${m5.length}/${h1.length}/${d1.length}`);
+  const last = m5.at(-1), age = now() - last[0] - 300;
+  if (last[0] <= (st.lastBar || 0)) return null;
+  const r = evaluate(m5.slice(-12), h1, d1, ctx, cfg);
+  if (SMOKE) return { m5, h1, d1, r };
+  for (const s of st.signals.filter((x) => !x.done)) for (const k of m5.filter((b) => b[0] > (st.lastBar || 0) && b[0] >= s.t - 1))
+    for (const what of track(s, k, r.ind.atr, cfg)) await emit({ type: 'manage', title: `BTC ${s.dir > 0 ? '多' : '空'}单信号:${what}`, signalId: s.id, what, entry: s.entry, stop: s.stop, tp1: s.tp1 }, true, [`信号入场 ${s.entry},止损 ${s.stop},止盈 ${s.tp1}`]);
+  if (age < 200) {     // 断线太久才补到的旧K线不再发入场信号
+    const b = rangeBreak(m5, r.ind, cfg); if (b) await emit(b, false);
+    for (const s of r.setups) {
+      if (st.signals.some((x) => !x.done)) break;     // 一次只跟一个
+      const t = last[0] + 300, sig = { id: `${t}-${s.dir > 0 ? 'L' : 'S'}`, t, regime: ctx.regime, ...s };
+      const side = s.dir > 0 ? '做多' : '做空';
+      if (await emit({ ...sig, type: 'entry', key: `entry:${s.kind}:${s.dir}`, title: `BTC ${side}信号 ${s.entry}`, expires: new Date((t + 600) * 1000).toISOString() }, true,
+        [`${s.kind}(${s.why}),市场状态 ${ctx.regime}`, `入场 ${s.entry}`, `止损 ${s.stop}(限价 ${s.stopLimit})`, `止盈 ${s.tp1}(${s.tpName}),盈亏比 ${s.rr}`, `张数 ${s.size},最大亏损约 ${s.riskUsd} USDC`, `到 ${s.breakeven} 可把止损移到保本`]))
+        { st.signals = [sig, ...st.signals].slice(0, 100); }
+    }
+  }
+  const i = r.ind; st.lastBar = last[0];
+  st.status = { time: new Date(now() * 1000).toISOString(), price: last[4], regime: ctx.regime, ma20: +i.ma.toFixed(1), atr: +i.atr.toFixed(1), range: [i.lo, i.hi], h1dir: i.h1dir, daily: i.daily, skips: r.skips };
+  console.log(`[${bj(now())}] ${last[4]} ${ctx.regime} MA20 ${i.ma.toFixed(0)} ATR ${i.atr.toFixed(0)} 区间 ${i.lo}-${i.hi} ${r.skips.join(';')}`);
+}
+async function save(push) {
+  if (SMOKE) return;
+  await fs.mkdir(DATA, { recursive: true }); await fs.writeFile(STATE, JSON.stringify(st, null, 1));
+  if (!push || env.MON_GIT !== '1') return;
+  const g = (...a) => execFileSync('git', a, { cwd: ROOT, stdio: 'pipe', timeout: 90000 });
+  for (let n = 0; n < 3; n++) try {
+    g('add', 'data/monitor.json'); try { g('diff', '--cached', '--quiet'); } catch { g('commit', '-q', '-m', `monitor: ${new Date().toISOString().slice(0, 16)}Z`); }
+    g('pull', '-q', '--rebase', '--autostash', 'origin', 'main'); g('push', '-q', 'origin', 'HEAD:main'); dirty = false; return;
+  } catch (e) { console.log(`推送失败(${n + 1}): ${String(e.stderr || e.message).slice(0, 200)}`); try { g('rebase', '--abort'); } catch {} await sleep(4000 * (n + 1)); }
+}
+
+/* ---------- 主循环 ---------- */
+if (SMOKE) {
+  for (const u of URLS) try {
+    lastMsg = 0; await connect(u); await rpc('public/subscribe', { channels: [`ticker.${INST}.100ms`] }); await loadCtx();
+    const { m5, h1, d1, r } = await onClose(); await sleep(3000);
+    console.log(`连接正常 ${u} | 现价 ${price} | 5m ${m5.length} 1h ${h1.length} 日线 ${d1.length} | 最新5m ${bj(m5.at(-1)[0])} 收 ${m5.at(-1)[4]} | 日线起点 ${new Date(d1.at(-1)[0] * 1000).toISOString()} | ${ctx.regime} MA20 ${r.ind.ma.toFixed(1)} ATR ${r.ind.atr.toFixed(1)} 区间 ${r.ind.lo}-${r.ind.hi}`); ws.close(); ws = null;
+  } catch (e) { console.log(`连接失败 ${u}: ${e.message}`); try { ws?.close(); } catch {} ws = null; }
+  process.exit(0);
+}
+const end = Date.now() + MINUTES * 60000; let nextBar = 0, nextCtx = 0, nextPush = Date.now() + 120000, stop = false, fails = 0;
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; });
+while (!stop && Date.now() < end) {
+  if (!(await ensure())) continue;
+  if (Date.now() >= nextCtx) { await loadCtx(); nextCtx = Date.now() + 600000; }
+  while (queue.length) { const e = queue.shift(); await emit(e, e.win !== '4小时', [`最近${e.win}变化 ${e.pct}%`]); }
+  if (now() >= nextBar) {
+    try { await onClose(); fails = 0; nextBar = (Math.floor(now() / 300) + 1) * 300 + 3; }
+    catch (e) { console.log(`::warning::计算出错: ${e.message}`); nextBar = now() + 10; if (++fails === 30) await emit({ type: 'health', key: 'health:calc', title: '盯盘计算连续出错,请检查' }, false); }
+  }
+  if (dirty || Date.now() >= nextPush) { await save(true); dirty = false; nextPush = Date.now() + 3600000; }
+  await sleep(500);
+}
+await save(true); console.log('本轮结束'); process.exit(0);
