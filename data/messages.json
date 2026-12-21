@@ -1,5 +1,28 @@
 [
  {
+  "id": "cloud:2026-12-21T17:33:01.979Z",
+  "time": "2026-12-21T17:33:01.979Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "进入 Risk-Off(此前:弱势震荡) 等6条",
+  "lines": [
+   "进入 Risk-Off(此前:弱势震荡)",
+   "SKYAI 56分 -12.0% · $0.0771 · 24h -19.9% ⚠MICRO/POST-PUMP · MOM+ ATL-N CRASH",
+   "BTW 56分 +8.7% · $1.63 · 24h +9.8% · RPE-3 TRRP? WEAK",
+   "IDOL 56分 -3.6% · $0.0240 · 24h -6.1% ⚠MICRO · RPE-2",
+   "FIGHT 56分 -3.5% · $0.0306 · 24h -17.3% ⚠MICRO · RPE-2 CRASH WEAK",
+   "INIT 56分 -3.0% · $0.2347 · 24h -29.6% ⚠MICRO/POST-PUMP · MOM+ CRASH"
+  ],
+  "keys": [
+   "regime:Risk-Off",
+   "h1:SKYAI:2026-12-21T17:33",
+   "h1:BTW:2026-12-21T17:33",
+   "h1:IDOL:2026-12-21T17:33",
+   "h1:FIGHT:2026-12-21T17:33",
+   "h1:INIT:2026-12-21T17:33"
+  ]
+ },
+ {
   "id": "cloud:2026-12-21T16:37:13.408Z",
   "time": "2026-12-21T16:37:13.408Z",
   "src": "cloud",
@@ -1836,35 +1859,6 @@
    "h1:JELLYJELLY:2026-12-17T19:38",
    "h1:USELESS:2026-12-17T19:38",
    "h1:INIT:2026-12-17T19:38"
-  ]
- },
- {
-  "id": "cloud:2026-12-17T18:42:44.168Z",
-  "time": "2026-12-17T18:42:44.168Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 9 个:O +12.8% CAP +9.9% JELLYJELLY +5.3% 等",
-  "lines": [
-   "O 55分 +12.8% · $0.8749 · 24h -26.9% ⚠MICRO · RPE-2 MOM+ CRASH",
-   "CAP 55分 +9.9% · $0.0914 · 24h -24.3% ⚠MICRO · CRASH WEAK",
-   "JELLYJELLY 55分 +5.3% · $0.0756 · 24h +8.4% ⚠MICRO · MOM+ VEX",
-   "FIL 55分 -5.1% · $0.4485 · 24h +17.1% · ATL-N HCEP",
-   "BR 55分 -4.4% · $0.3593 · 24h +3.3% ⚠MICRO · MOM+",
-   "FIGR_HELOC 55分 -4.3% · $1.01 · 24h +0.3% · HCEP",
-   "PIEVERSE 55分 -3.7% · $3.89 · 24h -14.9% · RPE-2 CRASH",
-   "STRK 55分 -3.6% · $0.0424 · 24h +10.0% · VEX ATL-N",
-   "MON 55分 +3.4% · $0.008365 · 24h +18.0%"
-  ],
-  "keys": [
-   "h1:O:2026-12-17T18:42",
-   "h1:CAP:2026-12-17T18:42",
-   "h1:JELLYJELLY:2026-12-17T18:42",
-   "h1:FIL:2026-12-17T18:42",
-   "h1:BR:2026-12-17T18:42",
-   "h1:FIGR_HELOC:2026-12-17T18:42",
-   "h1:PIEVERSE:2026-12-17T18:42",
-   "h1:STRK:2026-12-17T18:42",
-   "h1:MON:2026-12-17T18:42"
   ]
  }
 ]
