@@ -5,7 +5,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { DEFAULTS, evaluate, shocks, rangeBreak, derivEvents, allow, track } from './engine.mjs';
+import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './engine.mjs';
+import { BO, step, to4h, channel, view, atr } from './breakout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), env = process.env;
 const DATA = env.QS_DATA_DIR || path.join(ROOT, 'data'), STATE = path.join(DATA, 'monitor.json');
@@ -20,7 +21,8 @@ const readJson = async (p, fb) => { try { return JSON.parse(await fs.readFile(p,
 const cfg = { ...DEFAULTS, ...((await readJson(path.join(ROOT, 'cloud/config.json'), {})).monitor || {}) };
 const WAKE_CAP = cfg.wakePerDay ?? 20;
 const st = await readJson(STATE, {});
-st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= [];
+st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= []; st.bo ||= { pos: null, closed: [], since: null };
+const bo = { ...BO, ...(cfg.breakout || {}) };
 
 /* ---------- 行情连接 ---------- */
 let ws, seq = 1, lastMsg = 0, price = null, hist = []; const waits = new Map();
@@ -61,7 +63,7 @@ async function ensure() {
     await rpc('public/set_heartbeat', { interval: 30 });
     await rpc('public/subscribe', { channels: [`ticker.${INST}.100ms`] });
     const m = await candles('1', 60, 245);      // 用1分钟线补齐断线期间的价格,急涨急跌判断不留空档
-    hist = m.map((k) => [k[0] + 60, k[4]]);
+    hist = m.map((k) => [k[0] + 60, k[4]]); price ??= hist.at(-1)?.[1] ?? null;
     console.log(`已连接 ${url},断开 ${Math.round((Date.now() - downSince) / 1000)} 秒`); downSince = null; urlIdx--; return true;
   } catch (e) {
     console.log(`::warning::连接失败 ${url}: ${e.message}`); try { ws?.close(); } catch {} ws = null;
@@ -99,7 +101,7 @@ async function emit(ev, doWake, extra = []) {
   const how = doWake ? await wake({ source: 'btc-monitor', time: new Date(t * 1000).toISOString(), price, ...ev }) : '仅邮件';
   st.events = [{ t: Math.round(t), title: ev.title, price, how }, ...st.events].slice(0, 200); dirty = true;
   console.log(`[${bj(t)}] ${ev.title} | ${price} | ${how}`);
-  try { await mail(`${ev.type === 'entry' ? '🎯' : ev.type === 'health' ? '⚠️' : '🔔'} ${ev.title}`, [`${bj(t)} 北京,现价 ${price}`, ...extra, `Claude:${how}`, '本邮件由 GitHub 自动发出,仅为规则信号,未下单。']); }
+  try { await mail(`${ev.type === 'paper' ? '🧪' : ev.type === 'health' ? '⚠️' : '🔔'} ${ev.title}`, [`${bj(t)} 北京,现价 ${price}`, ...extra, `Claude:${how}`, ev.type === 'paper' ? '模拟记账,没有真实下单。' : '本邮件由 GitHub 自动发出,仅为提醒,未下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
   return true;
 }
@@ -129,28 +131,28 @@ async function loadCtx() {
 }
 /* ---------- 每根5m收完 ---------- */
 async function onClose() {
-  const [m5, h1, d1] = await Promise.all([candles('5', 300, 300), candles('60', 3600, 60), candles('1D', 86400, 30)]);
-  if (m5.length < 13 || h1.length < 25 || d1.length < 10) throw new Error(`K线不足 ${m5.length}/${h1.length}/${d1.length}`);
-  const last = m5.at(-1), age = now() - last[0] - 300;
+  const gap = st.lastBar ? Math.min(2000, Math.ceil((now() - st.lastBar) / 300) + 15) : 30;   // 断线期间的K线逐根补算
+  const [m5, h1, d1] = await Promise.all([candles('5', 300, Math.max(30, gap)), candles('60', 3600, 400), candles('1D', 86400, 30)]);
+  if (m5.length < 13 || h1.length < 320 || d1.length < 10) throw new Error(`K线不足 ${m5.length}/${h1.length}/${d1.length}`);
+  const last = m5.at(-1), age = now() - last[0] - 300, ind = indicators(h1.slice(-60), d1, cfg), h4 = to4h(h1);
+  if (SMOKE) return { m5, h1, d1, r: { ind } };
   if (last[0] <= (st.lastBar || 0)) return null;
-  const r = evaluate(m5.slice(-12), h1, d1, ctx, cfg);
-  if (SMOKE) return { m5, h1, d1, r };
-  for (const s of st.signals.filter((x) => !x.done)) for (const k of m5.filter((b) => b[0] > (st.lastBar || 0) && b[0] >= s.t - 1))
-    for (const what of track(s, k, r.ind.atr, cfg)) await emit({ type: 'manage', title: `BTC ${s.dir > 0 ? '多' : '空'}单信号:${what}`, signalId: s.id, what, entry: s.entry, stop: s.stop, tp1: s.tp1 }, true, [`信号入场 ${s.entry},止损 ${s.stop},止盈 ${s.tp1}`]);
-  if (age < 200) {     // 断线太久才补到的旧K线不再发入场信号
-    const b = rangeBreak(m5, r.ind, cfg); if (b) await emit(b, false);
-    for (const s of r.setups) {
-      if (st.signals.some((x) => !x.done)) break;     // 一次只跟一个
-      const t = last[0] + 300, sig = { id: `${t}-${s.dir > 0 ? 'L' : 'S'}`, t, regime: ctx.regime, ...s };
-      const side = s.dir > 0 ? '做多' : '做空';
-      if (await emit({ ...sig, type: 'entry', key: `entry:${s.kind}:${s.dir}`, title: `BTC ${side}信号 ${s.entry}`, expires: new Date((t + 600) * 1000).toISOString() }, true,
-        [`${s.kind}(${s.why}),市场状态 ${ctx.regime}`, `入场 ${s.entry}`, `止损 ${s.stop}(限价 ${s.stopLimit})`, `止盈 ${s.tp1}(${s.tpName}),盈亏比 ${s.rr}`, `张数 ${s.size},最大亏损约 ${s.riskUsd} USDC`, `到 ${s.breakeven} 可把止损移到保本`]))
-        { st.signals = [sig, ...st.signals].slice(0, 100); }
-    }
+  const fresh = m5.filter((k) => k[0] > (st.lastBar || last[0] - 1));
+  for (const k of fresh) if ((k[0] + 300) % 14400 === 0 && !h4.some((x) => x[0] + 14400 === k[0] + 300)) throw new Error('4小时K线还没到齐,稍后重试');
+  st.bo.since ||= new Date((last[0] + 300) * 1000).toISOString();
+  for (const k of fresh) {
+    const evs = step(st.bo, k, h4.filter((x) => x[0] + 14400 <= k[0] + 300), bo); st.lastBar = k[0];
+    for (const e of evs) await emit({ type: 'paper', title: `【模拟】BTC ${e.dir > 0 ? '多' : '空'}单${e.what} ${e.what === '加仓' ? e.price : e.what === '离场' ? e.exit : e.entry}` }, false, paperLines(e, k[0] + 300));
   }
-  const i = r.ind; st.lastBar = last[0];
-  st.status = { time: new Date(now() * 1000).toISOString(), price: last[4], regime: ctx.regime, ma20: +i.ma.toFixed(1), atr: +i.atr.toFixed(1), range: [i.lo, i.hi], h1dir: i.h1dir, daily: i.daily, skips: r.skips };
-  console.log(`[${bj(now())}] ${last[4]} ${ctx.regime} MA20 ${i.ma.toFixed(0)} ATR ${i.atr.toFixed(0)} 区间 ${i.lo}-${i.hi} ${r.skips.join(';')}`);
+  if (age < 200) { const b = rangeBreak(m5, ind, cfg); if (b) await emit(b, false); }
+  const ch = channel(h4, bo.n), done = st.bo.closed;
+  st.status = { time: new Date(now() * 1000).toISOString(), price: last[4], regime: ctx.regime ?? null, breakUp: ch.hi, breakDown: ch.lo, atr4h: +atr(h4).toFixed(1), position: st.bo.pos ? view(st.bo.pos, bo) : null, paper: { since: st.bo.since, trades: done.length, wins: done.filter((x) => x.pnl > 0).length, total: +done.reduce((a, x) => a + x.pnl, 0).toFixed(3) } };
+  console.log(`[${bj(now())}] ${last[4]} 突破位 ${ch.hi} / ${ch.lo} ${st.bo.pos ? '模拟持仓 ' + JSON.stringify(view(st.bo.pos, bo)) : '空仓'}`);
+}
+function paperLines(e, t) {
+  const c = st.bo.closed, sum = `模拟累计:${c.length} 笔,赢 ${c.filter((x) => x.pnl > 0).length},合计 ${c.reduce((a, x) => a + x.pnl, 0).toFixed(2)} USDC(已扣手续费)`, at = `发生时间 ${bj(t)} 北京`;
+  if (e.what === '离场') return [at, `入场 ${e.entry},离场 ${e.exit},共 ${e.qty} 张`, `本笔 ${e.pnl > 0 ? '+' : ''}${e.pnl.toFixed(2)} USDC`, sum];
+  return [at, e.what === '入场' ? `4小时收盘突破 10 天价位 ${e.level}` : `加 ${e.add} 张 @${e.price}`, `现有 ${e.qty} 张,均价 ${e.avg},止损 ${e.stop}`, `若现在打止损约亏 ${e.riskUsd} USDC`, e.nextAdd ? `下次加仓 ${e.nextAdd.qty} 张 @${e.nextAdd.price}` : '已加满', sum];
 }
 async function save(push) {
   if (SMOKE) return;
