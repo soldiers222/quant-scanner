@@ -38,15 +38,32 @@
   "fr": -0.00002739018457475,
   "dOi1": 0.3
  },
- "lastBar": 1797929100,
+ "lastBar": 1797929700,
  "status": {
-  "time": "2026-12-22T08:50:03.233Z",
-  "price": 45455.6,
+  "time": "2026-12-22T09:00:03.469Z",
+  "price": 45490.9,
   "regime": "弱势震荡",
   "breakUp": 48742.6,
   "breakDown": 42428.6,
   "atr4h": 905.4,
   "position": null,
+  "wick": {
+   "since": "2026-12-22T08:58:53.081Z",
+   "open": [],
+   "d6": {
+    "n": 0,
+    "win": 0,
+    "total": 0,
+    "avg": null
+   },
+   "d5": {
+    "n": 0,
+    "win": 0,
+    "total": 0,
+    "avg": null
+   },
+   "feed": 11
+  },
   "paper": {
    "since": "2026-12-22T03:55:00.000Z",
    "trades": 0,
@@ -66,6 +83,13 @@
   "SOXS:above:38": false,
   "SOXS:below:34.6": false,
   "SOXS:below:33.6": false,
-  "SOXS:below:30.5": false
+  "SOXS:below:30.5": false,
+  "SOXS:below:36": false,
+  "SOXS:below:35.6": false
+ },
+ "wk": {
+  "pos": {},
+  "closed": [],
+  "since": "2026-12-22T08:58:53.081Z"
  }
 }
