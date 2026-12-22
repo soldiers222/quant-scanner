@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './engine.mjs';
 import { Wick, sum as wkSum } from './wick.mjs';
+import { Trader } from './trade.mjs';
 import { BO, step, to4h, channel, view, atr } from './breakout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), env = process.env;
@@ -204,12 +205,27 @@ if (env.CLAUDE_FIRE_URL && env.CLAUDE_FIRE_TOKEN && st.testId !== testId) {
   try { await mail(`${how === '已唤起' ? '✅ 自动下单已接通' : '⚠️ 自动下单未接通'}`, [`接通测试结果:${how}`, how === '已唤起' ? '之后有入场信号会唤起 Claude 核对并下单。' : '请检查 CLAUDE_FIRE_URL 和 CLAUDE_FIRE_TOKEN 是否填对。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
 }
+// 实盘下单通道:没有密钥就不启用
+let trader = null; const LC = { ...cfg.wickLive, live: env.WICK_LIVE === 'on', test: env.WICK_TEST || '' }; if (+env.WICK_USD > 0) LC.notional = +env.WICK_USD;   // 开关和金额只由仓库主人在 GitHub 变量里设
+if (env.COINBASE_KEY) try {
+  const send = async (s, l) => { try { await mail(s, [`${bj(now())} 北京`, ...l]); } catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); } };
+  trader = new Trader({ secret: env.COINBASE_KEY, coins: WC, cfg: LC, notify: send, ...(env.MON_TRADE_URL ? { base: env.MON_TRADE_URL } : {}) });
+  const n = await trader.init(); console.log(`[实盘] 通道就绪,${n} 个币,自动下单:${LC.live ? '开' : '关'}`); st.trade = { ready: true, live: !!LC.live, checked: st.trade?.checked, tested: st.trade?.tested, testOk: st.trade?.testOk };
+  if (!st.trade.checked) { await send('✅【实盘】下单通道已接通(只读检查)', [...await trader.check(), `自动下单目前:${LC.live ? '开' : '关'}`]); st.trade.checked = true; }
+  if (LC.test && st.trade.tested !== LC.test) {
+    const q = await fetch(`https://drb.coinbase.com/api/v2/public/ticker?instrument_name=SOL_USDC-PERPETUAL`).then((r) => r.json()).then((j) => j.result.best_ask_price).catch(() => null) ?? (env.MON_TRADE_URL ? 58 : null);
+    const r = q ? await trader.test(q) : ['取不到 SOL 报价,没有试单']; st.trade.tested = LC.test; st.trade.testOk = !!trader.testOk; await send(`${trader.testOk ? '✅' : '⚠️'}【实盘】最小试单${trader.testOk ? '成功' : '未通过'}`, r); console.log(`[实盘] 试单${trader.testOk ? '成功' : '未通过'}`);
+  }
+  if (LC.live && !st.trade.testOk) { LC.live = false; st.trade.live = false; console.log('[实盘] 试单没有通过,不启用自动下单'); }
+  dirty = true;
+} catch (e) { const why = String(e.message).slice(0, 200); console.log(`::error::[实盘] 通道不可用: ${why}`); if (st.trade?.error !== why) { try { await mail('⚠️【实盘】下单通道没有接通', [why, '盯盘和模拟不受影响。']); } catch {} } st.trade = { ready: false, error: why }; trader = null; dirty = true; }
 const end = Date.now() + MINUTES * 60000; let nextBar = 0, nextCtx = 0, nextPush = Date.now() + 120000, stop = false, fails = 0;
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; });
 while (!stop && Date.now() < end) {
   if (!(await ensure())) continue;
   if (Date.now() >= nextCtx) { await loadCtx(); nextCtx = Date.now() + 600000; }
-  if (!SMOKE) for (const c of WC) onWick(wick.roll(c, now()));
+  if (!SMOKE) { for (const c of WC) onWick(wick.roll(c, now())); const w = wick.decide(now()); onWick(w.ev); if (w.cands.length && trader) trader.enter(w.cands).then((r) => console.log(`[实盘] ${r}`)); }
+  if (trader) trader.watch();
   if (wBuf.length && Date.now() - wAt > 20000) {      // 20秒内的合成一封,避免大跌时刷屏
     const b = wBuf.splice(0), s6 = wkSum(st.wk, 0.06), ins = b.filter((x) => x.what === '进场'), outs = b.filter((x) => x.what !== '进场');
     await emit({ type: 'paper', title: `【模拟】深针 ${[ins.length ? `进场 ${ins.map((x) => x.coin).join('、')}` : '', outs.length ? `离场 ${outs.map((x) => `${x.coin}${x.pct > 0 ? '+' : ''}${x.pct}%`).join('、')}` : ''].filter(Boolean).join(';')}` }, false,
@@ -221,6 +237,6 @@ while (!stop && Date.now() < end) {
     catch (e) { console.log(`::warning::计算出错: ${e.message}`); nextBar = now() + 10; if (++fails === 30) await emit({ type: 'health', key: 'health:calc', title: '盯盘计算连续出错,请检查' }, false); }
   }
   if (dirty || Date.now() >= nextPush) { await save(true); dirty = false; nextPush = Date.now() + 3600000; }
-  await sleep(500);
+  await sleep(150);
 }
 await save(true); console.log('本轮结束'); process.exit(0);

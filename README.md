@@ -138,10 +138,19 @@ QS_DRY_RUN=1 QS_FORCE_EMAIL=1 QS_MOCK=cloud/fixtures/sample-markets.json node cl
 
 ## BTC 实时盯盘(monitor)
 
-`cloud/monitor/` 持续接收 BTC 永续合约的公开行情,命中规则就发邮件;填了 `CLAUDE_FIRE_URL` 和 `CLAUDE_FIRE_TOKEN` 两个密钥后,同时唤起 Claude 任务。只发信号,不下单,不读取账户。
+`cloud/monitor/` 持续接收 BTC 永续合约的公开行情,命中规则就发邮件;填了 `CLAUDE_FIRE_URL` 和 `CLAUDE_FIRE_TOKEN` 两个密钥后,同时唤起 Claude 任务。默认只发信号;深针反弹可选直接下单,见下。
 
 - 当前运行 4 小时突破方法的模拟记账(`breakout.mjs`),入场、加仓、离场都发邮件,不真实下单。规则见 `strategy/rules.md`。
 - 规则在 `engine.mjs`,回放用同一份代码:`node cloud/monitor/replay.mjs <历史数据目录> --all`。
 - 改参数:在 `cloud/config.json` 里加 `"monitor": { ... }`,会覆盖 `engine.mjs` 的默认值。
 - 停用:Actions → btc-monitor → Disable workflow。
 - 状态和最近的提醒在 `data/monitor.json`。
+
+**深针反弹直接下单(默认关)**
+
+- 密钥 `COINBASE_KEY`:Coinbase 开发者平台下载的密钥 JSON,整段粘贴。只给查看和交易权限,不要给转账权限。
+- 变量 `WICK_TEST`:填 1 做一次最小试单(买 0.001 SOL 后立刻卖出),改成别的数字会再试一次。
+- 变量 `WICK_LIVE`:填 `on` 才会自动下单。变量 `WICK_USD`:每笔名义金额,默认 5,上限 20。
+- 改完变量后,到 Actions → btc-monitor → Run workflow 立即生效。
+- 急停:取消正在跑的 btc-monitor,并把 `WICK_LIVE` 改成 off;已有仓位的止盈止损仍在交易所。最彻底的办法是在 Coinbase 删除这把密钥。
+- 日志和 `data/` 是公开的,不会写金额、数量和账户信息,这些只发邮件。

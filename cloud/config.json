@@ -1,5 +1,5 @@
 {
-  "monitor": { "paper": true, "priceAlerts": [ { "inst": "SOXS_USDC-PERPETUAL", "name": "SOXS", "levels": [
+  "monitor": { "paper": true, "wickLive": { "notional": 5, "dayLoss": 2 }, "priceAlerts": [ { "inst": "SOXS_USDC-PERPETUAL", "name": "SOXS", "levels": [
     { "dir": "above", "price": 38.0, "note": "上行关键位" },
     { "dir": "below", "price": 36.0, "note": "下行关键位,请打开 Coinbase 核对仓位和挂单" },
     { "dir": "below", "price": 35.6, "note": "下跌加速,请立即打开 Coinbase 核对仓位和挂单" },

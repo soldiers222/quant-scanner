@@ -10,7 +10,7 @@ export function signal(bars, th, c = WK) {        // bars 至少10根,最后一�
   return { pre, ext, D, drop, back };
 }
 export class Wick {
-  constructor(st, coins, c = WK) { this.s = st; st.pos ||= {}; st.closed ||= []; this.c = c; this.b = {}; this.q = {}; for (const x of coins) this.b[x] = []; }
+  constructor(st, coins, c = WK) { this.s = st; st.pos ||= {}; st.closed ||= []; this.c = c; this.b = {}; this.q = {}; this.p = []; for (const x of coins) this.b[x] = []; }
   seed(coin, bars) { this.b[coin] = bars.slice(-15).map((k) => k.slice(0, 5)); }
   tick(coin, t, last, bid, ask) {                 // 返回事件
     const m = Math.floor(t / 60) * 60, ev = this.roll(coin, t); this.q[coin] = { t, last, bid, ask };
@@ -22,14 +22,22 @@ export class Wick {
   roll(coin, t) {                                 // 分钟走完:补空分钟,检查信号
     const a = this.b[coin], k = a.at(-1), m = Math.floor(t / 60) * 60; if (!k || k[0] >= m || k.done) return [];
     if (m - k[0] > 900) { this.b[coin] = []; return []; }
-    const q = this.q[coin]; let ev = [];
-    if (m - k[0] === 60) for (const th of this.c.books) {
-      const key = `${coin}:${th}`; if (this.s.pos[key] || k[0] <= Math.floor((this.s.last?.[key] || 0) / 60) * 60) continue;   // 离场的那一分钟不再进
-      const g = signal(a, th, this.c); if (!g) continue;
-      ev.push(...this.open(key, coin, th, g, t, q?.ask && t - q.t < 30 ? q.ask : k[4] * (1 + this.c.slip), q));
-    }
+    const ev = [];
+    if (m - k[0] === 60) for (const th of this.c.books) { const g = signal(a, th, this.c); if (g) this.p.push({ coin, th, g, m }); }
     for (let x = k[0] + 60; x < m; x += 60) a.push([x, k[4], k[4], k[4], k[4]]);
     k.done = true; return ev;
+  }
+  // 每分钟走完约0.4秒后调用:把同一分钟触发的币放在一起,跌得最深的优先。每本账同时只持一个(互斥)
+  decide(t) {
+    const m = Math.floor(t / 60) * 60; if (!this.p.length || t - m < 0.4) return { ev: [], cands: [] };
+    const all = this.p.splice(0).filter((x) => x.m === m).sort((a, b) => b.g.drop - a.g.drop), ev = [], cands = [];
+    for (const th of this.c.books) for (const x of all.filter((y) => y.th === th)) {
+      const q = this.q[x.coin], fresh = q?.ask && t - q.t < 30, e = fresh ? q.ask : this.b[x.coin].at(-1)[4] * (1 + this.c.slip), tp = x.g.ext + this.c.tp * x.g.D, sl = x.g.ext - this.c.sl * x.g.D;
+      if (th === this.c.books[0] && fresh && tp > e && e > sl) cands.push({ coin: x.coin, ask: q.ask, tp, sl, drop: x.g.drop });
+      const held = Object.keys(this.s.pos).some((k) => k.endsWith(':' + th)), last = Math.max(0, ...Object.entries(this.s.last || {}).filter(([k]) => k.endsWith(':' + th)).map(([, v]) => v));
+      if (!held && m - 60 > Math.floor(last / 60) * 60) ev.push(...this.open(`${x.coin}:${th}`, x.coin, th, x.g, t, e, q));
+    }
+    return { ev, cands };
   }
   open(key, coin, th, g, t, e, q) {
     const tp = g.ext + this.c.tp * g.D, sl = g.ext - this.c.sl * g.D; if (tp <= e || e <= sl) return [];

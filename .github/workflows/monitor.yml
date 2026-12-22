@@ -4,6 +4,11 @@ name: btc-monitor
 # 同一时间只有一个在跑;新的一轮启动后会补齐空档里的行情。
 on:
   workflow_dispatch:
+    inputs:
+      relay:
+        description: '留空即可(手动运行会立刻替换正在跑的一轮)'
+        required: false
+        default: ''
   schedule:
     - cron: '13 */2 * * *'
   push:
@@ -16,7 +21,7 @@ permissions:
 
 concurrency:
   group: btc-monitor
-  cancel-in-progress: ${{ github.event_name == 'push' }}   # 改了代码就换成新版
+  cancel-in-progress: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.relay != '1') }}   # 改了代码或手动运行:立刻换新
 
 jobs:
   monitor:
@@ -44,6 +49,10 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          COINBASE_KEY: ${{ secrets.COINBASE_KEY }}
+          WICK_LIVE: ${{ vars.WICK_LIVE }}
+          WICK_TEST: ${{ vars.WICK_TEST }}
+          WICK_USD: ${{ vars.WICK_USD }}
           CLAUDE_FIRE_URL: ${{ secrets.CLAUDE_FIRE_URL }}
           CLAUDE_FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
         run: |
@@ -56,5 +65,5 @@ jobs:
           node cloud/monitor/run.mjs --minutes 320 || echo "::error::盯盘程序异常退出"
           # 跑得太短说明有故障:不接力,等定时触发再试,避免反复空转
           if [ $(( $(date +%s) - start )) -gt 600 ]; then
-            gh workflow run monitor.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "已触发下一轮"
+            gh workflow run monitor.yml --repo "$GITHUB_REPOSITORY" --ref main -f relay=1 && echo "已触发下一轮"
           fi
