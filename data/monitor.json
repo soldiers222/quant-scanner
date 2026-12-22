@@ -24,24 +24,28 @@
   "fr": 0.0000633345781481,
   "dOi1": 1.8
  },
- "lastBar": 1797911100,
+ "lastBar": 1797911400,
  "status": {
-  "time": "2026-12-22T03:50:20.347Z",
-  "price": 45755.5,
+  "time": "2026-12-22T03:56:38.369Z",
+  "price": 45763.9,
   "regime": "震荡",
-  "ma20": 45088.9,
-  "atr": 360.1,
-  "range": [
-   44428,
-   45575.1
-  ],
-  "h1dir": 0,
-  "daily": -1,
-  "skips": [
-   "A 大K线后冷却"
-  ]
+  "breakUp": 48742.6,
+  "breakDown": 42428.6,
+  "atr4h": 821.9,
+  "position": null,
+  "paper": {
+   "since": "2026-12-22T03:55:00.000Z",
+   "trades": 0,
+   "wins": 0,
+   "total": 0
+  }
  },
  "testId": "2",
  "wiredAt": "2026-12-22T03:38:41.081Z",
- "wireResult": "已唤起"
+ "wireResult": "已唤起",
+ "bo": {
+  "pos": null,
+  "closed": [],
+  "since": "2026-12-22T03:55:00.000Z"
+ }
 }
