@@ -1,0 +1,38 @@
+name: edge
+
+# 期望值定价:每个交易日美股收盘后重算一次,结果写到 data/edge.json。只统计,不下单。
+on:
+  schedule:
+    - cron: '35 21 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cloud/edge/**', '.github/workflows/edge.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: edge
+  cancel-in-progress: true
+
+jobs:
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy
+      - name: 自检(随机数据应当没有优势)
+        run: python cloud/edge/edge.py --synthetic
+      - name: 计算
+        run: python cloud/edge/edge.py
+      - name: 保存结果
+        run: |
+          rm -f edge-selftest.json
+          git config user.name "quant-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/edge.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "edge: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done; exit 1
