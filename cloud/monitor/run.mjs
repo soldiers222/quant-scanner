@@ -6,6 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './engine.mjs';
+import { Wick, sum as wkSum } from './wick.mjs';
 import { BO, step, to4h, channel, view, atr } from './breakout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), env = process.env;
@@ -23,9 +24,13 @@ const WAKE_CAP = cfg.wakePerDay ?? 20;
 const st = await readJson(STATE, {});
 st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= []; st.bo ||= { pos: null, closed: [], since: null };
 const bo = { ...BO, ...(cfg.breakout || {}) };
+st.wk ||= { pos: {}, closed: [], since: null };
+const WC = ['BTC','ETH','SOL','XRP','DOGE','BNB','ADA','LINK','AVAX','LTC','SUI'], wInst = (c) => `${c}_USDC-PERPETUAL`, wOf = Object.fromEntries(WC.map((c) => [wInst(c), c]));
+const wick = new Wick(st.wk, WC); let wBuf = [], wAt = 0;
+const onWick = (evs) => { for (const e of evs) { dirty = true; console.log('[深针]', JSON.stringify(e)); if (e.th === 0.06) { if (!wBuf.length) wAt = Date.now(); wBuf.push(e); } } };
 
 /* ---------- 行情连接 ---------- */
-let ws, seq = 1, lastMsg = 0, price = null, hist = []; const waits = new Map();
+let dirty = false, ws, seq = 1, lastMsg = 0, price = null, hist = []; const waits = new Map();
 function connect(url) {
   return new Promise((ok, bad) => {
     const s = new WebSocket(url), t = setTimeout(() => { s.close(); bad(new Error('连接超时')); }, 15000);
@@ -36,7 +41,7 @@ function connect(url) {
       lastMsg = Date.now(); let j; try { j = JSON.parse(m.data); } catch { return; }
       if (j.id && waits.has(j.id)) { const w = waits.get(j.id); waits.delete(j.id); j.error ? w.bad(new Error(JSON.stringify(j.error))) : w.ok(j.result); }
       else if (j.method === 'heartbeat' && j.params?.type === 'test_request') rpc('public/test', {}).catch(() => {});
-      else if (j.method === 'subscription' && j.params?.data?.last_price) { const d = j.params.data, w = (cfg.priceAlerts || []).find((x) => x.inst === d.instrument_name); if (w) onLevel(w, d.mark_price || d.last_price); else if (!d.instrument_name || d.instrument_name === INST) onPrice(d.last_price); }
+      else if (j.method === 'subscription' && j.params?.data?.last_price) { const d = j.params.data, wc = wOf[d.instrument_name]; if (wc && !SMOKE) onWick(wick.tick(wc, now(), d.last_price, d.best_bid_price, d.best_ask_price)); const w = (cfg.priceAlerts || []).find((x) => x.inst === d.instrument_name); if (w) onLevel(w, d.mark_price || d.last_price); else if (!d.instrument_name || d.instrument_name === INST) onPrice(d.last_price); }
     };
   });
 }
@@ -61,9 +66,16 @@ async function ensure() {
   try {
     await connect(url);
     await rpc('public/set_heartbeat', { interval: 30 });
-    await rpc('public/subscribe', { channels: [INST, ...(cfg.priceAlerts || []).map((x) => x.inst)].map((x) => `ticker.${x}.100ms`) });
+    await rpc('public/subscribe', { channels: [...new Set([INST, ...WC.map(wInst), ...(cfg.priceAlerts || []).map((x) => x.inst)])].map((x) => `ticker.${x}.100ms`) });
     const m = await candles('1', 60, 245);      // 用1分钟线补齐断线期间的价格,急涨急跌判断不留空档
     hist = m.map((k) => [k[0] + 60, k[4]]); price ??= hist.at(-1)?.[1] ?? null;
+    st.wk.since ||= new Date(now() * 1000).toISOString();
+    for (const c of WC) {      // 补最近的1分钟K线;有模拟持仓的把断线期间补算完
+      const ps = Object.values(st.wk.pos).filter((x) => x.coin === c), need = ps.length ? Math.min(1500, Math.ceil((now() - Math.min(...ps.map((x) => x.t))) / 60) + 5) : 20;
+      try { const r = (await rpc('public/get_tradingview_chart_data', { instrument_name: wInst(c), resolution: '1', start_timestamp: Math.floor((now() - 60 * need) * 1000), end_timestamp: Math.floor(now() * 1000) }));
+        const k = r.ticks.map((t, i) => [t / 1000, r.open[i], r.high[i], r.low[i], r.close[i]]).filter((x) => x[0] + 60 <= now()); ps.length ? onWick(wick.catchup(c, k)) : wick.seed(c, k); }
+      catch (e) { console.log(`::warning::${c} 1分钟K线: ${e.message}`); }
+    }
     console.log(`已连接 ${url},断开 ${Math.round((Date.now() - downSince) / 1000)} 秒`); downSince = null; urlIdx--; return true;
   } catch (e) {
     console.log(`::warning::连接失败 ${url}: ${e.message}`); try { ws?.close(); } catch {} ws = null;
@@ -94,7 +106,6 @@ async function wake(payload) {
     return r.ok ? '已唤起' : `失败 HTTP ${r.status}`;
   } catch (e) { return `失败 ${e.name}`; }
 }
-let dirty = false;
 async function emit(ev, doWake, extra = []) {
   const t = now(); if (ev.key && !allow(st.sent, ev, t, cfg)) return false;
   if (SMOKE) return false;
@@ -156,7 +167,7 @@ async function onClose() {
   }
   if (age < 200) { const b = rangeBreak(m5, ind, cfg); if (b) await emit(b, false); }
   const ch = channel(h4, bo.n), done = st.bo.closed;
-  st.status = { time: new Date(now() * 1000).toISOString(), price: last[4], regime: ctx.regime ?? null, breakUp: ch.hi, breakDown: ch.lo, atr4h: +atr(h4).toFixed(1), position: st.bo.pos ? view(st.bo.pos, bo) : null, paper: { since: st.bo.since, trades: done.length, wins: done.filter((x) => x.pnl > 0).length, total: +done.reduce((a, x) => a + x.pnl, 0).toFixed(3) } };
+  st.status = { time: new Date(now() * 1000).toISOString(), price: last[4], regime: ctx.regime ?? null, breakUp: ch.hi, breakDown: ch.lo, atr4h: +atr(h4).toFixed(1), position: st.bo.pos ? view(st.bo.pos, bo) : null, wick: { since: st.wk.since, open: Object.keys(st.wk.pos), d6: wkSum(st.wk, 0.06), d5: wkSum(st.wk, 0.05), feed: WC.filter((c) => wick.q[c] && now() - wick.q[c].t < 120).length }, paper: { since: st.bo.since, trades: done.length, wins: done.filter((x) => x.pnl > 0).length, total: +done.reduce((a, x) => a + x.pnl, 0).toFixed(3) } };
   console.log(`[${bj(now())}] ${last[4]} 突破位 ${ch.hi} / ${ch.lo} ${st.bo.pos ? '模拟持仓 ' + JSON.stringify(view(st.bo.pos, bo)) : '空仓'}`);
 }
 function paperLines(e, t) {
@@ -198,6 +209,12 @@ for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; });
 while (!stop && Date.now() < end) {
   if (!(await ensure())) continue;
   if (Date.now() >= nextCtx) { await loadCtx(); nextCtx = Date.now() + 600000; }
+  if (!SMOKE) for (const c of WC) onWick(wick.roll(c, now()));
+  if (wBuf.length && Date.now() - wAt > 20000) {      // 20秒内的合成一封,避免大跌时刷屏
+    const b = wBuf.splice(0), s6 = wkSum(st.wk, 0.06), ins = b.filter((x) => x.what === '进场'), outs = b.filter((x) => x.what !== '进场');
+    await emit({ type: 'paper', title: `【模拟】深针 ${[ins.length ? `进场 ${ins.map((x) => x.coin).join('、')}` : '', outs.length ? `离场 ${outs.map((x) => `${x.coin}${x.pct > 0 ? '+' : ''}${x.pct}%`).join('、')}` : ''].filter(Boolean).join(';')}` }, false,
+      [...ins.map((x) => `${x.coin} 5分钟跌 ${x.drop}%,买入 ${x.entry},止盈 ${x.tp},止损 ${x.sl},最多4小时`), ...outs.map((x) => `${x.coin} ${x.how}:${x.entry} → ${x.exit},${x.pct > 0 ? '+' : ''}${x.pct}%(已扣手续费)`), `模拟累计:${s6.n} 笔,赢 ${s6.win},平均每笔 ${s6.avg ?? '-'}%`]);
+  }
   while (queue.length) { const e = queue.shift(); if (e.type === 'level') await emit(e, false, e.note ? [e.note] : []); else await emit(e, e.win !== '4小时', [`最近${e.win}变化 ${e.pct}%`]); }
   if (now() >= nextBar) {
     try { await onClose(); fails = 0; nextBar = (Math.floor(now() / 300) + 1) * 300 + 3; }

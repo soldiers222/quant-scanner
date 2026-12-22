@@ -23,6 +23,13 @@
 
 代码 `cloud/monitor/breakout.mjs`,记录在 `data/monitor.json` 的 `bo`。
 
+## 模拟中的方法:深针反弹(2026-12-22 起)
+
+- 范围:BTC ETH SOL XRP DOGE BNB ADA LINK AVAX LTC SUI。只做多。
+- 信号:5 分钟内最低价比 5–10 分钟前均价低 ≥6%,且已从最低点收回跌幅的 20%–60%;下一分钟买入。≥5% 另记一本账,只观察。
+- 止盈:收回跌幅的 80%。止损:最低点再往下半个针长。最多持有 4 小时。
+- 研究结果 `data/wick.json`,代码 `cloud/monitor/wick.mjs`,记录在 `data/monitor.json` 的 `wk`。
+
 以下是旧方法的规则,已停用,只留作记录。
 
 ## type = entry:开仓

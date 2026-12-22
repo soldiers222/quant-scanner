@@ -1,8 +1,8 @@
 {
   "monitor": { "paper": true, "priceAlerts": [ { "inst": "SOXS_USDC-PERPETUAL", "name": "SOXS", "levels": [
     { "dir": "above", "price": 38.0, "note": "上行关键位" },
-    { "dir": "below", "price": 34.6, "note": "下行关键位,请打开 Coinbase 核对仓位和挂单" },
-    { "dir": "below", "price": 33.6, "note": "下跌加速,请立即打开 Coinbase 核对仓位和挂单" },
+    { "dir": "below", "price": 36.0, "note": "下行关键位,请打开 Coinbase 核对仓位和挂单" },
+    { "dir": "below", "price": 35.6, "note": "下跌加速,请立即打开 Coinbase 核对仓位和挂单" },
     { "dir": "below", "price": 30.5, "note": "下行关键位,请打开 Coinbase 核对挂单是否成交" } ] } ] },
   "_monitor": "BTC盯盘。paper=true:只记录和发邮件,不唤起下单任务。恢复下单时改为false,并同步修改 strategy/rules.md。",
 
