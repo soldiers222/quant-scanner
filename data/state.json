@@ -1,5 +1,9 @@
 {
  "lastDigestSlot": "2026-12-22T12:00:00.000Z",
- "activeAlertKeys": [],
- "lastRun": "2026-12-22T19:28:47.926Z"
+ "activeAlertKeys": [
+  "h1:ZEC:2026-12-22T20:24",
+  "h1:SKYAI:2026-12-22T20:24",
+  "h1:STRK:2026-12-22T20:24"
+ ],
+ "lastRun": "2026-12-22T20:24:02.769Z"
 }
