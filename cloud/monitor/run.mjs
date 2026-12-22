@@ -36,7 +36,7 @@ function connect(url) {
       lastMsg = Date.now(); let j; try { j = JSON.parse(m.data); } catch { return; }
       if (j.id && waits.has(j.id)) { const w = waits.get(j.id); waits.delete(j.id); j.error ? w.bad(new Error(JSON.stringify(j.error))) : w.ok(j.result); }
       else if (j.method === 'heartbeat' && j.params?.type === 'test_request') rpc('public/test', {}).catch(() => {});
-      else if (j.method === 'subscription' && j.params?.data?.last_price) onPrice(j.params.data.last_price);
+      else if (j.method === 'subscription' && j.params?.data?.last_price) { const d = j.params.data, w = (cfg.priceAlerts || []).find((x) => x.inst === d.instrument_name); if (w) onLevel(w, d.mark_price || d.last_price); else if (!d.instrument_name || d.instrument_name === INST) onPrice(d.last_price); }
     };
   });
 }
@@ -61,7 +61,7 @@ async function ensure() {
   try {
     await connect(url);
     await rpc('public/set_heartbeat', { interval: 30 });
-    await rpc('public/subscribe', { channels: [`ticker.${INST}.100ms`] });
+    await rpc('public/subscribe', { channels: [INST, ...(cfg.priceAlerts || []).map((x) => x.inst)].map((x) => `ticker.${x}.100ms`) });
     const m = await candles('1', 60, 245);      // 用1分钟线补齐断线期间的价格,急涨急跌判断不留空档
     hist = m.map((k) => [k[0] + 60, k[4]]); price ??= hist.at(-1)?.[1] ?? null;
     console.log(`已连接 ${url},断开 ${Math.round((Date.now() - downSince) / 1000)} 秒`); downSince = null; urlIdx--; return true;
@@ -104,6 +104,16 @@ async function emit(ev, doWake, extra = []) {
   try { await mail(`${ev.type === 'paper' ? '🧪' : ev.type === 'health' ? '⚠️' : '🔔'} ${ev.title}`, [`${bj(t)} 北京,现价 ${price}`, ...extra, `Claude:${how}`, ev.type === 'paper' ? '模拟记账,没有真实下单。' : '本邮件由 GitHub 自动发出,仅为提醒,未下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
   return true;
+}
+// 其他品种的价位提醒:标记价跌破/站上某价位时发一次;回到另一侧超过1%后才重新布防
+function onLevel(w, p) {
+  st.levels ||= {};
+  for (const l of w.levels) {
+    const k = `${w.name}:${l.dir}:${l.price}`, hit = l.dir === 'below' ? p <= l.price : p >= l.price, back = l.dir === 'below' ? p > l.price * 1.01 : p < l.price * 0.99;
+    if (!(k in st.levels)) st.levels[k] = hit;          // 启动时已越过的不补发
+    else if (hit && !st.levels[k]) { st.levels[k] = true; queue.push({ type: 'level', key: `lv:${k}:${Math.round(now())}`, title: `${w.name} ${l.dir === 'below' ? '跌破' : '站上'} ${l.price}(标记价 ${p})`, note: l.note }); }
+    else if (back && st.levels[k]) { st.levels[k] = false; dirty = true; }
+  }
 }
 const queue = []; let lastPt = 0;
 function onPrice(p) {
@@ -188,7 +198,7 @@ for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; });
 while (!stop && Date.now() < end) {
   if (!(await ensure())) continue;
   if (Date.now() >= nextCtx) { await loadCtx(); nextCtx = Date.now() + 600000; }
-  while (queue.length) { const e = queue.shift(); await emit(e, e.win !== '4小时', [`最近${e.win}变化 ${e.pct}%`]); }
+  while (queue.length) { const e = queue.shift(); if (e.type === 'level') await emit(e, false, e.note ? [e.note] : []); else await emit(e, e.win !== '4小时', [`最近${e.win}变化 ${e.pct}%`]); }
   if (now() >= nextBar) {
     try { await onClose(); fails = 0; nextBar = (Math.floor(now() / 300) + 1) * 300 + 3; }
     catch (e) { console.log(`::warning::计算出错: ${e.message}`); nextBar = now() + 10; if (++fails === 30) await emit({ type: 'health', key: 'health:calc', title: '盯盘计算连续出错,请检查' }, false); }
