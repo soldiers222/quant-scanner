@@ -172,10 +172,11 @@ if (SMOKE) {
   process.exit(0);
 }
 // 首次填好两个密钥后,自动做一次接通测试(不含交易内容),成功后不再重复
-if (env.CLAUDE_FIRE_URL && env.CLAUDE_FIRE_TOKEN && !st.wiredAt) {
+const testId = (await fs.readFile(path.join(ROOT, 'cloud/monitor/test-id.txt'), 'utf8').catch(() => '1')).trim();   // 改这个文件的编号就再测一次
+if (env.CLAUDE_FIRE_URL && env.CLAUDE_FIRE_TOKEN && st.testId !== testId) {
   const how = await wake({ source: 'btc-monitor', type: 'test', title: '接通测试,不要做任何交易', time: new Date(now() * 1000).toISOString() });
-  if (how === '已唤起' || DRY) st.wiredAt = new Date(now() * 1000).toISOString();
-  console.log(`接通测试: ${how}`); dirty = true;
+  if (how === '已唤起' || DRY) { st.testId = testId; st.wiredAt = new Date(now() * 1000).toISOString(); }
+  st.wireResult = how; console.log(`接通测试: ${how}`); dirty = true;
   try { await mail(`${how === '已唤起' ? '✅ 自动下单已接通' : '⚠️ 自动下单未接通'}`, [`接通测试结果:${how}`, how === '已唤起' ? '之后有入场信号会唤起 Claude 核对并下单。' : '请检查 CLAUDE_FIRE_URL 和 CLAUDE_FIRE_TOKEN 是否填对。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
 }
