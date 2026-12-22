@@ -1,5 +1,24 @@
 [
  {
+  "id": "cloud:2026-12-22T09:09:44.482Z",
+  "time": "2026-12-22T09:09:44.482Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 4 个:ALGO +6.4% KCS +5.0% INIT -4.2% 等",
+  "lines": [
+   "ALGO 55分 +6.4% · $0.1018 · 24h -0.1% · ATL-N",
+   "KCS 55分 +5.0% · $2.54 · 24h -3.3% · RPE-2 ATL-N WEAK",
+   "INIT 55分 -4.2% · $0.2282 · 24h -33.0% ⚠MICRO/POST-PUMP · MOM+ CRASH",
+   "SKYAI 55分 +3.9% · $0.0930 · 24h +18.2% ⚠MICRO/EXTENDED · RPE-2 MOM+"
+  ],
+  "keys": [
+   "h1:ALGO:2026-12-22T09:09",
+   "h1:KCS:2026-12-22T09:09",
+   "h1:INIT:2026-12-22T09:09",
+   "h1:SKYAI:2026-12-22T09:09"
+  ]
+ },
+ {
   "id": "cloud:2026-12-22T08:14:34.811Z",
   "time": "2026-12-22T08:14:34.811Z",
   "src": "cloud",
@@ -1860,27 +1879,6 @@
    "h1:FF:2026-12-18T11:16",
    "h1:INIT:2026-12-18T11:16",
    "h1:CAP:2026-12-18T11:16"
-  ]
- },
- {
-  "id": "cloud:2026-12-18T10:21:34.532Z",
-  "time": "2026-12-18T10:21:34.532Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 5 个:ICNT -5.4% RITUAL -3.3% INIT +3.2% 等",
-  "lines": [
-   "ICNT 55分 -5.4% · $0.4760 · 24h +11.6% ⚠MICRO/EXTENDED · HCEP",
-   "RITUAL 55分 -3.3% · $0.0330 · 24h +1.2% ⚠MICRO · RPE-3 ATL-N WEAK",
-   "INIT 55分 +3.2% · $0.2628 · 24h +30.3% ⚠MICRO/EXTENDED · MOM+",
-   "PROM 55分 -3.1% · $3.75 · 24h -13.8% ⚠MICRO · RPE-2 ATL-N CRASH TRRP? WEAK",
-   "O 55分 -3.0% · $0.7716 · 24h -7.8% ⚠MICRO"
-  ],
-  "keys": [
-   "h1:ICNT:2026-12-18T10:21",
-   "h1:RITUAL:2026-12-18T10:21",
-   "h1:INIT:2026-12-18T10:21",
-   "h1:PROM:2026-12-18T10:21",
-   "h1:O:2026-12-18T10:21"
   ]
  }
 ]
