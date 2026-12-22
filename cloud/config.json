@@ -1,4 +1,7 @@
 {
+  "monitor": { "paper": true },
+  "_monitor": "BTC盯盘。paper=true:只记录和发邮件,不唤起下单任务。恢复下单时改为false,并同步修改 strategy/rules.md。",
+
   "_说明": "云端定时扫描的设置。手机App里的开关存在手机本地,云端读不到 —— 云端只认这个文件。改完提交即可,下次定时运行生效。",
 
   "monetaryTight": true,

@@ -80,6 +80,7 @@ async function mail(subject, lines) {
     .sendMail({ from: env.MAIL_FROM || `"BTC 盯盘" <${env.SMTP_USER}>`, to: env.MAIL_TO, subject, text: lines.join('\n'), html: `<div style="font-family:sans-serif;line-height:1.7">${lines.map((l) => `<div>${esc(l)}</div>`).join('')}</div>` });
 }
 async function wake(payload) {
+  if (cfg.paper && payload.type !== 'test') return '已暂停,只记录';   // 暂停期间不唤起 Claude
   st.wakes = st.wakes.filter((t) => t > now() - 86400);
   if (st.wakes.length >= WAKE_CAP) { console.log('唤起次数已到每日上限'); return '已到每日上限'; }
   if (DRY) { st.wakes.push(now()); console.log('[DRY] 唤起:', JSON.stringify(payload)); return '测试'; }
