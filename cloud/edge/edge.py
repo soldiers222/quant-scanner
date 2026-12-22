@@ -146,8 +146,30 @@ def soxs(a, k=80):
     near = [path(i) for i in pick]; allp = [path(i) for i in ok[::7]]; grid = [(.15,.10,5),(.25,.10,10),(.30,.15,10),(.40,.20,20),(.20,.20,10)]
     end = lambda ps, H: np.array([p[H-1][3] - 1 for p in ps]); worst = np.array([min(x[2] for x in p) - 1 for p in near])
     pack = lambda v: {'mean': round(float(v.mean()), 3), 'median': round(float(np.median(v)), 3), 'up': round(float((v > 0).mean()), 3)}
-    raw = np.cumprod(rc[1:]); yrs = {}
-    return {'state': dict(zip(NAMES, [round(float(x), 2) for x in X[-1]])), 'soxxClose': round(float(c[-1]), 2), 'n': len(near), 'dates': [dt.datetime.fromtimestamp(a[i,0], dt.timezone.utc).strftime('%Y-%m-%d') for i in pick[:15]],
+    # 稳健性:换相似日数量,结论是否还在
+    robust = {}
+    for kk in (30, 50, 80, 150, 250):
+        q = []
+        for j in np.argsort(dist):
+            if all(abs(ok[j] - p) >= 10 for p in q): q.append(ok[j])
+            if len(q) >= kk: break
+        robust[str(kk)] = {f'{int(g[0]*100)}/{int(g[1]*100)}': [e['pUp'], e['ev'], e['lo']] for g in grid[1:4] for e in [ev([path(i) for i in q], *g)]}
+    # 向前检验:历史上每隔5天,只用当时已走完的相似日预测 +25%/-10%/10天 的期望,再看真实结果(都不做波动缩放)
+    def real(i, up=.25, dn=.10, H=10):
+        lv = 1.0
+        for j in range(i+1, i+1+H):
+            if lv*rl[j] <= 1 - dn: return min(lv*ro[j], 1 - dn) - 1 - .0028
+            if lv*rh[j] >= 1 + up: return up - .0028
+            lv *= rc[j]
+        return lv - 1 - .0028
+    oa = np.array(ok); RR = np.array([real(i) for i in ok]); pr, re_, tt = [], [], []
+    for u in range(1500, len(oa), 5):
+        h = oa[:u] < oa[u] - 21; Z = X[oa[:u]][h]; sd = Z.std(0) + 1e-9; dd = (((Z - X[oa[u]])/sd*w)**2).sum(1); idx = np.argsort(dd)[:240]
+        pr.append(RR[:u][h][idx].mean()); re_.append(RR[u]); tt.append(a[oa[u],0])
+    pr, re_, tt = map(np.array, (pr, re_, tt)); qs = np.quantile(pr, [.2,.4,.6,.8]); b = np.digitize(pr, qs)
+    wf = {'n': len(pr), 'corr': round(float(np.corrcoef(pr, re_)[0,1]), 3), 'bins': [[round(float(pr[b==z].mean()),4), round(float(re_[b==z].mean()),4), int((b==z).sum())] for z in range(5)],
+          'posPred': [int((pr > 0).sum()), round(float(re_[pr > 0].mean()), 4) if (pr > 0).any() else None], 'halves': [round(float(np.corrcoef(pr[x], re_[x])[0,1]), 3) for x in (slice(0, len(pr)//2), slice(len(pr)//2, None))]}
+    return {'robust': robust, 'walkForward': wf, 'state': dict(zip(NAMES, [round(float(x), 2) for x in X[-1]])), 'soxxClose': round(float(c[-1]), 2), 'n': len(near), 'dates': [dt.datetime.fromtimestamp(a[i,0], dt.timezone.utc).strftime('%Y-%m-%d') for i in pick[:15]],
             'near': [ev(near, *g) for g in grid], 'all': [ev(allp, *g) for g in grid], 'hold': {str(H): {'near': pack(end(near, H)), 'all': pack(end(allp, H))} for H in (5, 10, 20)},
             'worst20d': {'p35': round(float((worst <= -.35).mean()), 3), 'median': round(float(np.median(worst)), 3)}, 'decay250d_median': round(float(np.median([np.prod(rc[i+1:i+251]) - 1 for i in range(0, n-251, 20)])), 3)}
 if __name__ == '__main__':
