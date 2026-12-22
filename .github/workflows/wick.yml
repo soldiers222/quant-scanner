@@ -1,0 +1,33 @@
+name: wick-study
+
+# 插针研究:下载公开的1分钟历史行情,只把统计结果写到 data/wick.json。不下单。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cloud/wick/**', '.github/workflows/wick.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wick
+  cancel-in-progress: true
+
+jobs:
+  wick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy
+      - run: python cloud/wick/wick.py --synthetic && rm -f wick-selftest.json
+      - run: python cloud/wick/wick.py
+      - name: 保存结果
+        run: |
+          git config user.name "quant-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wick.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "wick: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done; exit 1
