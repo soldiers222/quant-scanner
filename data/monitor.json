@@ -38,10 +38,10 @@
   "fr": 0.0000572722301264,
   "dOi1": 1.2
  },
- "lastBar": 1797931200,
+ "lastBar": 1797933300,
  "status": {
-  "time": "2026-12-22T09:25:03.316Z",
-  "price": 45627.4,
+  "time": "2026-12-22T10:03:56.017Z",
+  "price": 45338.4,
   "regime": "震荡",
   "breakUp": 48742.6,
   "breakDown": 42428.6,
@@ -79,17 +79,17 @@
   "closed": [],
   "since": "2026-12-22T03:55:00.000Z"
  },
- "levels": {
-  "SOXS:above:38": false,
-  "SOXS:below:34.6": false,
-  "SOXS:below:33.6": false,
-  "SOXS:below:30.5": false,
-  "SOXS:below:36": false,
-  "SOXS:below:35.6": false
- },
+ "levels": {},
  "wk": {
   "pos": {},
   "closed": [],
   "since": "2026-12-22T08:58:53.081Z"
+ },
+ "trade": {
+  "ready": true,
+  "live": false,
+  "checked": true,
+  "tested": "1",
+  "testOk": true
  }
 }
