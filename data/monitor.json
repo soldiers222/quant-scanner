@@ -45,10 +45,10 @@
   "fr": 0.0000730305285926,
   "dOi1": 0.6
  },
- "lastBar": 1797940500,
+ "lastBar": 1797940800,
  "status": {
-  "time": "2026-12-22T12:00:03.280Z",
-  "price": 45236.4,
+  "time": "2026-12-22T12:05:03.215Z",
+  "price": 45237,
   "regime": "震荡",
   "breakUp": 48742.6,
   "breakDown": 42428.6,
@@ -87,7 +87,7 @@
   "since": "2026-12-22T03:55:00.000Z"
  },
  "levels": {
-  "p:40e84d3dc1df": true,
+  "p:40e84d3dc1df": false,
   "p:1fbdd9a4c861": false,
   "p:bf118e758721": false,
   "p:86cc48287bb1": false
