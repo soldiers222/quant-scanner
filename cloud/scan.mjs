@@ -23,6 +23,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fetchDerivs, withOiChange } from './derivs.mjs';
 import { updateLedger } from './ledger.mjs';
+import { readPrivate, tag } from './private.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = process.env.QS_DATA_DIR || path.join(ROOT, 'data');   // 自检时指向临时目录,不碰正式数据
@@ -37,7 +38,7 @@ const readJson = async (p, fallback = null) => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---------- 1. 跑扫描 ---------- */
-async function runScan(cfg, prev, state, isDigest, derivs) {
+async function runScan(cfg, prev, state, isDigest, derivs, pubCfg, priv) {
   const browser = await chromium.launch(env.QS_CHROMIUM ? { executablePath: env.QS_CHROMIUM } : {});
   try {
     const ctx = await browser.newContext({ locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
@@ -83,18 +84,21 @@ async function runScan(cfg, prev, state, isDigest, derivs) {
     }
     if (!status?.lastScan || status.error) throw new Error(`扫描失败: ${status?.error || '未知原因'}`);
     // 提醒规则和消息格式都用页面里的那一份(App也用它),云端不另写一套
-    return await page.evaluate(({ prev, alertCfg, prevKeys, isDigest }) => {
-      const snap = window.__QS.snapshot();
-      const active = window.__QS.computeAlerts(snap, prev, alertCfg);
-      const fresh = active.filter((a) => !prevKeys.includes(a.key));   // 边沿触发:只报新出现的
-      const message = (fresh.length || isDigest) ? window.__QS.buildMessage(snap, fresh, isDigest, 'cloud') : null;
-      return { snap, active, fresh, message };
-    }, {
-      prev: prev ? { regime: prev.regime, gate: prev.gate } : null,
-      alertCfg: { ...(cfg.alerts || {}), levels: cfg.levels || [], positions: cfg.positions || [], ...(cfg.majors ? { majors: cfg.majors } : {}) },
-      prevKeys: state.activeAlertKeys || [],
-      isDigest,
-    });
+    // 有私密设置时算两份:完整版只用于邮件,公开版(不含私密内容)写进 data/
+    const alertCfgOf = (c) => ({ ...(c.alerts || {}), levels: c.levels || [], positions: c.positions || [], ...(c.majors ? { majors: c.majors } : {}) });
+    const calc = (a) => page.evaluate(({ prev, alertCfg }) => { const snap = window.__QS.snapshot(); return { snap, active: window.__QS.computeAlerts(snap, prev, alertCfg) }; }, a);
+    const pv = prev ? { regime: prev.regime, gate: prev.gate } : null, full = await calc({ prev: pv, alertCfg: alertCfgOf(cfg) });
+    let pub = full;
+    if (pubCfg !== cfg) {
+      await page.evaluate(({ c, w }) => { state.cloudCfg = c; state.watchlist = w; state.report = generateReport(state.tokens, state.macro, state.lastScan); },
+        { c: { levels: pubCfg.levels || [], positions: pubCfg.positions || [], majors: pubCfg.majors || null, alerts: pubCfg.alerts || {} }, w: (pubCfg.watchlist || []).map((x) => String(x).toLowerCase()) });
+      pub = await calc({ prev: pv, alertCfg: alertCfgOf(pubCfg) });
+    }
+    const pubKeys = new Set(pub.active.map((a) => a.key)), prevKeys = state.activeAlertKeys || [], stored = (a) => (pubKeys.has(a.key) ? a.key : tag(priv, a.key));
+    const fresh = full.active.filter((a) => !prevKeys.includes(stored(a)));   // 边沿触发:只报新出现的
+    const pubFresh = pub.active.filter((a) => !prevKeys.includes(a.key));
+    const message = (pubFresh.length || isDigest) ? await page.evaluate(({ snap, f, d }) => window.__QS.buildMessage(snap, f, d, 'cloud'), { snap: pub.snap, f: pubFresh, d: isDigest }) : null;
+    return { snap: full.snap, active: full.active, fresh, message, pubSnap: pub.snap, pubFresh, keys: full.active.map(stored) };
   } finally {
     await browser.close();
   }
@@ -312,7 +316,9 @@ async function sendEmail(mail, snap) {
 }
 
 /* ---------- 主流程 ---------- */
-const cfg = await readJson(path.join(ROOT, 'cloud', 'config.json'), {});
+const pubCfg = await readJson(path.join(ROOT, 'cloud', 'config.json'), {}), priv = readPrivate(env);
+const cfg = ['watchlist', 'positions', 'levels'].some((k) => priv[k]?.length)
+  ? { ...pubCfg, ...Object.fromEntries(['watchlist', 'positions', 'levels'].map((k) => [k, [...(pubCfg[k] || []), ...(priv[k] || [])]])) } : pubCfg;
 const prev = await readJson(path.join(DATA, 'latest.json'));
 const state = await readJson(path.join(DATA, 'state.json'), {});
 
@@ -339,7 +345,7 @@ if (derivs && Object.keys(derivs.coins || {}).length) {
   console.log(`衍生品:${Object.keys(slim).length} 个币,来源 ${okSrc.join('+') || '无'},多空比来源 ${derivs.lsFrom || '无'}`);
 } else derivs = null;
 
-const { snap, active, fresh, message } = await runScan(cfg, prev, state, !!slot, derivs);
+const { snap, active, fresh, message, pubSnap, pubFresh, keys } = await runScan(cfg, prev, state, !!slot, derivs, pubCfg, priv);
 console.log(`扫描完成(Top${snap.pool}):${snap.regime} · BTC $${fmtPrice(snap.btc?.p)} · 覆盖${snap.covered} · SRR ${snap.srr.length} · 多头${snap.longs.length} · 回避/偏空${snap.avoid.length + snap.shorts.length}`);
 
 const shouldSend = FORCE || fresh.length > 0 || !!slot;
@@ -349,7 +355,7 @@ console.log(`提醒:${fresh.length}条新触发 / ${active.length}条处于触�
 let ledger = null;
 try {
   ledger = await updateLedger({
-    dir: path.join(DATA, 'ledger'), snap, log: console.log,
+    dir: path.join(DATA, 'ledger'), snap: pubSnap, log: console.log,
     fetchPrices: async (ids) => {   // 掉出扫描池的币单独查价
       if (env.QS_MOCK) return {};
       const out = {};
@@ -372,7 +378,7 @@ if (shouldSend) {
 }
 
 await fs.mkdir(path.join(DATA, 'reports'), { recursive: true });
-await fs.writeFile(path.join(DATA, 'latest.json'), JSON.stringify({ ...snap, alerts: fresh.map((a) => a.text), emailed: sent }));
+await fs.writeFile(path.join(DATA, 'latest.json'), JSON.stringify({ ...pubSnap, alerts: pubFresh.map((a) => a.text), emailed: sent }));
 if (message) {   // App的消息列表读这个文件;只留最近100条
   const msgs = await readJson(path.join(DATA, 'messages.json'), []);
   await fs.writeFile(path.join(DATA, 'messages.json'), JSON.stringify([message, ...(Array.isArray(msgs) ? msgs : [])].slice(0, 100), null, 1));
@@ -380,11 +386,11 @@ if (message) {   // App的消息列表读这个文件;只留最近100条
 await fs.writeFile(path.join(DATA, 'state.json'), JSON.stringify({
   // 邮件没发出去(未配置/失败)就不记账,下次还会补发
   lastDigestSlot: slot && (sent || DRY) ? slot : (state.lastDigestSlot || null),
-  activeAlertKeys: active.map((a) => a.key),
+  activeAlertKeys: keys,
   lastRun: now.toISOString(),
 }, null, 1));
 if (slot) {   // 简报时段的完整报告留档,文件名和App里"下载.md"一致,方便日后复盘
   const stamp = snap.time.slice(0, 16).replace(/[:T]/g, '-');
-  await fs.writeFile(path.join(DATA, 'reports', `quant-scan-${stamp}.md`), snap.report);
+  await fs.writeFile(path.join(DATA, 'reports', `quant-scan-${stamp}.md`), pubSnap.report);
 }
 if (sendError) process.exitCode = 1;

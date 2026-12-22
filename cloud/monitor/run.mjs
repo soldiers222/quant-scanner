@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './engine.mjs';
 import { Wick, sum as wkSum } from './wick.mjs';
 import { Trader } from './trade.mjs';
+import { readPrivate, tag } from '../private.mjs';
 import { BO, step, to4h, channel, view, atr } from './breakout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), env = process.env;
@@ -21,11 +22,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const bj = (t) => new Date((t + 8 * 3600) * 1000).toISOString().slice(0, 16).replace('T', ' ');
 const readJson = async (p, fb) => { try { return JSON.parse(await fs.readFile(p, 'utf8')); } catch { return fb; } };
 const cfg = { ...DEFAULTS, ...((await readJson(path.join(ROOT, 'cloud/config.json'), {})).monitor || {}) };
+const priv = readPrivate(); cfg.priceAlerts = [...(cfg.priceAlerts || []), ...(priv.monitor?.priceAlerts || []).filter((x) => x?.inst && Array.isArray(x.levels)).map((x) => ({ ...x, priv: true }))];
 const WAKE_CAP = cfg.wakePerDay ?? 20;
 const st = await readJson(STATE, {});
 st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= []; st.bo ||= { pos: null, closed: [], since: null };
 const bo = { ...BO, ...(cfg.breakout || {}) };
 st.wk ||= { pos: {}, closed: [], since: null };
+{ const keep = new Set(cfg.priceAlerts.flatMap((w) => w.levels.map((l) => { const k = `${w.name}:${l.dir}:${l.price}`; return w.priv ? tag(priv, k) : k; })));   // 删掉已不用的价位记录
+  st.levels = Object.fromEntries(Object.entries(st.levels || {}).filter(([k]) => keep.has(k))); }
 const WC = ['BTC','ETH','SOL','XRP','DOGE','BNB','ADA','LINK','AVAX','LTC','SUI'], wInst = (c) => `${c}_USDC-PERPETUAL`, wOf = Object.fromEntries(WC.map((c) => [wInst(c), c]));
 const wick = new Wick(st.wk, WC); let wBuf = [], wAt = 0;
 const onWick = (evs) => { for (const e of evs) { dirty = true; console.log('[深针]', JSON.stringify(e)); if (e.th === 0.06) { if (!wBuf.length) wAt = Date.now(); wBuf.push(e); } } };
@@ -111,19 +115,18 @@ async function emit(ev, doWake, extra = []) {
   const t = now(); if (ev.key && !allow(st.sent, ev, t, cfg)) return false;
   if (SMOKE) return false;
   const how = doWake ? await wake({ source: 'btc-monitor', time: new Date(t * 1000).toISOString(), price, ...ev }) : '仅邮件';
-  st.events = [{ t: Math.round(t), title: ev.title, price, how }, ...st.events].slice(0, 200); dirty = true;
-  console.log(`[${bj(t)}] ${ev.title} | ${price} | ${how}`);
+  st.events = [{ t: Math.round(t), title: ev.pub || ev.title, price, how }, ...st.events].slice(0, 200); dirty = true;
+  console.log(`[${bj(t)}] ${ev.pub || ev.title} | ${price} | ${how}`);
   try { await mail(`${ev.type === 'paper' ? '🧪' : ev.type === 'health' ? '⚠️' : '🔔'} ${ev.title}`, [`${bj(t)} 北京,现价 ${price}`, ...extra, `Claude:${how}`, ev.type === 'paper' ? '模拟记账,没有真实下单。' : '本邮件由 GitHub 自动发出,仅为提醒,未下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
   return true;
 }
 // 其他品种的价位提醒:标记价跌破/站上某价位时发一次;回到另一侧超过1%后才重新布防
 function onLevel(w, p) {
-  st.levels ||= {};
   for (const l of w.levels) {
-    const k = `${w.name}:${l.dir}:${l.price}`, hit = l.dir === 'below' ? p <= l.price : p >= l.price, back = l.dir === 'below' ? p > l.price * 1.01 : p < l.price * 0.99;
+    const k0 = `${w.name}:${l.dir}:${l.price}`, k = w.priv ? tag(priv, k0) : k0, hit = l.dir === 'below' ? p <= l.price : p >= l.price, back = l.dir === 'below' ? p > l.price * 1.01 : p < l.price * 0.99;
     if (!(k in st.levels)) st.levels[k] = hit;          // 启动时已越过的不补发
-    else if (hit && !st.levels[k]) { st.levels[k] = true; queue.push({ type: 'level', key: `lv:${k}:${Math.round(now())}`, title: `${w.name} ${l.dir === 'below' ? '跌破' : '站上'} ${l.price}(标记价 ${p})`, note: l.note }); }
+    else if (hit && !st.levels[k]) { st.levels[k] = true; queue.push({ type: 'level', key: `lv:${k}:${Math.round(now())}`, title: `${w.name} ${l.dir === 'below' ? '跌破' : '站上'} ${l.price}(标记价 ${p})`, note: l.note, ...(w.priv ? { pub: '价位提醒(内容只发邮件)' } : {}) }); dirty = true; }
     else if (back && st.levels[k]) { st.levels[k] = false; dirty = true; }
   }
 }
@@ -204,6 +207,14 @@ if (env.CLAUDE_FIRE_URL && env.CLAUDE_FIRE_TOKEN && st.testId !== testId) {
   st.wireResult = how; console.log(`接通测试: ${how}`); dirty = true;
   try { await mail(`${how === '已唤起' ? '✅ 自动下单已接通' : '⚠️ 自动下单未接通'}`, [`接通测试结果:${how}`, how === '已唤起' ? '之后有入场信号会唤起 Claude 核对并下单。' : '请检查 CLAUDE_FIRE_URL 和 CLAUDE_FIRE_TOKEN 是否填对。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
+}
+// 私密设置变了就发一封确认邮件(公开文件里只存记号)
+if (!SMOKE && env.PRIVATE_CONFIG) {
+  const mark = priv.bad ? 'bad' : tag(priv, 'cfg');
+  if (st.privMark !== mark) try {
+    await mail(priv.bad ? '⚠️ 私密设置没有生效' : '✅ 私密设置已生效', priv.bad ? ['PRIVATE_CONFIG 不是有效的 JSON,请重新整段粘贴。'] : [
+      ...cfg.priceAlerts.filter((w) => w.priv).flatMap((w) => w.levels.map((l) => `${w.name} ${l.dir === 'below' ? '跌破' : '站上'} ${l.price}:${l.note || ''}`)), `自选 ${priv.watchlist?.length || 0} 个,持仓 ${priv.positions?.length || 0} 个`]); st.privMark = mark; dirty = true;
+  } catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
 }
 // 实盘下单通道:没有密钥就不启用
 let trader = null; const LC = { ...cfg.wickLive, live: env.WICK_LIVE === 'on', test: env.WICK_TEST || '' }; if (+env.WICK_USD > 0) LC.notional = +env.WICK_USD;   // 开关和金额只由仓库主人在 GitHub 变量里设

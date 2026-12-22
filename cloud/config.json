@@ -1,9 +1,5 @@
 {
-  "monitor": { "paper": true, "wickLive": { "notional": 5, "dayLoss": 2 }, "priceAlerts": [ { "inst": "SOXS_USDC-PERPETUAL", "name": "SOXS", "levels": [
-    { "dir": "above", "price": 38.0, "note": "上行关键位" },
-    { "dir": "below", "price": 36.0, "note": "下行关键位,请打开 Coinbase 核对仓位和挂单" },
-    { "dir": "below", "price": 35.6, "note": "下跌加速,请立即打开 Coinbase 核对仓位和挂单" },
-    { "dir": "below", "price": 30.5, "note": "下行关键位,请打开 Coinbase 核对挂单是否成交" } ] } ] },
+  "monitor": { "paper": true, "wickLive": { "notional": 5, "dayLoss": 2 } },
   "_monitor": "BTC盯盘。paper=true:只记录和发邮件,不唤起下单任务。恢复下单时改为false,并同步修改 strategy/rules.md。",
 
   "_说明": "云端定时扫描的设置。手机App里的开关存在手机本地,云端读不到 —— 云端只认这个文件。改完提交即可,下次定时运行生效。",
@@ -42,7 +38,7 @@
   "_levels": "盯盘价位。s=币种,dir=below(跌破)/above(站上),price=价位,note=备注。价格穿过时推送一次;回去再穿会再推。这些是12/9按云端扫描记录重设的参考位(暴跌低点、反弹高点、暴跌前区间下沿),不是预测,行情走远了要更新。",
 
   "positions": [],
-  "_positions": "持仓。例:{ \"s\": \"sol\", \"side\": \"long\", \"entry\": 71.2, \"stop\": 67, \"target\": 81, \"lev\": 3, \"note\": \"\" }。side=long/short,lev=杠杆(可省)。触及止损/目标、或持仓币出现急跌/跑输大盘/顶部被拒等不利标记时推送。仓库公开时这里的内容别人看得到。",
+  "_positions": "持仓。例:{ \"s\": \"sol\", \"side\": \"long\", \"entry\": 71.2, \"stop\": 67, \"target\": 81, \"lev\": 3, \"note\": \"\" }。side=long/short,lev=杠杆(可省)。触及止损/目标、或持仓币出现急跌/跑输大盘/顶部被拒等不利标记时推送。这个文件是公开的,真实持仓请写到 GitHub 加密设置 PRIVATE_CONFIG 里,不要写在这里。",
 
   "watch": {
     "everyMin": 5,
@@ -60,7 +56,7 @@
   "_watch": "12/10 起:英伟达季报已按时提交,预期季报和新闻搜索已关闭,只保留 SEC 重大 8-K(审计师变更/财报不可依赖/交易所不合规/高管变动)。要恢复新闻搜索,把旧的 news 规则加回来(见 git 历史)。公司公告盯梢。edgar=直接读 SEC 官方申报(季报是否按时、8-K 审计师变更/财报不可依赖/不合规通知/高管变动);expect 里写预期的季报和截止时间(UTC)。news=新闻搜索,标题必须同时命中 all 里每一组关键词才算,推测性标题(如果/可能/会不会)不算。每次接力等待期间 SEC 每 everyMin 分钟查一次、新闻每 newsEveryMin 分钟查一次,有新情况立刻发邮件并写进App消息。想盯别的公司:照英伟达的格式加一条,cik 在 SEC 网站查。",
 
   "watchlist": [],
-  "_watchlist": "自选标的(小写symbol),例如 [\"sol\",\"ena\",\"render\"]。邮件里会单列,并按下面的阈值触发提醒。",
+  "_watchlist": "自选标的(小写symbol),例如 [\"sol\",\"ena\",\"render\"]。邮件里会单列,并按下面的阈值触发提醒。不想公开的写到 PRIVATE_CONFIG 里。",
 
   "digestHoursBeijing": [8, 20],
   "_digestHoursBeijing": "每天固定发简报的北京时间(整点)。其余时段只在触发提醒时才发邮件。",

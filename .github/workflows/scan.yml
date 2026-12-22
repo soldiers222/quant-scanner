@@ -77,6 +77,7 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           CG_DEMO_KEY: ${{ secrets.CG_DEMO_KEY }}
+          PRIVATE_CONFIG: ${{ secrets.PRIVATE_CONFIG }}
           QS_FORCE_EMAIL: ${{ inputs.force_email && '1' || '0' }}
 
       - name: 保存扫描结果

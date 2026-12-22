@@ -93,7 +93,7 @@ GitHub 新建一个 **Public** 仓库（例如 `quant-scanner`），把本文件
 
 - `monetaryTight`：货币闸。**和手机 App 里的“货币环境”开关互不同步，需要两边各改一次。**
 - `poolSize`：云端扫描池，50 / 100 / 250（默认 250）。和 App 里的“扫描池”互不同步。
-- `watchlist`：自选标的，邮件里单列并按阈值提醒。App 里的自选存在手机本地，云端读不到。
+- `watchlist`：自选标的（不想公开就写到 `PRIVATE_CONFIG`），邮件里单列并按阈值提醒。App 里的自选存在手机本地，云端读不到。
 - `digestHoursBeijing`：每天发简报的北京时间。
 - `alerts`：提醒规则与阈值。`hourlyMovePct` 是 1 小时异动阈值（默认 3，填 0 关闭，行情剧烈时邮件太多可调到 5）。`hourlyMinMcapUsd` 是异动推送的市值下限（现为 5000 万美元）。“市场状态变化”只在进入或离开 Risk-Off 时提醒。其余提醒同一条只在刚触发时发一次。
 
@@ -107,7 +107,8 @@ GitHub 新建一个 **Public** 仓库（例如 `quant-scanner`），把本文件
 - **怎么做到每小时一次**：GitHub 自带的定时触发不可靠（实测 4–8 小时才来一次，有时近 8 小时不来）。现在用“接力”：每次扫描结束后等 55 分钟，自己触发下一次，不依赖 GitHub 的定时。自带定时保留作保险，接力万一断了由它重新接上；手动 Run workflow 一次也能立刻重启接力。简报按“该发的时点是否发过”判断，晚到会补发，不会漏、不会重复。
 - **接力的等待方式**：默认是占用一台 GitHub 的机器空等 55 分钟，公开仓库不计费。想让它不占机器：仓库 Settings → Environments → `hourly-tick` → 勾选 Wait timer 填 `55` → 保存，之后等待由 GitHub 代管。仓库改回私有时接力会自动停用（私有仓库的分钟数有限）。
 - **CoinGecko 限流**：GitHub 服务器的 IP 是共享的，偶尔会被限流；脚本会自动等待重试 3 次。经常失败的话，到 CoinGecko 申请免费 Demo Key，添加为 secret `CG_DEMO_KEY`。
-- **公开仓库里别人能看到**：代码、`cloud/config.json`（含自选、价位、持仓）、`data/` 下的扫描结果和账本。看不到：邮箱和密钥。
+- **公开仓库里别人能看到**：代码、`cloud/config.json`（公开的参考价位和提醒阈值）、`data/` 下的扫描结果和账本。看不到：邮箱、密钥和下面的私密设置。
+- **私密设置**：自选、持仓、其他品种的提醒价位，写成一段 JSON 放在 Settings → Secrets and variables → Actions 的 Secret `PRIVATE_CONFIG` 里。格式：`{"salt":"随机字符","watchlist":[],"positions":[],"levels":[],"monitor":{"priceAlerts":[]}}`。这些内容只出现在邮件里，不写进 `data/`、日志和 App。改完到 Actions → btc-monitor → Run workflow 立即生效。
 - **私有仓库的代价**：免费账户的私有仓库不能开网页托管，App 的网址打不开，消息、盯盘、战绩这些依赖云端数据的页面也就看不了（邮件不受影响）；另外 Actions 每月只有 2000 分钟免费额度，全账户共用，现在每小时一次约用 720 分钟。
 - **价格是扫描时刻的快照**：邮件到手时可能已过去几分钟到几十分钟，下单前以交易所 App 为准。
 - **App 的定时刷新只在 App 开着时有效**：切到后台会暂停，切回来若已过点会立即补扫。
