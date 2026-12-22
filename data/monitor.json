@@ -24,14 +24,14 @@
   "fr": 0.0000633345781481,
   "dOi1": 1.8
  },
- "lastBar": 1797911400,
+ "lastBar": 1797913500,
  "status": {
-  "time": "2026-12-22T03:56:38.369Z",
-  "price": 45763.9,
+  "time": "2026-12-22T04:31:49.314Z",
+  "price": 45657.9,
   "regime": "震荡",
   "breakUp": 48742.6,
   "breakDown": 42428.6,
-  "atr4h": 821.9,
+  "atr4h": 849.8,
   "position": null,
   "paper": {
    "since": "2026-12-22T03:55:00.000Z",
@@ -47,5 +47,11 @@
   "pos": null,
   "closed": [],
   "since": "2026-12-22T03:55:00.000Z"
+ },
+ "levels": {
+  "SOXS:above:38": false,
+  "SOXS:below:34.6": false,
+  "SOXS:below:33.6": false,
+  "SOXS:below:30.5": false
  }
 }
