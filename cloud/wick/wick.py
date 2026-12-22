@@ -41,7 +41,7 @@ def walk(o, h, l, c, i, d, e, tp, sl, H, fee_tp, fee_mkt, first):
             x = sl if j == i and first else (o[j] if (o[j] - sl)*d < 0 else sl); return (x/e - 1)*d - fee_mkt, j, -1
         if not (first and j == i) and (good - tp)*d >= 0: return (tp/e - 1)*d - fee_tp, j, 1
     j = min(i + H, len(c)) - 1; return (c[j]/e - 1)*d - fee_mkt, j, 0
-def study(c, a, rec, desc, btc, deep):
+def study(c, a, rec, desc, btc, deep, cand):
     t, o, h, l, cl = a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4]; n = len(t); lc = np.log(cl); r = np.r_[0, np.diff(lc)]
     cs, c2 = np.cumsum(r), np.cumsum(r*r); W = 1440; sg = np.full(n, np.nan); sg[W+5:] = np.sqrt(np.maximum((c2[W:-5] - c2[:-W-5])/W - ((cs[W:-5] - cs[:-W-5])/W)**2, 1e-12))*5**.5   # 截至5分钟前的24小时波动
     sl_ = SLIP(c); gap = np.r_[True, np.diff(t) != 60]; bad = np.convolve(gap, np.ones(20), 'full')[:n] > 0
@@ -71,6 +71,15 @@ def study(c, a, rec, desc, btc, deep):
                         if (tp - e)*d <= 0 or (e - sl)*d <= 0: continue
                         p, j, w = walk(o, h, l, cl, i+1, d, e, tp, sl, H, TAKER + MAKER, 2*TAKER + sl_, False); free = j
                         rec.append((f'A k{k} 收回{int(ret*100)}% {H}分', c, d, t[i], p, w, drop[i], vol[i-4:i+1].mean()/vm[i] if vm[i] > 0 else 0, btc(t[i], d)))
+        if d > 0:                      # 互斥检验用:每个信号分钟都单独算一次结果,后面再按"全市场只持一个"挑
+            for th in (.05, .06):
+                for i in np.where((drop >= th) & (back >= .2) & (back < .6) & ~bad)[0]:
+                    for dl in (1, 2):
+                        if i + dl + 1 >= n: continue
+                        e = o[i+dl]*(1 + sl_); D = abs(pre[i] - ext[i]); tp = ext[i] + .8*D; sl = ext[i] - .5*D
+                        if tp <= e or e <= sl: continue
+                        q, j, w = walk(o, h, l, cl, i+dl, 1, e, tp, sl, 240, TAKER + MAKER, 2*TAKER + sl_, False)
+                        cand.append((th, dl, t[i], t[j], q, c, drop[i], back[i]))
         # 方法C 深针:5分钟内跌幅超过固定百分比,收回20%后进。tp/sl 以针长D计;X=出场方案
         for th in (.03, .04, .05, .06, .08):
             sig = np.where((drop >= th) & (back >= .2) & (back < .6) & ~bad)[0]
@@ -99,13 +108,13 @@ def summ(v, t):
     u, inv = np.unique((t//86400).astype(int), return_inverse=True); e = np.bincount(inv, v - v.mean()); eq = np.cumsum(v[np.argsort(t)])
     return {'n': n, 'days': len(u), 'bp': round(float(v.mean()*1e4), 1), 't': round(float(v.mean()/(math.sqrt((e**2).sum())/n + 1e-12)), 2), 'win': round(float((v > 0).mean()), 3), 'worst%': round(float(v.min()*100), 2), 'sum%': round(float(v.sum()*100), 1), 'dd%': round(float((np.maximum.accumulate(eq) - eq).max()*100), 1)}
 def main():
-    syn = '--synthetic' in sys.argv; rec, desc, info, deep = [], [], {}, []; bt = {}
+    syn = '--synthetic' in sys.argv; rec, desc, info, deep, cand = [], [], {}, [], []; bt = {}
     for q, c in enumerate(COINS[:4] if syn else COINS):
         t0 = time.time(); a = synth(q) if syn else load(c)
         if a is None or len(a) < 5000: print('无数据', c); continue
         if c == 'BTC': bt = dict(zip((a[5:, 0]//60).astype(int), a[5:, 4]/a[:-5, 4] - 1))
         btc = lambda x, d: float(bt.get(int(x//60), 0))*d
-        study(c, a, rec, desc, btc, deep); info[c] = [len(a), dt.datetime.fromtimestamp(a[0, 0], dt.timezone.utc).strftime('%Y-%m-%d'), dt.datetime.fromtimestamp(a[-1, 0], dt.timezone.utc).strftime('%Y-%m-%d')]; print(c, info[c], round(time.time() - t0), 's', flush=True)
+        study(c, a, rec, desc, btc, deep, cand); info[c] = [len(a), dt.datetime.fromtimestamp(a[0, 0], dt.timezone.utc).strftime('%Y-%m-%d'), dt.datetime.fromtimestamp(a[-1, 0], dt.timezone.utc).strftime('%Y-%m-%d')]; print(c, info[c], round(time.time() - t0), 's', flush=True)
     C = {}; [C.setdefault((r[0], r[2]), []).append(r) for r in rec]; split = SPLIT if not syn else 1.735e9 + 300000*60
     out = {'time': dt.datetime.now(dt.timezone.utc).isoformat(), 'synthetic': syn, 'data': info, 'tests': len(C), 'table': []}
     for (n, d), rs in sorted(C.items()):
@@ -120,6 +129,24 @@ def main():
             'byDepth': by(rs, lambda r: '1:<1%' if r[6] < .01 else '2:1-2%' if r[6] < .02 else '3:2-4%' if r[6] < .04 else '4:>4%'), 'btcMove': by(rs, lambda r: 'BTC同步急动' if r[8] < -.004 else '只有该币动')})
     for x in out['table']:                                     # 选定之后才补上检验段,仅供查看
         rs = [r for r in C[(x['m'], x['_d'])] if r[3] >= split]; x['holdout'] = summ([r[4] for r in rs], [r[3] for r in rs]); del x['_d']
+    LIQ = {c: i for i, c in enumerate(['BTC','ETH','SOL','XRP','ADA','AVAX','BNB','LTC','DOGE','SUI','LINK'])}
+    RULE = {'跌最深优先': lambda x: -x[6], '跌最浅优先': lambda x: x[6], '流动性优先': lambda x: LIQ.get(x[5], 99), '反弹最少优先': lambda x: x[7], '反弹最多优先': lambda x: -x[7]}
+    out['mutex'] = []
+    for th in (.05, .06):
+        for dl in (1, 2):
+            for nm, key in RULE.items():
+                for skip, S0 in (('全部', ()), ('不含BTC/ETH', ('BTC','ETH'))):
+                    by = {}; [by.setdefault(x[2], []).append(x) for x in cand if x[0] == th and x[1] == dl and x[5] not in S0]
+                    free, R = -1, []
+                    for tt in sorted(by):
+                        if tt <= free: continue
+                        x = min(by[tt], key=key); R.append(x); free = x[3]
+                    f = lambda Q: summ([x[4] for x in Q], [x[2] for x in Q])
+                    run = mx = 0
+                    for x in R: run = run + 1 if x[4] < 0 else 0; mx = max(mx, run)
+                    e = {'th': th, 'late': dl - 1, 'rule': nm, 'coins': skip, 'design': f([x for x in R if x[2] < split]), 'holdout': f([x for x in R if x[2] >= split]), 'maxLoseRun': mx}
+                    if dl == 1 and not S0: e['byYear'] = {str(y): f([x for x in R if dt.datetime.fromtimestamp(x[2], dt.timezone.utc).year == y]) for y in range(2023, 2027)}; e['coin'] = {c: sum(x[5] == c for x in R) for c in COINS}; e['last'] = [[dt.datetime.fromtimestamp(x[2] + 28800, dt.timezone.utc).strftime('%m-%d %H:%M'), x[5], round(x[4]*100, 2)] for x in R if x[2] >= split][-30:]
+                    out['mutex'].append(e)
     out['deep'] = []; G = {}; [G.setdefault((r[0], r[1], r[2], r[4]), []).append(r) for r in deep]
     yr = lambda r: dt.datetime.fromtimestamp(r[5], dt.timezone.utc).year; S = lambda R: summ([r[6] for r in R], [r[5] for r in R])
     def drop3(R):
