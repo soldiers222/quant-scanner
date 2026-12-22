@@ -29,19 +29,19 @@
   1797910135.249,
   1797910720.002
  ],
- "ctxAt": 1797930584.482,
+ "ctxAt": 1797933909.409,
  "ctx": {
-  "at": 1797930584.482,
+  "at": 1797933909.409,
   "stale": false,
   "regime": "震荡",
   "gateClosed": true,
-  "fr": 0.0000572722301264,
-  "dOi1": 1.2
+  "fr": 0.00006299520630265,
+  "dOi1": -0.5
  },
- "lastBar": 1797933300,
+ "lastBar": 1797933600,
  "status": {
-  "time": "2026-12-22T10:03:56.017Z",
-  "price": 45338.4,
+  "time": "2026-12-22T10:07:07.567Z",
+  "price": 45383,
   "regime": "震荡",
   "breakUp": 48742.6,
   "breakDown": 42428.6,
@@ -87,7 +87,7 @@
  },
  "trade": {
   "ready": true,
-  "live": false,
+  "live": true,
   "checked": true,
   "tested": "1",
   "testOk": true
