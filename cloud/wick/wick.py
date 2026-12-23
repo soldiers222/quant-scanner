@@ -146,6 +146,7 @@ def main():
                     for x in R: run = run + 1 if x[4] < 0 else 0; mx = max(mx, run)
                     e = {'th': th, 'late': dl - 1, 'rule': nm, 'coins': skip, 'design': f([x for x in R if x[2] < split]), 'holdout': f([x for x in R if x[2] >= split]), 'maxLoseRun': mx}
                     if dl == 1 and not S0: e['byYear'] = {str(y): f([x for x in R if dt.datetime.fromtimestamp(x[2], dt.timezone.utc).year == y]) for y in range(2023, 2027)}; e['coin'] = {c: sum(x[5] == c for x in R) for c in COINS}; e['last'] = [[dt.datetime.fromtimestamp(x[2] + 28800, dt.timezone.utc).strftime('%m-%d %H:%M'), x[5], round(x[4]*100, 2)] for x in R if x[2] >= split][-30:]
+                    if dl == 1 and not S0 and nm == '跌最深优先': e['trades'] = [[int(x[2]), x[5], round(x[4]*100, 3), round(x[6]*100, 2)] for x in R]   # 逐笔:时间、币、收益%、跌幅%
                     out['mutex'].append(e)
     out['deep'] = []; G = {}; [G.setdefault((r[0], r[1], r[2], r[4]), []).append(r) for r in deep]
     yr = lambda r: dt.datetime.fromtimestamp(r[5], dt.timezone.utc).year; S = lambda R: summ([r[6] for r in R], [r[5] for r in R])
