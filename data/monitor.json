@@ -244,19 +244,19 @@
   1797910135.249,
   1797910720.002
  ],
- "ctxAt": 1798042256.533,
+ "ctxAt": 1798045507.399,
  "ctx": {
-  "at": 1798042256.533,
+  "at": 1798045507.399,
   "stale": false,
   "regime": "条件性Risk-On",
   "gateClosed": true,
   "fr": 0.0001,
-  "dOi1": -0.1
+  "dOi1": 0.8
  },
- "lastBar": 1798045200,
+ "lastBar": 1798047300,
  "status": {
-  "time": "2026-12-23T17:05:03.232Z",
-  "price": 46765.9,
+  "time": "2026-12-23T17:40:03.229Z",
+  "price": 46950.5,
   "regime": "条件性Risk-On",
   "breakUp": 49574.2,
   "breakDown": 42428.6,
@@ -295,7 +295,7 @@
   "since": "2026-12-22T03:55:00.000Z"
  },
  "levels": {
-  "p:40e84d3dc1df": true,
+  "p:40e84d3dc1df": false,
   "p:1fbdd9a4c861": false,
   "p:bf118e758721": false,
   "p:86cc48287bb1": false
