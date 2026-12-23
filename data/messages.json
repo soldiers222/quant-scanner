@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-23T22:35:47.604Z",
+  "time": "2026-12-23T22:35:47.604Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近54分钟异动 3 个:PIEVERSE +3.5% RAIN -3.3% USELESS +3.3%",
+  "lines": [
+   "PIEVERSE 54分 +3.5% · $4.12 · 24h +3.9% · TRRP? WEAK",
+   "RAIN 54分 -3.3% · $0.001563 · 24h -6.9% · DRY ATL-N WEAK",
+   "USELESS 54分 +3.3% · $0.1162 · 24h +2.7% ⚠MICRO · MOM+"
+  ],
+  "keys": [
+   "h1:PIEVERSE:2026-12-23T22:35",
+   "h1:RAIN:2026-12-23T22:35",
+   "h1:USELESS:2026-12-23T22:35"
+  ]
+ },
+ {
   "id": "cloud:2026-12-23T21:41:33.125Z",
   "time": "2026-12-23T21:41:33.125Z",
   "src": "cloud",
@@ -1948,21 +1965,6 @@
    "h1:O:2026-12-19T17:39",
    "h1:WLFI:2026-12-19T17:39",
    "h1:USELESS:2026-12-19T17:39"
-  ]
- },
- {
-  "id": "cloud:2026-12-19T16:44:48.338Z",
-  "time": "2026-12-19T16:44:48.338Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:TEMO +178.8% INIT +15.2%",
-  "lines": [
-   "TEMO 1h +178.8% · $0.1941 · 24h +0.0% ⚠EXTENDED · HCEP",
-   "INIT 55分 +15.2% · $0.3698 · 24h +43.4% ⚠MICRO/EXTENDED · MOM+ TRRP?"
-  ],
-  "keys": [
-   "h1:TEMO:2026-12-19T16:44",
-   "h1:INIT:2026-12-19T16:44"
   ]
  }
 ]
