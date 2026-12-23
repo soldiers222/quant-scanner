@@ -208,11 +208,11 @@
   "fr": 0.0001,
   "dOi1": -0.2
  },
- "lastBar": 1798005300,
+ "lastBar": 1798008900,
  "status": {
-  "time": "2026-12-23T06:00:03.259Z",
-  "price": 47068.1,
-  "regime": "条件性Risk-On",
+  "time": "2026-12-23T07:00:03.200Z",
+  "price": 47227.6,
+  "regime": "Risk-On",
   "breakUp": 49574.2,
   "breakDown": 42428.6,
   "atr4h": 1181.4,
