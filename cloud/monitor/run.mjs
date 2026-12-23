@@ -38,7 +38,7 @@ const onWick = (evs) => { for (const e of evs) { dirty = true; console.log('[深
 // A 短线底层(只模拟)。K线来自币安公开行情接口;连不上只停这一层,不影响插针和提醒
 const model = SMOKE || (env.MON_WS_URL && !env.MON_BN_WS) ? null : await readJson(env.MON_SHORT_MODEL || path.join(ROOT, 'data/short-model.json'), null); st.sh ||= {};
 const sh = model ? new Short(st.sh, WC, model) : null, BN = { ws: env.MON_BN_WS || 'wss://data-stream.binance.vision', rest: env.MON_BN_REST || 'https://data-api.binance.vision' };
-let bws = null, bMsg = 0, bNext = 0, bBusy = false; const bOf = Object.fromEntries(WC.map((c) => [`${c}USDT`, c]));
+let shNew = false, bws = null, bMsg = 0, bNext = 0, bBusy = false; const bOf = Object.fromEntries(WC.map((c) => [`${c}USDT`, c]));
 const kl = (k) => [k[0] / 1000, +k[1], +k[2], +k[3], +k[4], +k[5], +k[9]];
 async function seedShort(c) {
   const get = async (e, n) => { const r = await fetch(`${BN.rest}/api/v3/klines?symbol=${c}USDT&interval=1m&limit=${n}${e ? `&endTime=${e}` : ''}`, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); };
@@ -51,8 +51,8 @@ async function ensureShort() {
     await new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error('连接超时')), 15000); s.onopen = () => { clearTimeout(t); ok(); }; s.onerror = () => { clearTimeout(t); bad(new Error('连接失败')); }; });
     s.onclose = () => { if (bws === s) bws = null; };
     s.onmessage = (m) => { bMsg = Date.now(); let k; try { k = JSON.parse(m.data).data?.k; } catch { return; } const c = k && bOf[k.s]; if (c && k.x && !sh.bar(c, [k.t / 1000, +k.o, +k.h, +k.l, +k.c, +k.v, +k.V])) seedShort(c).catch(() => {}); };
-    bws = s; bMsg = Date.now(); for (const c of WC) await seedShort(c); console.log('[短线] 行情就绪'); st.sh.err = null;
-  } catch (e) { console.log(`::warning::[短线] ${e.message}`); st.sh.err = e.message; try { bws?.close(); } catch {} bws = null; }
+    bws = s; bMsg = Date.now(); for (const c of WC) await seedShort(c); console.log('[短线] 行情就绪'); st.sh.err = null; st.sh.ready = new Date(now() * 1000).toISOString(); shNew = true;
+  } catch (e) { console.log(`::warning::[短线] ${e.message}`); if (st.sh.err !== e.message) dirty = true; st.sh.err = e.message; try { bws?.close(); } catch {} bws = null; }
   finally { bBusy = false; }
 }
 const onShort = (evs) => { for (const e of evs) { dirty = true; console.log('[短线模拟]', JSON.stringify(e)); } };
@@ -271,7 +271,7 @@ while (!stop && Date.now() < end) {
   if (!(await ensure())) continue;
   if (Date.now() >= nextCtx) { await loadCtx(); nextCtx = Date.now() + 600000; }
   if (!SMOKE) { for (const c of WC) onWick(wick.roll(c, now())); const w = wick.decide(now()); if (w.cands.length && trader) trader.enter(w.cands).then((r) => console.log(`[实盘] ${r}`)); onWick(w.ev);
-    if (sh) { const hot = w.cands.length > 0 || wickHeld(); if (hot) onShort(sh.yield(now())); ensureShort(); onShort(sh.decide(now(), hot || dayUsed(now()) <= -(cfg.wickLive?.dayLoss ?? 2))); const x = sh.tick(now()); onShort(x.main); if (x.obs) dirty = true; if (now() % 60 > 12 && st.sh.dig !== Math.floor(now() / 86400) && !digBusy) { digBusy = true; later(() => dailyShort().finally(() => { digBusy = false; })); } } }
+    if (sh) { const hot = w.cands.length > 0 || wickHeld(); if (hot) onShort(sh.yield(now())); ensureShort(); onShort(sh.decide(now(), hot || dayUsed(now()) <= -(cfg.wickLive?.dayLoss ?? 2))); const x = sh.tick(now()); onShort(x.main); if (x.obs) dirty = true; if (shNew && sh.doneAt * 1000 > Date.parse(st.sh.ready)) { shNew = false; st.sh.lastMin = new Date(sh.doneAt * 1000).toISOString(); dirty = true; } if (now() % 60 > 12 && st.sh.dig !== Math.floor(now() / 86400) && !digBusy) { digBusy = true; later(() => dailyShort().finally(() => { digBusy = false; })); } } }
   if (trader) trader.watch();
   if (wBuf.length && Date.now() - wAt > 20000) {      // 20秒内的合成一封,避免大跌时刷屏
     const b = wBuf.splice(0), s6 = wkSum(st.wk, 0.06), ins = b.filter((x) => x.what === '进场'), outs = b.filter((x) => x.what !== '进场');
