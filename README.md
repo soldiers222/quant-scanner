@@ -147,7 +147,7 @@ QS_DRY_RUN=1 QS_FORCE_EMAIL=1 QS_MOCK=cloud/fixtures/sample-markets.json node cl
 - 停用:Actions → btc-monitor → Disable workflow。
 - 状态和最近的提醒在 `data/monitor.json`。
 
-**分层设计**:短线底层(只模拟)、插针附加层(可实盘)、4小时突破(只模拟),见 `strategy/architecture.md`。
+**分层设计**:底层 = 顺势 + 4小时信号(只模拟)、插针附加层(可实盘)、4小时突破(只模拟),见 `strategy/architecture.md`。
 
 **深针反弹直接下单(默认关)**
 

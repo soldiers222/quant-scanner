@@ -2,7 +2,7 @@
 // 互斥:11个币里只要有任何一个有仓位(包括手动开的),就不再开新仓。
 // 日志是公开的,所以这里只打印状态,不打印金额、数量、账户信息;细节只发邮件。
 import crypto from 'node:crypto';
-import { stats } from './short.mjs';
+import { stats } from './swing.mjs';
 export const HARD = { maxNotional: 20, slipCap: 0.003, minFree: 1.0, holdMs: 4 * 3600e3 };   // 写死的上限,配置不能放宽
 const HOST = 'drb.coinbase.com', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const b64 = (x) => Buffer.from(x).toString('base64url');
