@@ -1,7 +1,7 @@
 """短线底层研究:分钟级信号扣掉手续费后还剩多少。只输出统计到 data/short.json,不保存行情,不下单。
 滚动样本外:预测某一年时,只用这一年以前的数据训练。特征含 Z分数、主动买卖不平衡、Parkinson 波动、BTC 领先涨跌。
 A 吃单:信号后下一分钟开盘进,持有 H 分钟出。B 挂单:在现价挂买/卖单,1分钟内被打穿才算成交。
-用法: python short.py [--synthetic]"""
+用法: python short.py [--synthetic];python short.py --live 用现货K线(实时能拿到同样的数据)重测5分钟树模型,并导出给盯盘程序用的模型。"""
 import sys, os, io, csv, json, math, time, zipfile, datetime as dt
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'wick')); import wick as W
@@ -97,4 +97,41 @@ def main():
             print('H', H, name, round(time.process_time()), 's', flush=True)
     if SYN: print(json.dumps(out, ensure_ascii=False)); return
     json.dump(out, open('data/short.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-if __name__ == '__main__': main()
+def live():
+    """现货K线,5分钟树模型,逐年样本外;加上'全系统同时只持一仓';最后用全部数据训练并导出 data/short-model.json"""
+    H, TH = 5, COST + 3; get0 = W.get; W.get = lambda u: get0(u.replace('/futures/um/', '/spot/')); D, btc = {}, None
+    for q, c in enumerate(W.COINS[:3] if SYN else W.COINS):
+        if SYN: a = W.synth(q, 700000); g = np.random.default_rng(q); a = np.c_[a, a[:, 5]*g.random(len(a))]
+        else: a = W.load(c)
+        X, s, wk, (t, R) = feats(a, btc); btc = btc or (t, R); o, n = a[:, 1], len(t); y = np.full(n, np.nan); y[:n-H-1] = np.log(o[H+1:]/o[1:n-H])
+        ok = np.zeros(n, bool); ok[1440:n-H-1] = (t[1440+H+1:] - t[1440:n-H-1] == (H+1)*60) & (t[1440:n-H-1] - t[:n-H-1-1440] == 1440*60); ok &= np.isfinite(X).all(1)
+        lo = np.min([np.r_[a[k:, 3], np.full(k, np.nan)] for k in range(1, H+1)], 0); hi = np.max([np.r_[a[k:, 2], np.full(k, np.nan)] for k in range(1, H+1)], 0); D[c] = dict(X=X, s=s, wk=wk, t=t, y=y, ok=ok, o1=np.r_[o[1:], np.nan], lo=lo, hi=hi, raw=a[-1700:]); print(c, n, flush=True)
+    def fit(end):
+        Xs, ys = [], []
+        for x in D.values(): i = np.flatnonzero(x['ok'] & (x['t'] < end - (H+1)*60))[::5]; Xs.append(x['X'][i]); ys.append(np.clip(x['y'][i]/x['s'][i]/math.sqrt(H), -6, 6))
+        return HGB(max_iter=120, learning_rate=.05, max_leaf_nodes=31, min_samples_leaf=2000, l2_regularization=10, random_state=0).fit(np.concatenate(Xs), np.concatenate(ys).astype('f4'))
+    yr = lambda y: dt.datetime(y, 1, 1, tzinfo=dt.timezone.utc).timestamp(); end = max(x['t'][-1] for x in D.values())
+    cuts = [(y, yr(y), min(yr(y+1), end)) for y in (2024, 2025, 2026)] if not SYN else [(2, 1.735e9 + 350000*60, 1.735e9 + 700000*60)]
+    out = {'time': dt.datetime.now(dt.timezone.utc).isoformat(), '门槛bp': TH, 'years': {}}
+    for Y, a0, a1 in cuts:
+        m = fit(a0); rows = []
+        for ci, (c, x) in enumerate(D.items()):
+            i = np.flatnonzero(x['ok'] & (x['t'] >= a0) & (x['t'] < a1)); p = np.concatenate([m.predict(z) for z in np.array_split(x['X'][i], 10)])*x['s'][i]*math.sqrt(H)*1e4; k = np.abs(p) > TH; i, p = i[k], p[k]; d = np.sign(p); e = x['o1'][i]
+            r = d*x['y'][i]*1e4; adv = np.where(d > 0, x['lo'][i]/e - 1, 1 - x['hi'][i]/e); rs = np.where(adv < -.02, -200 - 5., r); c0 = COST + 2*SPREAD.get(c, 2.5)
+            rows.append(np.c_[x['t'][i], np.full(len(i), ci), r - c0, x['wk'][i], np.abs(p), rs - c0, d])
+        V = np.concatenate(rows); V = V[np.lexsort((-V[:, 4], V[:, 0]))]; free, fc, g1, gc = -1, {}, [], []
+        for j, v in enumerate(V):
+            if v[0] >= free: g1.append(j); free = v[0] + (H+1)*60
+            if v[0] >= fc.get(v[1], -1): gc.append(j); fc[v[1]] = v[0] + (H+1)*60
+        dd = (a1 - a0)/86400; S = lambda Q, k=2: summ(Q[:, k], Q[:, 0], dd); A, B = V[gc], V[g1]
+        out['years'][str(Y)] = {'各币独立': S(A), '只持一仓': S(B), '只持一仓_不含插针': S(B[B[:, 3] == 0]), '只持一仓_2%止损': S(B, 5), '只持一仓_做多': S(B[B[:, 6] > 0]), '只持一仓_做空': S(B[B[:, 6] < 0])}; print(Y, json.dumps(out['years'][str(Y)], ensure_ascii=False), flush=True)
+    m = fit(end + 1e9); T = []
+    for P in m._predictors:
+        N = P[0].nodes; T.append([[int(z['feature_idx']), float(z['num_threshold']), int(z['left']), int(z['right'])] if not z['is_leaf'] else [round(float(z['value']), 7)] for z in N])
+    fx = []                                              # 校验样本:原始K线 + 应得的预测
+    for c in list(D)[:3]:
+        x = D[c]; i = len(x['t']) - 1; fx.append({'c': c, 'bars': [[float('%.8g' % v) for v in r] for r in x['raw'].tolist()], 'X': [round(float(v), 5) for v in x['X'][i]], 'bp': round(float(m.predict(x['X'][i:i+1])[0]*x['s'][i]*math.sqrt(H)*1e4), 4)})
+    out['model'] = {'H': H, 'th': TH, 'base': float(np.ravel(m._baseline_prediction)[0]), 'trees': T, 'trainedTo': dt.datetime.fromtimestamp(end, dt.timezone.utc).isoformat()}
+    d_ = '/tmp/' if SYN else ''; json.dump(out['model'], open(d_ + ('short-model.json' if SYN else 'data/short-model.json'), 'w'), separators=(',', ':')); json.dump(fx, open(d_ + ('short-fixture.json' if SYN else 'cloud/fixtures/short-fixture.json'), 'w'), separators=(',', ':')); del out['model']
+    json.dump(out, open(d_ + ('short-live.json' if SYN else 'data/short-live.json'), 'w'), ensure_ascii=False, indent=1)
+if __name__ == '__main__': live() if '--live' in sys.argv else main()
