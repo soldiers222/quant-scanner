@@ -30,4 +30,4 @@ jobs:
           git add data/short.json
           git diff --cached --quiet && exit 0
           git commit -q -m "short: $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 5; done; exit 1

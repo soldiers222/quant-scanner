@@ -163,4 +163,4 @@ def main():
             m = (D[:, 0] == k) & (D[:, 1] == d); q = D[m]
             if len(q) > 5: out['rebound'].append({'k': k, 'dir': '下插' if d > 0 else '上插', 'n': int(m.sum()), 'drop%': round(float(np.median(q[:, 3])*100), 2), **{f'{s}分%': round(float(q[:, 4+i].mean()*100), 3) for i, s in enumerate((5, 15, 60))}, '60分上涨占比': round(float((q[:, 6] > 0).mean()), 3), '1小时内再创新低占比': round(float((q[:, 7] < 0).mean()), 3)})
     json.dump(out, open('wick-selftest.json' if syn else 'data/wick.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps({'picked': [{k: x[k] for k in ('m','dir','design','holdout')} for x in out['picked']]}, ensure_ascii=False))
-main()
+if __name__ == '__main__': main()
