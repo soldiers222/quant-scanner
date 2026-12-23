@@ -21,13 +21,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy scikit-learn
-      - run: python cloud/swing/swing.py --synthetic > /dev/null
-      - run: python cloud/swing/swing.py
+      - run: python cloud/swing/swing.py --live --synthetic > /dev/null
+      - run: python cloud/swing/swing.py --live
+      - if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python cloud/swing/swing.py
       - name: 保存结果
         run: |
           git config user.name "quant-scan-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/swing.json
+          git add data/swing*.json
           git diff --cached --quiet && exit 0
           git commit -q -m "swing: $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 5; done; exit 1
