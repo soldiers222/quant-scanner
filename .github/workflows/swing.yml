@@ -1,0 +1,33 @@
+name: swing-study
+
+# 几小时到几天持仓研究:下载公开的小时行情和资金费率,只把统计结果写到 data/swing.json。不下单。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cloud/swing/**', '.github/workflows/swing.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: swing
+  cancel-in-progress: true
+
+jobs:
+  swing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scikit-learn
+      - run: python cloud/swing/swing.py --synthetic > /dev/null
+      - run: python cloud/swing/swing.py
+      - name: 保存结果
+        run: |
+          git config user.name "quant-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/swing.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "swing: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 5; done; exit 1
