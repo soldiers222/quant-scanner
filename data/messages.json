@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-23T23:30:59.308Z",
+  "time": "2026-12-23T23:30:59.308Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:Q -23.7% SKYAI -13.6% BTW -8.7%",
+  "lines": [
+   "Q 55分 -23.7% · $0.0263 · 24h +11.3% ⚠MICRO · RPE-2 HCEP",
+   "SKYAI 55分 -13.6% · $0.0926 · 24h -24.5% ⚠MICRO/POST-PUMP/EXTENDED · MOM+ CRASH",
+   "BTW 55分 -8.7% · $1.03 · 24h -11.2% · CRASH WEAK"
+  ],
+  "keys": [
+   "h1:Q:2026-12-23T23:30",
+   "h1:SKYAI:2026-12-23T23:30",
+   "h1:BTW:2026-12-23T23:30"
+  ]
+ },
+ {
   "id": "cloud:2026-12-23T22:35:47.604Z",
   "time": "2026-12-23T22:35:47.604Z",
   "src": "cloud",
@@ -1942,29 +1959,6 @@
    "h1:TEMO:2026-12-19T18:35",
    "h1:INIT:2026-12-19T18:35",
    "h1:GNO:2026-12-19T18:35"
-  ]
- },
- {
-  "id": "cloud:2026-12-19T17:39:52.847Z",
-  "time": "2026-12-19T17:39:52.847Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 6 个:INIT -26.4% JELLYJELLY -5.6% FET -4.1% 等",
-  "lines": [
-   "INIT 55分 -26.4% · $0.2723 · 24h -1.2% ⚠MICRO/EXTENDED · RPE-1 MOM+ TRRP?",
-   "JELLYJELLY 55分 -5.6% · $0.0659 · 24h -10.3% ⚠MICRO · MOM+ CRASH TRRP?",
-   "FET 55分 -4.1% · $0.0886 · 24h -1.1% · ATL-N TRRP?",
-   "O 55分 -3.9% · $0.5827 · 24h -28.4% ⚠MICRO · CRASH WEAK",
-   "WLFI 55分 -3.9% · $0.007145 · 24h +7.4% · ATL-N HCEP",
-   "USELESS 55分 +3.5% · $0.1101 · 24h +22.2% ⚠MICRO · MOM+"
-  ],
-  "keys": [
-   "h1:INIT:2026-12-19T17:39",
-   "h1:JELLYJELLY:2026-12-19T17:39",
-   "h1:FET:2026-12-19T17:39",
-   "h1:O:2026-12-19T17:39",
-   "h1:WLFI:2026-12-19T17:39",
-   "h1:USELESS:2026-12-19T17:39"
   ]
  }
 ]
