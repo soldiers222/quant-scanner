@@ -2,6 +2,7 @@
 // 互斥:11个币里只要有任何一个有仓位(包括手动开的),就不再开新仓。
 // 日志是公开的,所以这里只打印状态,不打印金额、数量、账户信息;细节只发邮件。
 import crypto from 'node:crypto';
+import { stats } from './short.mjs';
 export const HARD = { maxNotional: 20, slipCap: 0.003, minFree: 1.0, holdMs: 4 * 3600e3 };   // 写死的上限,配置不能放宽
 const HOST = 'drb.coinbase.com', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const b64 = (x) => Buffer.from(x).toString('base64url');
@@ -37,7 +38,7 @@ export class Trader {
   name(c) { return `${c}_USDC-PERPETUAL`; }
   async init() {
     for (const x of await this.raw('/api/v2', 'public/get_instruments', { currency: 'USDC', kind: 'future', expired: false })) { const c = this.coins.find((q) => this.name(q) === x.instrument_name); if (c) this.inst[c] = { step: x.min_trade_amount, tick: x.tick_size, steps: x.tick_size_steps || [] }; }
-    await this.recover(); this.ready = true; return Object.keys(this.inst).length;
+    await this.recover(); if (this.cfg.live) await this.review(); this.ready = true; return Object.keys(this.inst).length;
   }
   tickOf(c, p) { let t = this.inst[c].tick; for (const s of this.inst[c].steps) if (p > s.above_price) t = s.tick_size; return t; }
   px(c, p, up) { const t = this.tickOf(c, p), n = up ? Math.ceil(p / t - 1e-9) : Math.floor(p / t + 1e-9); return +(n * t).toPrecision(12); }
@@ -106,6 +107,15 @@ export class Trader {
     if (!(await this.protect(p))) { this.open = null; this.lastExit = this.clock(); return '已平仓'; }
     await this.notify(`💰【实盘】已买入 ${c}`, [`数量 ${got} ${c},均价 ${avg ?? '待查'}(约 ${(got * (avg || x.ask)).toFixed(2)} USDC)`, `5分钟跌幅 ${(x.drop * 100).toFixed(2)}%`, `止盈 ${tp},止损 ${sl}(都已挂在 Coinbase)`, '最多持有4小时。持仓期间其他10个币不开仓。']); return '已买入';
   }
+  // 评估:从账户成交记录按标签还原每笔净收益%。每10笔发一次期望值等;最近50笔合计为负就自动停开新仓
+  async review(mailAt = false) {
+    let xs = []; for (const h of [false, true]) try { const r = await this.call('private/get_user_trades_by_currency_and_time', { currency: 'USDC', kind: 'future', start_timestamp: this.clock() - 400 * 86400e3, end_timestamp: this.clock(), count: 1000, ...(h ? { historical: true } : {}) }); xs.push(...(r.trades || r)); } catch { }
+    const seen = new Set(), g = {}; for (const x of xs) { const id = `${x.instrument_name}:${x.trade_id ?? JSON.stringify(x)}`; if (!/^wk-\d+$/.test(x.label || '') || seen.has(id)) continue; seen.add(id); const e = g[x.label] ||= { t: +x.label.slice(3), buy: 0, net: 0, q: 0 }; e.net += (x.profit_loss || 0) - (x.fee || 0); if (x.direction === 'buy') e.buy += x.amount * x.price; e.q += (x.direction === 'buy' ? 1 : -1) * x.amount; }
+    const p = Object.values(g).filter((e) => e.buy >= 1 && Math.abs(e.q) < 1e-9).sort((a, b) => a.t - b.t).map((e) => e.net / e.buy * 100), s = stats(p), last = p.slice(-50), sum = last.reduce((a, x) => a + x, 0);
+    if (last.length >= 50 && sum < 0 && this.cfg.live) { this.cfg.live = false; this.log('[实盘] 最近50笔合计为负,停开新仓'); await this.notify('⚠️【实盘】插针已自动停开新仓', [`最近50笔合计 ${sum.toFixed(2)}%`, '已有仓位照常止盈止损。模拟继续记账。']); }
+    if (mailAt && s.n && s.n % 10 === 0) await this.notify(`📊 【实盘】插针满 ${s.n} 笔评估,无需操作`, [`胜率 ${(s.win * 100).toFixed(0)}%(回测 71%)`, `平均每笔 ${s.avg.toFixed(2)}%(回测 +1.0%),t ${s.t.toFixed(2)}`, `最差5%平均亏 ${s.es.toFixed(2)}%(回测 12.9%)`, `半凯利:本金的 ${s.kelly.toFixed(2)} 倍(样本少时误差很大,只作参考)`, '不会自动改仓位。']);
+    return s;
+  }
   async watch() {
     if (!this.ready || this.busy || this.dead || this.clock() < this.nextWatch) return; this.busy = true; this.nextWatch = this.clock() + (this.open ? 5000 : 60000);
     try {
@@ -121,6 +131,7 @@ export class Trader {
     try { await this.call('private/cancel_by_label', { label: p.label }); } catch {}
     this.open = null; this.lastExit = this.clock(); let r = null; try { r = await this.pnl(p.t - 60e3, p.label); } catch {}
     this.log('[实盘] 已离场'); await this.notify(`💰【实盘】${p.c} 已离场 ${r ? `${r.usd >= 0 ? '+' : ''}${r.usd.toFixed(3)} USDC` : ''}`, [`方式:${how || (r?.exit && p.tp && r.exit >= p.tp * 0.999 ? '止盈' : '止损或手动')}`, r?.exit ? `离场价 ${r.exit}` : '离场价待查', '其他币可以重新开仓。']);
+    try { await this.review(true); } catch {}
   }
   async check() {              // 只读检查
     const [a, h] = [await this.call('private/get_account_summary', { currency: 'USDC' }), await this.held()];
