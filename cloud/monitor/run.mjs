@@ -260,7 +260,7 @@ if (env.COINBASE_KEY) try {
   dirty = true;
 } catch (e) { const why = String(e.message).slice(0, 200); console.log(`::error::[实盘] 通道不可用: ${why}`); if (st.trade?.error !== why) { try { await mail('⚠️【实盘】下单通道没有接通', [why, '盯盘和模拟不受影响。']); } catch {} } st.trade = { ready: false, error: why }; trader = null; dirty = true; }
 const end = Date.now() + MINUTES * 60000; let bg = Promise.resolve(); const later = (f) => { bg = bg.then(f).catch((e) => console.log(`::warning::后台任务: ${e.message}`)); };   // 发邮件排队在后台做,不拖慢下单
-let nextBar = 0, nextCtx = 0, nextPush = Date.now() + 120000, holdPush = 0, stop = false, fails = 0;
+let nextBar = 0, nextCtx = 0, nextPush = Date.now() + 120000, holdPush = 0, closing = false, stop = false, fails = 0;
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; });
 while (!stop && Date.now() < end) {
   if (!(await ensure())) continue;
@@ -274,9 +274,14 @@ while (!stop && Date.now() < end) {
       [...ins.map((x) => `${x.coin} 5分钟跌 ${x.drop}%,买入 ${x.entry},止盈 ${x.tp},止损 ${x.sl},最多4小时`), ...outs.map((x) => `${x.coin} ${x.how}:${x.entry} → ${x.exit},${x.pct > 0 ? '+' : ''}${x.pct}%(已扣手续费)`), `模拟累计:${s6.n} 笔,赢 ${s6.win},平均每笔 ${s6.avg ?? '-'}%`]]; later(() => emit(...args));
   }
   while (queue.length) { const e = queue.shift(); later(() => (e.type === 'level' ? emit(e, false, e.note ? [e.note] : []) : emit(e, e.win !== '4小时', [`最近${e.win}变化 ${e.pct}%`]))); }
-  if (now() >= nextBar) {
-    try { await onClose(); fails = 0; nextBar = (Math.floor(now() / 300) + 1) * 300 + 3; }
-    catch (e) { console.log(`::warning::计算出错: ${e.message}`); nextBar = now() + 10; if (++fails === 30) await emit({ type: 'health', key: 'health:calc', title: '盯盘计算连续出错,请检查' }, false); }
+  if (now() >= nextBar && !closing) {                 // 放在后台算,出错或变慢都不耽误插针下单
+    closing = true; nextBar = Infinity;
+    onClose().then(() => { nextBar = (Math.floor(now() / 300) + 1) * 300 + 3; if (fails >= 30) { const n = fails; later(() => emit({ type: 'health', title: '盯盘计算已恢复,无需操作' }, false, [`中断约 ${Math.round(n / 6)} 分钟`])); } fails = 0; st.calcErr = null; })
+      .catch((e) => {
+        console.log(`::warning::计算出错: ${e.message}`); nextBar = now() + 10; fails++; st.calcErr = String(e.message).slice(0, 160);
+        if (fails === 12) { console.log('换一条行情线路重连'); urlIdx++; try { ws?.close(); } catch {} ws = null; }
+        if (fails === 30) later(() => emit({ type: 'health', key: 'health:calc', title: '盯盘计算连续出错' }, false, [`原因:${st.calcErr}`, '影响:BTC 突破模拟和区间提醒暂停。', '不影响:插针自动下单、已挂的止盈止损、价位提醒。', '会自动重试,恢复后再发一封。']));
+      }).finally(() => { closing = false; });
   }
   const sec = now() % 60;                             // 提交要停几秒,避开每分钟开头的决策时间
   if ((dirty || Date.now() >= nextPush) && sec > 12 && sec < 40 && Date.now() >= holdPush) { holdPush = Date.now() + 45000; await save(true); dirty = false; nextPush = Date.now() + 3600000; }
