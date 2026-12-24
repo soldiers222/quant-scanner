@@ -1,5 +1,18 @@
 [
  {
+  "id": "cloud:2026-12-24T10:37:16.852Z",
+  "time": "2026-12-24T10:37:16.852Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近58分钟异动 1 个:SKYAI -3.7%",
+  "lines": [
+   "SKYAI 58分 -3.7% · $0.0873 · 24h -18.5% ⚠MICRO/POST-PUMP/EXTENDED · MOM+ CRASH"
+  ],
+  "keys": [
+   "h1:SKYAI:2026-12-24T10:37"
+  ]
+ },
+ {
   "id": "cloud:2026-12-24T09:39:07.024Z",
   "time": "2026-12-24T09:39:07.024Z",
   "src": "cloud",
@@ -1948,21 +1961,6 @@
   "keys": [
    "h1:EGLD:2026-12-20T05:38",
    "h1:RIVER:2026-12-20T05:38"
-  ]
- },
- {
-  "id": "cloud:2026-12-20T04:42:38.167Z",
-  "time": "2026-12-20T04:42:38.167Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:BTW -3.8% EGLD +3.0%",
-  "lines": [
-   "BTW 55分 -3.8% · $3.00 · 24h -18.8% · CRASH WEAK",
-   "EGLD 55分 +3.0% · $2.73 · 24h +5.0% ⚠MICRO · MOM+ VEX ATL-N"
-  ],
-  "keys": [
-   "h1:BTW:2026-12-20T04:42",
-   "h1:EGLD:2026-12-20T04:42"
   ]
  }
 ]
