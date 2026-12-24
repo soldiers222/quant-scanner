@@ -324,14 +324,15 @@
   "fr": 0.0000692087905136,
   "dOi1": 0.8
  },
- "lastBar": 1798102800,
+ "lastBar": 1798105500,
  "status": {
-  "time": "2026-12-24T09:05:03.284Z",
-  "price": 48007.5,
+  "time": "2026-12-24T09:52:05.313Z",
+  "bars": "备用",
+  "price": 48192.940598841094,
   "regime": "条件性Risk-On",
-  "breakUp": 49574.2,
-  "breakDown": 42428.6,
-  "atr4h": 1060.1,
+  "breakUp": 49545.46949548269,
+  "breakDown": 42470.54270881025,
+  "atr4h": 1053,
   "position": null,
   "wick": {
    "since": "2026-12-22T08:58:53.081Z",
@@ -473,6 +474,6 @@
   "last": "2026-12-24T09:00:00.000Z"
  },
  "connErr": null,
- "conn": "www.deribit.com 2026-12-24T09:43:33.422Z",
- "calcErr": "未连接"
+ "conn": "www.deribit.com 2026-12-24T09:52:04.370Z",
+ "calcErr": null
 }
