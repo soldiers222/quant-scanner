@@ -350,12 +350,12 @@
   "fr": 0.00009104477758075001,
   "dOi1": 1.9
  },
- "lastBar": 1798119300,
+ "lastBar": 1798122000,
  "status": {
-  "time": "2026-12-24T13:40:03.193Z",
+  "time": "2026-12-24T14:25:03.203Z",
   "bars": "官方",
-  "price": 48596.9,
-  "regime": "条件性Risk-On",
+  "price": 48421.3,
+  "regime": "Risk-On",
   "breakUp": 49574.2,
   "breakDown": 42428.6,
   "atr4h": 1031.7,
@@ -394,7 +394,7 @@
  },
  "levels": {
   "p:40e84d3dc1df": false,
-  "p:1fbdd9a4c861": true,
+  "p:1fbdd9a4c861": false,
   "p:bf118e758721": false,
   "p:86cc48287bb1": false
  },
@@ -492,12 +492,12 @@
     "xx": 0
    }
   },
-  "done": 1798117200,
+  "done": 1798120800,
   "trDay": 20811,
-  "hours": 30,
+  "hours": 31,
   "ready": "2026-12-23T08:17:36.403Z",
   "err": null,
-  "last": "2026-12-24T13:00:00.000Z"
+  "last": "2026-12-24T14:00:00.000Z"
  },
  "connErr": null,
  "conn": "www.deribit.com 2026-12-24T09:52:04.370Z",
