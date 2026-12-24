@@ -70,7 +70,7 @@ function connect(url) {
     const s = new WebSocket(url), t = setTimeout(() => { s.close(); bad(new Error('连接超时')); }, 15000);
     s.onopen = () => { clearTimeout(t); ws = s; lastMsg = Date.now(); ok(); };
     s.onerror = (e) => { clearTimeout(t); bad(new Error(e.message || '连接失败')); };
-    s.onclose = () => { if (ws === s) ws = null; for (const w of waits.values()) w.bad(new Error('连接断开')); waits.clear(); };
+    s.onclose = (e) => { if (ws && ws !== s) return; if (ws === s) { ws = null; st.drops = (st.drops || 0) + 1; console.log(`::warning::行情连接被断开 ${e?.code ?? ''} ${String(e?.reason || '').slice(0, 80)}`); } for (const w of waits.values()) w.bad(new Error('连接断开')); waits.clear(); };
     s.onmessage = (m) => {
       lastMsg = Date.now(); let j; try { j = JSON.parse(m.data); } catch { return; }
       if (j.id && waits.has(j.id)) { const w = waits.get(j.id); waits.delete(j.id); j.error ? w.bad(new Error(JSON.stringify(j.error))) : w.ok(j.result); }
@@ -269,7 +269,7 @@ if (env.COINBASE_KEY) try {
   dirty = true;
 } catch (e) { const why = String(e.message).slice(0, 200); console.log(`::error::[实盘] 通道不可用: ${why}`); if (st.trade?.error !== why) { try { await mail('⚠️【实盘】下单通道没有接通', [why, '盯盘和模拟不受影响。']); } catch {} } st.trade = { ready: false, error: why }; trader = null; dirty = true; }
 const end = Date.now() + MINUTES * 60000; let bg = Promise.resolve(); const later = (f) => { bg = bg.then(f).catch((e) => console.log(`::warning::后台任务: ${e.message}`)); };   // 发邮件排队在后台做,不拖慢下单
-let nextBar = 0, nextCtx = 0, nextPush = Date.now() + 120000, holdPush = 0, closing = false, stop = false, fails = 0;
+let nextBar = 0, nextCtx = 0, nextPush = Date.now() + 120000, holdPush = 0, closing = false, calcOk = false, stop = false, fails = 0;
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; });
 while (!stop && Date.now() < end) {
   if (!(await ensure())) { if (Date.now() >= nextPush) { nextPush = Date.now() + 300000; await save(true); } continue; }
@@ -285,9 +285,9 @@ while (!stop && Date.now() < end) {
   while (queue.length) { const e = queue.shift(); later(() => (e.type === 'level' ? emit(e, false, e.note ? [e.note] : []) : emit(e, e.win !== '4小时', [`最近${e.win}变化 ${e.pct}%`]))); }
   if (now() >= nextBar && !closing) {                 // 放在后台算,出错或变慢都不耽误插针下单
     closing = true; nextBar = Infinity;
-    onClose().then(() => { nextBar = (Math.floor(now() / 300) + 1) * 300 + 3; if (fails >= 30) { const n = fails; later(() => emit({ type: 'health', title: '盯盘计算已恢复,无需操作' }, false, [`中断约 ${Math.round(n / 6)} 分钟`])); } fails = 0; st.calcErr = null; })
+    onClose().then(() => { nextBar = (Math.floor(now() / 300) + 1) * 300 + 3; if (fails >= 30) { const n = fails; later(() => emit({ type: 'health', title: '盯盘计算已恢复,无需操作' }, false, [`中断约 ${Math.round(n / 6)} 分钟`])); } fails = 0; if (st.calcErr || !calcOk) dirty = true; calcOk = true; st.calcErr = null; })
       .catch((e) => {
-        console.log(`::warning::计算出错: ${e.message}`); nextBar = now() + 10; fails++; st.calcErr = String(e.message).slice(0, 160);
+        console.log(`::warning::计算出错: ${e.message}`); nextBar = now() + 10; fails++; const w = String(e.message).slice(0, 160); if (w !== st.calcErr && fails > 2) dirty = true; st.calcErr = w;
         if (fails === 12) { console.log('换一条行情线路重连'); urlIdx++; try { ws?.close(); } catch {} ws = null; }
         if (fails === 30) later(() => emit({ type: 'health', key: 'health:calc', title: '盯盘计算连续出错' }, false, [`原因:${st.calcErr}`, '影响:BTC 突破模拟和区间提醒暂停。', '不影响:插针自动下单、已挂的止盈止损、价位提醒。', '会自动重试,恢复后再发一封。']));
       }).finally(() => { closing = false; });
