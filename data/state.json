@@ -2,9 +2,8 @@
  "lastDigestSlot": "2026-12-24T12:00:00.000Z",
  "activeAlertKeys": [
   "srr:ENA",
-  "lvl:ETH:above:1510",
-  "h1:INIT:2026-12-24T12:24",
-  "h1:META:2026-12-24T12:24"
+  "lvl:BTC:above:48400",
+  "lvl:ETH:above:1510"
  ],
- "lastRun": "2026-12-24T12:24:45.965Z"
+ "lastRun": "2026-12-24T13:32:46.338Z"
 }
