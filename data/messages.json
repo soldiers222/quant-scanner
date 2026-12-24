@@ -1,5 +1,20 @@
 [
  {
+  "id": "cloud:2026-12-24T20:19:07.682Z",
+  "time": "2026-12-24T20:19:07.682Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 2 个:SKYAI -3.0% DGAI -3.0%",
+  "lines": [
+   "SKYAI 55分 -3.0% · $0.0776 · 24h -20.9% ⚠MICRO/POST-PUMP · MOM+ ATL-N CRASH",
+   "DGAI 55分 -3.0% · $0.6516 · 24h -11.0% ⚠MICRO · RPE-2 CRASH WEAK"
+  ],
+  "keys": [
+   "h1:SKYAI:2026-12-24T20:19",
+   "h1:DGAI:2026-12-24T20:19"
+  ]
+ },
+ {
   "id": "cloud:2026-12-24T18:28:30.808Z",
   "time": "2026-12-24T18:28:30.808Z",
   "src": "cloud",
@@ -1932,25 +1947,6 @@
    "h1:GRASS:2026-12-20T13:55",
    "h1:VVV:2026-12-20T13:55",
    "h1:FET:2026-12-20T13:55"
-  ]
- },
- {
-  "id": "cloud:2026-12-20T12:59:54.646Z",
-  "time": "2026-12-20T12:59:54.646Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 4 个:USELESS +6.0% BTW -5.4% SKYAI +5.1% 等",
-  "lines": [
-   "USELESS 55分 +6.0% · $0.1308 · 24h +28.5% ⚠MICRO · HCEP",
-   "BTW 55分 -5.4% · $1.93 · 24h -45.6% · CRASH WEAK",
-   "SKYAI 55分 +5.1% · $0.1058 · 24h +52.6% ⚠MICRO/EXTENDED · HCEP",
-   "EGLD 55分 -3.6% · $2.71 · 24h +8.9% ⚠MICRO · MOM+ VEX ATL-N"
-  ],
-  "keys": [
-   "h1:USELESS:2026-12-20T12:59",
-   "h1:BTW:2026-12-20T12:59",
-   "h1:SKYAI:2026-12-20T12:59",
-   "h1:EGLD:2026-12-20T12:59"
   ]
  }
 ]
