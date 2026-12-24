@@ -118,9 +118,9 @@ async function ensure() {
       try { const k = (await bars(wInst(c), '1', 60, now() - 60 * need, now())).filter((x) => x[0] + 60 <= now()).map((x) => x.slice(0, 5)); ps.length ? onWick(wick.catchup(c, k)) : wick.seed(c, k); }
       catch (e) { console.log(`::warning::${c} 1分钟K线: ${e.message}`); }
     }
-    console.log(`已连接 ${url},断开 ${Math.round((Date.now() - downSince) / 1000)} 秒`); downSince = null; urlIdx--; return true;
+    st.connErr = null; st.conn = `${new URL(url).host} ${new Date(now() * 1000).toISOString()}`; console.log(`已连接 ${url},断开 ${Math.round((Date.now() - downSince) / 1000)} 秒`); downSince = null; urlIdx--; return true;
   } catch (e) {
-    console.log(`::warning::连接失败 ${url}: ${e.message}`); try { ws?.close(); } catch {} ws = null;
+    console.log(`::warning::连接失败 ${url}: ${e.message}`); st.connErr = `${new URL(url).host} ${String(e.message).slice(0, 160)}`; try { ws?.close(); } catch {} ws = null;
     if (Date.now() - downSince > 600000) await emit({ type: 'health', key: 'health:feed', title: '盯盘行情中断超过10分钟,正在重连' }, false);
     await sleep(3000); return false;
   }
@@ -271,7 +271,7 @@ const end = Date.now() + MINUTES * 60000; let bg = Promise.resolve(); const late
 let nextBar = 0, nextCtx = 0, nextPush = Date.now() + 120000, holdPush = 0, closing = false, stop = false, fails = 0;
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; });
 while (!stop && Date.now() < end) {
-  if (!(await ensure())) continue;
+  if (!(await ensure())) { if (Date.now() >= nextPush) { nextPush = Date.now() + 300000; await save(true); } continue; }
   if (Date.now() >= nextCtx) { await loadCtx(); nextCtx = Date.now() + 600000; }
   if (!SMOKE) { for (const c of WC) onWick(wick.roll(c, now())); const w = wick.decide(now()); if (w.cands.length && trader) trader.enter(w.cands).then((r) => console.log(`[实盘] ${r}`)); onWick(w.ev);
     runSwing().catch((e) => console.log(`::warning::[底层] ${e.message}`)); }
