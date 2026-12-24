@@ -87,10 +87,19 @@ function rpc(method, params) {
     ws.send(JSON.stringify({ jsonrpc: '2.0', id, method, params }));
   });
 }
-async function candles(res, sec, n) {   // 只返回已收完的
-  const t = now(), r = await rpc('public/get_tradingview_chart_data', { instrument_name: INST, resolution: res, start_timestamp: Math.floor((t - sec * (n + 1)) * 1000), end_timestamp: Math.floor(t * 1000) });
-  return r.ticks.map((k, i) => [k / 1000, r.open[i], r.high[i], r.low[i], r.close[i], r.volume[i]]).filter((k) => k[0] + sec <= t);
+// K线:先用交易所自己的;接口被关或出错就改用币安现货公开行情,按当前合约价/现货价的比例折算,10分钟后再试官方
+const BSP = env.MON_BN_REST || 'https://data-api.binance.vision'; let offUntil = 0, barSrc = '官方';
+async function bars(inst, res, sec, from, to) {
+  if (Date.now() >= offUntil) try { const r = await rpc('public/get_tradingview_chart_data', { instrument_name: inst, resolution: res, start_timestamp: Math.floor(from * 1000), end_timestamp: Math.floor(to * 1000) }); if (!r?.ticks?.length) throw new Error('空K线'); barSrc = '官方'; return r.ticks.map((k, i) => [k / 1000, r.open[i], r.high[i], r.low[i], r.close[i], r.volume[i]]); }
+    catch (e) { if (!ws) throw e; console.log(`::warning::官方K线不可用,改用备用行情: ${String(e.message).slice(0, 120)}`); offUntil = Date.now() + 600000; }
+  const c = inst.split('_')[0], day = res === '1D', s0 = day ? 3600 : sec, iv = { 60: '1m', 300: '5m', 3600: '1h' }[s0]; let a = from, out = [];
+  if (day) a = Math.floor((from - 28800) / 86400) * 86400 + 28800;                                  // 官方日线从 08:00 UTC 起
+  while (a < to) { const r = await fetch(`${BSP}/api/v3/klines?symbol=${c}USDT&interval=${iv}&startTime=${Math.floor(a * 1000)}&endTime=${Math.floor(to * 1000)}&limit=1000`, { signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error(`备用行情 HTTP ${r.status}`); const k = await r.json(); if (!k.length) break; out.push(...k.map((x) => [x[0] / 1000, +x[1], +x[2], +x[3], +x[4], +x[5]])); a = out.at(-1)[0] + s0; if (k.length < 1000) break; }
+  if (!out.length) throw new Error('备用行情没有数据'); const px = (await rpc('public/ticker', { instrument_name: inst })).last_price, f = px / out.at(-1)[4]; if (!(f > 0.97 && f < 1.03)) throw new Error('备用行情价差过大'); barSrc = '备用';
+  out = out.map((k) => [k[0], k[1] * f, k[2] * f, k[3] * f, k[4] * f, k[5]]); if (!day) return out;
+  const m = new Map(); for (const k of out) { const b = Math.floor((k[0] - 28800) / 86400) * 86400 + 28800, x = m.get(b); if (!x) m.set(b, [b, ...k.slice(1)]); else { x[2] = Math.max(x[2], k[2]); x[3] = Math.min(x[3], k[3]); x[4] = k[4]; x[5] += k[5]; } } return [...m.values()];
 }
+async function candles(res, sec, n) { const t = now(); return (await bars(INST, res, sec, t - sec * (n + 1), t)).filter((k) => k[0] + sec <= t); }   // 只返回已收完的
 let urlIdx = 0, downSince = null;
 async function ensure() {
   if (ws && Date.now() - lastMsg < 60000) return true;
@@ -101,13 +110,12 @@ async function ensure() {
     await connect(url);
     await rpc('public/set_heartbeat', { interval: 30 });
     await rpc('public/subscribe', { channels: [...new Set([INST, ...WC.map(wInst), ...(cfg.priceAlerts || []).map((x) => x.inst)])].map((x) => `ticker.${x}.100ms`) });
-    const m = await candles('1', 60, 245);      // 用1分钟线补齐断线期间的价格,急涨急跌判断不留空档
-    hist = m.map((k) => [k[0] + 60, k[4]]); price ??= hist.at(-1)?.[1] ?? null;
+    try { const m = await candles('1', 60, 245); hist = m.map((k) => [k[0] + 60, k[4]]); }      // 用1分钟线补齐断线期间的价格;补不到也照样盯盘
+    catch (e) { console.log(`::warning::补历史价格失败: ${e.message}`); } price ??= hist.at(-1)?.[1] ?? null;
     st.wk.since ||= new Date(now() * 1000).toISOString();
     for (const c of WC) {      // 补最近的1分钟K线;有模拟持仓的把断线期间补算完
       const ps = Object.values(st.wk.pos).filter((x) => x.coin === c), need = ps.length ? Math.min(1500, Math.ceil((now() - Math.min(...ps.map((x) => x.t))) / 60) + 5) : 20;
-      try { const r = (await rpc('public/get_tradingview_chart_data', { instrument_name: wInst(c), resolution: '1', start_timestamp: Math.floor((now() - 60 * need) * 1000), end_timestamp: Math.floor(now() * 1000) }));
-        const k = r.ticks.map((t, i) => [t / 1000, r.open[i], r.high[i], r.low[i], r.close[i]]).filter((x) => x[0] + 60 <= now()); ps.length ? onWick(wick.catchup(c, k)) : wick.seed(c, k); }
+      try { const k = (await bars(wInst(c), '1', 60, now() - 60 * need, now())).filter((x) => x[0] + 60 <= now()).map((x) => x.slice(0, 5)); ps.length ? onWick(wick.catchup(c, k)) : wick.seed(c, k); }
       catch (e) { console.log(`::warning::${c} 1分钟K线: ${e.message}`); }
     }
     console.log(`已连接 ${url},断开 ${Math.round((Date.now() - downSince) / 1000)} 秒`); downSince = null; urlIdx--; return true;
@@ -200,7 +208,7 @@ async function onClose() {
   }
   if (age < 200) { const b = rangeBreak(m5, ind, cfg); if (b) await emit(b, false); }
   const ch = channel(h4, bo.n), done = st.bo.closed;
-  st.status = { time: new Date(now() * 1000).toISOString(), price: last[4], regime: ctx.regime ?? null, breakUp: ch.hi, breakDown: ch.lo, atr4h: +atr(h4).toFixed(1), position: st.bo.pos ? view(st.bo.pos, bo) : null, wick: { since: st.wk.since, open: Object.keys(st.wk.pos), d6: wkSum(st.wk, 0.06), d5: wkSum(st.wk, 0.05), feed: WC.filter((c) => wick.q[c] && now() - wick.q[c].t < 120).length }, paper: { since: st.bo.since, trades: done.length, wins: done.filter((x) => x.pnl > 0).length, total: +done.reduce((a, x) => a + x.pnl, 0).toFixed(3) } };
+  st.status = { time: new Date(now() * 1000).toISOString(), bars: barSrc, price: last[4], regime: ctx.regime ?? null, breakUp: ch.hi, breakDown: ch.lo, atr4h: +atr(h4).toFixed(1), position: st.bo.pos ? view(st.bo.pos, bo) : null, wick: { since: st.wk.since, open: Object.keys(st.wk.pos), d6: wkSum(st.wk, 0.06), d5: wkSum(st.wk, 0.05), feed: WC.filter((c) => wick.q[c] && now() - wick.q[c].t < 120).length }, paper: { since: st.bo.since, trades: done.length, wins: done.filter((x) => x.pnl > 0).length, total: +done.reduce((a, x) => a + x.pnl, 0).toFixed(3) } };
   console.log(`[${bj(now())}] ${last[4]} 突破位 ${ch.hi} / ${ch.lo} ${st.bo.pos ? '模拟持仓 ' + JSON.stringify(view(st.bo.pos, bo)) : '空仓'}`);
 }
 function paperLines(e, t) {
