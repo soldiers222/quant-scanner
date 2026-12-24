@@ -75,7 +75,7 @@ function connect(url) {
       lastMsg = Date.now(); let j; try { j = JSON.parse(m.data); } catch { return; }
       if (j.id && waits.has(j.id)) { const w = waits.get(j.id); waits.delete(j.id); j.error ? w.bad(new Error(JSON.stringify(j.error))) : w.ok(j.result); }
       else if (j.method === 'heartbeat' && j.params?.type === 'test_request') rpc('public/test', {}).catch(() => {});
-      else if (j.method === 'subscription' && j.params?.data?.last_price) { const d = j.params.data, wc = wOf[d.instrument_name]; if (wc && !SMOKE) { sw?.quote(wc, now(), d.best_bid_price, d.best_ask_price); onWick(wick.tick(wc, now(), d.last_price, d.best_bid_price, d.best_ask_price)); } const w = (cfg.priceAlerts || []).find((x) => x.inst === d.instrument_name); if (w) onLevel(w, d.mark_price || d.last_price); else if (!d.instrument_name || d.instrument_name === INST) onPrice(d.last_price); }
+      else if (j.method === 'subscription' && j.params?.data?.last_price) { const d = j.params.data, wc = wOf[d.instrument_name]; live[d.instrument_name] = { p: d.last_price, t: now() }; if (wc && !SMOKE) { sw?.quote(wc, now(), d.best_bid_price, d.best_ask_price); onWick(wick.tick(wc, now(), d.last_price, d.best_bid_price, d.best_ask_price)); } const w = (cfg.priceAlerts || []).find((x) => x.inst === d.instrument_name); if (w) onLevel(w, d.mark_price || d.last_price); else if (!d.instrument_name || d.instrument_name === INST) onPrice(d.last_price); }
     };
   });
 }
@@ -88,14 +88,15 @@ function rpc(method, params) {
   });
 }
 // K线:先用交易所自己的;接口被关或出错就改用币安现货公开行情,按当前合约价/现货价的比例折算,10分钟后再试官方
-const BSP = env.MON_BN_REST || 'https://data-api.binance.vision'; let offUntil = 0, barSrc = '官方';
+const BSP = env.MON_BN_REST || 'https://data-api.binance.vision'; const live = {}; let offUntil = 0, barSrc = '官方';
 async function bars(inst, res, sec, from, to) {
   if (Date.now() >= offUntil) try { const r = await rpc('public/get_tradingview_chart_data', { instrument_name: inst, resolution: res, start_timestamp: Math.floor(from * 1000), end_timestamp: Math.floor(to * 1000) }); if (!r?.ticks?.length) throw new Error('空K线'); barSrc = '官方'; return r.ticks.map((k, i) => [k / 1000, r.open[i], r.high[i], r.low[i], r.close[i], r.volume[i]]); }
     catch (e) { if (!ws) throw e; console.log(`::warning::官方K线不可用,改用备用行情: ${String(e.message).slice(0, 120)}`); offUntil = Date.now() + 600000; }
   const c = inst.split('_')[0], day = res === '1D', s0 = day ? 3600 : sec, iv = { 60: '1m', 300: '5m', 3600: '1h' }[s0]; let a = from, out = [];
   if (day) a = Math.floor((from - 28800) / 86400) * 86400 + 28800;                                  // 官方日线从 08:00 UTC 起
   while (a < to) { const r = await fetch(`${BSP}/api/v3/klines?symbol=${c}USDT&interval=${iv}&startTime=${Math.floor(a * 1000)}&endTime=${Math.floor(to * 1000)}&limit=1000`, { signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error(`备用行情 HTTP ${r.status}`); const k = await r.json(); if (!k.length) break; out.push(...k.map((x) => [x[0] / 1000, +x[1], +x[2], +x[3], +x[4], +x[5]])); a = out.at(-1)[0] + s0; if (k.length < 1000) break; }
-  if (!out.length) throw new Error('备用行情没有数据'); const px = (await rpc('public/ticker', { instrument_name: inst })).last_price, f = px / out.at(-1)[4]; if (!(f > 0.97 && f < 1.03)) throw new Error('备用行情价差过大'); barSrc = '备用';
+  if (!out.length) throw new Error('备用行情没有数据'); for (let i = 0; !(live[inst] && now() - live[inst].t < 60) && i < 50; i++) await sleep(100);   // 用已订阅的实时价,不另外请求(请求多了会被断开)
+  const px = live[inst]?.p, f = px / out.at(-1)[4]; if (!(f > 0.97 && f < 1.03)) throw new Error('备用行情价差过大'); barSrc = '备用';
   out = out.map((k) => [k[0], k[1] * f, k[2] * f, k[3] * f, k[4] * f, k[5]]); if (!day) return out;
   const m = new Map(); for (const k of out) { const b = Math.floor((k[0] - 28800) / 86400) * 86400 + 28800, x = m.get(b); if (!x) m.set(b, [b, ...k.slice(1)]); else { x[2] = Math.max(x[2], k[2]); x[3] = Math.min(x[3], k[3]); x[4] = k[4]; x[5] += k[5]; } } return [...m.values()];
 }
