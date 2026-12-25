@@ -39,6 +39,11 @@ const onWick = (evs) => { for (const e of evs) { dirty = true; console.log('[深
 const model = SMOKE || (env.MON_WS_URL && !env.MON_BN_REST) ? null : await readJson(env.MON_SWING_MODEL || path.join(ROOT, 'data/swing-model.json'), null); delete st.sh; st.sw ||= {};
 const sw = model ? new Swing(st.sw, model) : null, BNR = env.MON_BN_REST || 'https://data-api.binance.vision'; let swBusy = false, swNext = 0, swWait = 0;
 const funding = async (c, a, b) => Number(await rpc('public/get_funding_rate_value', { instrument_name: wInst(c), start_timestamp: Math.round(a * 1000), end_timestamp: Math.round(b * 1000) })) || 0;
+if (sw) sw.stable = async (day) => {                 // 稳定币总量(DefiLlama):昨天和28天前比,与研究口径一致
+  const r = await fetch(env.MON_SC_URL || 'https://stablecoins.llama.fi/stablecoincharts/all', { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const m = new Map((await r.json()).map((x) => [Math.floor(x.date / 86400), (x.totalCirculatingUSD?.peggedUSD || 0) / 1e9])), at = (d) => { for (let k = 0; k < 4; k++) if (m.get(d - k)) return m.get(d - k); return null; };
+  const a = at(day - 1), b = at(day - 29); if (!a || !b) throw new Error('数据不全'); return { last: a, chg: a - b };
+};
 const pc = (x, k = 2) => `${x >= 0 ? '+' : ''}${x.toFixed(k)}%`;
 async function runSwing() {
   if (!sw || swBusy) return; const t = now(); if (Object.values(st.sw.sig.pos).some((p) => t >= p.until)) { swBusy = true; try { for (const e of await sw.tick(t, funding)) { dirty = true; console.log('[4小时模拟]', JSON.stringify(e)); } } finally { swBusy = false; } }
@@ -58,6 +63,7 @@ async function dailySwing(a) {                      // 每天北京8点调仓后
   const t = now(), c = st.sw.sig.closed.filter((x) => x.tExit >= t - 86400), R = sw.rep(), T = sw.trend(), q = stats(st.sw.sig.closed.map((x) => x.pct)), pos = Object.entries(st.sw.tr.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、'), n = WC.length;
   try { await mail(`📊 【模拟】底层日报,无需操作${a.first ? ':今天开始记账' : `:顺势 ${pc(a.pct)},4小时信号 ${c.length} 笔 ${pc(c.reduce((x, y) => x + y.pct, 0) / n)}`}`, [`${bj(t)} 北京`,
     '—— 顺势(每币占本金1/11)——', ...(a.chg.length ? [`方向变化:${a.chg.join('、')}`] : ['方向没有变化']), `现在持有:${pos || '无'}(百分比是占该币额度的比例)`, `累计 ${T.n} 天 ${pc(T.total)},最大回撤 ${T.dd.toFixed(2)}%(回测:一年约 +18%~+21%,回撤约 23%)`,
+    '—— 影子账:顺势+稳定币过滤 ——', a.sc ? `稳定币4周${a.sc.chg >= 0 ? '增加' : '减少'} ${Math.abs(a.sc.chg * 10).toFixed(0)} 亿美元,今天只允许做${a.sc.chg > 0 ? '多' : '空'}` : '稳定币数据取不到,保持原仓', ...(a.b ? [a.b.first ? '今天开始记账' : `昨天 ${pc(a.b.pct)},累计 ${sw.trend(st.sw.trf).n} 天 ${pc(sw.trend(st.sw.trf).total)}(同期不过滤 ${pc(st.sw.tr.days.slice(-sw.trend(st.sw.trf).n || 1e9).reduce((x, y) => x + y[1], 0))})`, `持有:${Object.entries(st.sw.trf.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、') || '空仓'}`] : []),
     '—— 4小时信号(每笔占本金1/11)——', ...c.map((x) => `${bj(x.t).slice(5)} ${x.c} ${x.d > 0 ? '多' : '空'} ${x.entry} → ${x.exit} ${pc(x.pct)}`), `累计 ${R.n} 笔${R.n ? `,胜率 ${(R.win * 100).toFixed(0)}%,平均每笔 ${pc(R.avg, 3)},t ${R.t.toFixed(2)}` : ''}(回测平均每笔 +0.09%~+0.23%)`, ...(q.n >= 20 ? [`最差5%平均亏 ${q.es.toFixed(2)}%,半凯利 ${q.kelly.toFixed(2)} 倍`] : []),
     `转实盘门槛:4小时信号 ≥200 笔、平均为正、t>2;顺势模拟 ≥180 天、累计为正、回撤不超过 25%。现在 ${R.n}/200 笔、${T.n}/180 天`, '只记账,没有真实下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }

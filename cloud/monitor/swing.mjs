@@ -30,7 +30,7 @@ export function stats(p) {                            // p: 每笔净收益%(时
   return { n, win: p.filter((x) => x > 0).length / n, avg: m, t: v ? m / Math.sqrt(v / n) : 0, es: -s.slice(0, k).reduce((a, x) => a + x, 0) / k, kelly: v ? Math.max(0, 0.5 * (m / 100) / (v / 1e4)) : 0 };
 }
 export class Swing {
-  constructor(st, model, c = SW) { this.s = st; this.m = model; this.c = c; this.q = {}; st.tr ||= { pos: {}, days: [], eq: 0 }; st.sig ||= { pos: {}, closed: [], sum: { n: 0, w: 0, x: 0, xx: 0 } }; st.done ||= 0; st.trDay ||= 0; }
+  constructor(st, model, c = SW) { this.s = st; this.m = model; this.c = c; this.q = {}; st.tr ||= { pos: {}, days: [], eq: 0 }; st.trf ||= { pos: {}, days: [], eq: 0 }; st.sig ||= { pos: {}, closed: [], sum: { n: 0, w: 0, x: 0, xx: 0 } }; st.done ||= 0; st.trDay ||= 0; }
   quote(coin, t, bid, ask) { if (bid && ask) this.q[coin] = { t, bid, ask }; }
   fresh(c, t) { const q = this.q[c]; return q && t - q.t < 60 ? q : null; }
   due(t) { const h = Math.floor(t / HR) * HR; return this.s.done !== h && t - h >= 2; }          // 这个整点还没算过
@@ -43,15 +43,24 @@ export class Swing {
     }
     const day = Math.floor(h / 86400); if (this.s.trDay !== day) { const e = await this.rebalance(t, day, r.out, fund); if (e) ev.push(e); } return ev;
   }
-  async rebalance(t, day, out, fund) {
-    const T = this.s.tr, w = 1 / this.m.coins.length; if (Object.keys(out).some((c) => !this.fresh(c, t))) return null;   // 报价不全就等下个整点
-    const F = {}; for (const [c, p] of Object.entries(T.pos)) F[c] = await fund(c, p.t, t).catch(() => 0) || 0; let r = 0, cost = 0; const chg = [];
+  // 一本顺势账调一次仓:先按旧仓位记这段时间的盈亏,再换到新目标
+  track(T, t, day, want, F) {
+    const w = 1 / this.m.coins.length, first = !T.days.length; let r = 0, cost = 0; const chg = [];
     for (const c of this.m.coins) {
-      const q = this.q[c], p = T.pos[c], s1 = out[c] ? +out[c].tgt.toFixed(4) : p?.s || 0, s0 = p?.s || 0; if (!q) continue; const mid = (q.bid + q.ask) / 2;
-      if (p) r += w * s0 * (mid / p.px - 1 - F[c]); cost += w * Math.abs(s1 - s0) * (this.c.taker + (q.ask - q.bid) / 2 / mid);
+      const q = this.q[c], p = T.pos[c], s0 = p?.s || 0, x = want(c), s1 = x == null ? s0 : +x.toFixed(4); if (!q) continue; const mid = (q.bid + q.ask) / 2;
+      if (p) r += w * s0 * (mid / p.px - 1 - (F[c] || 0)); cost += w * Math.abs(s1 - s0) * (this.c.taker + (q.ask - q.bid) / 2 / mid);
       if (Math.sign(s1) !== Math.sign(s0)) chg.push(`${c} ${s1 > 0 ? '转多' : s1 < 0 ? '转空' : '空仓'}`); if (s1) T.pos[c] = { s: s1, px: mid, t: Math.round(t) }; else delete T.pos[c];
     }
-    const first = !this.s.trDay; this.s.trDay = day; const pct = +((r - cost) * 100).toFixed(4); T.days.push([day, pct]); if (T.days.length > 800) T.days.shift(); T.eq = +(T.eq + pct).toFixed(4); return { what: '调仓', pct, first, chg };
+    const pct = +((r - cost) * 100).toFixed(4); T.days.push([day, pct]); if (T.days.length > 800) T.days.shift(); T.eq = +(T.eq + pct).toFixed(4); return { pct, first, chg };
+  }
+  async rebalance(t, day, out, fund) {
+    if (Object.keys(out).some((c) => !this.fresh(c, t))) return null;                                   // 报价不全就等下个整点
+    const S = this.s, f = {}, F = {}; for (const [c, p] of [...Object.entries(S.tr.pos), ...Object.entries(S.trf.pos)]) f[c] ??= { t: p.t }; await Promise.all(Object.entries(f).map(async ([c, x]) => { F[c] = await fund(c, x.t, t).catch(() => 0) || 0; }));
+    // 影子账:稳定币总量4周增长时只做多,减少时只做空。取不到就用3天内的上次结果,再没有就保持原仓
+    try { const x = await this.stable?.(day); if (x) S.sc = { day, chg: +x.chg.toFixed(2), last: +x.last.toFixed(2) }; } catch (e) { console.log(`::warning::[稳定币] ${e.message}`); }
+    const ok = S.sc && day - S.sc.day <= 3, up = ok && S.sc.chg > 0, a = this.track(S.tr, t, day, (c) => out[c]?.tgt, F);
+    const b = ok || S.trf.days.length ? this.track(S.trf, t, day, (c) => (!ok || !out[c] ? null : (out[c].tgt > 0) === up ? out[c].tgt : 0), F) : null;
+    S.trDay = day; return { what: '调仓', ...a, b, sc: ok ? S.sc : null };
   }
   async tick(t, fund = async () => 0) {               // 4小时到点平仓
     const S = this.s.sig, ev = []; for (const p of Object.values(S.pos)) {
@@ -62,5 +71,5 @@ export class Swing {
     } return ev;
   }
   rep() { const S = this.s.sig.sum, n = S.n, m = n ? S.x / n : 0, v = n > 1 ? (S.xx - n * m * m) / (n - 1) : 0; return { n, win: n ? S.w / n : 0, avg: m, t: v > 0 ? m / Math.sqrt(v / n) : 0 }; }
-  trend() { const d = this.s.tr.days.slice(1).map((x) => x[1]); let e = 0, pk = 0, dd = 0; for (const x of d) { e += x; pk = Math.max(pk, e); dd = Math.max(dd, pk - e); } const s = stats(d); return { n: d.length, total: e, dd, sharpe: s.t && d.length > 1 ? s.t / Math.sqrt(d.length) * Math.sqrt(365) : 0 }; }
+  trend(T = this.s.tr) { const d = T.days.slice(1).map((x) => x[1]); let e = 0, pk = 0, dd = 0; for (const x of d) { e += x; pk = Math.max(pk, e); dd = Math.max(dd, pk - e); } const s = stats(d); return { n: d.length, total: e, dd, sharpe: s.t && d.length > 1 ? s.t / Math.sqrt(d.length) * Math.sqrt(365) : 0 }; }
 }
