@@ -37,4 +37,10 @@ E = {y: qt for (y, *_), qt in zip(S['PP'], S['QT'])}; B = {}; yi = np.array([dt.
 for a in range(len(LV)):
     lo = np.array([E[y][a] if y in E else 9e9 for y in yi]); hi = np.array([E[y][a+1] if y in E and a + 1 < len(LV) else 9e9 for y in yi]); m = SEL & (A > lo[:, None]) & (A <= hi[:, None]); g = np.sign(P)*(Y - G)
     B[f'{LV[a]}~{LV[a+1] if a+1<len(LV) else 1}'] = {lab: {'个数': int((m & z).sum()), '扣费前bp': round(float(g[m & z].mean()*1e4), 1), '成本bp': round(float((np.broadcast_to(2*SIDE, shp)[m & z]).mean()*1e4), 1)} for lab, z in (('22-24', ((t >= ts(2022)) & (t < ts(2025)))[:, None]), ('25-26', (t >= ts(2025))[:, None]))}
+r_ = json.load(open('data/season-replay.json')); idx = {int(x): i for i, x in enumerate(t)}; th26 = S['QT'][-1][4]; W = {}; pa, pb = [], []
+for x in r_['rows']:
+    i = idx.get(int(x['t']))
+    if i is None or not SEL[i].all(): continue
+    w = dt.datetime.fromtimestamp((x['t'] - 345600)//604800*604800 + 345600, dt.timezone.utc).strftime('%Y-%m-%d'); z = W.setdefault(w, [0, 0, 0]); z[0] += 11; z[1] += int((A[i] > th26).sum()); z[2] += sum(abs(k or 0) > 1 for k in x['k']); pa += (P[i]/th26).tolist(); pb += [k or 0 for k in x['k']]
+pa, pb = np.array(pa), np.array(pb); out['线上模型对比'] = {'每周[币时,回测模型超门槛,线上模型超门槛]': W, '两者预测相关': round(float(np.corrcoef(pa, pb)[0, 1]), 3), '预测强度中位(相对各自门槛)': [round(float(np.median(np.abs(pa))), 3), round(float(np.median(np.abs(pb))), 3)], '98分位': [round(float(np.quantile(np.abs(pa), .98)), 3), round(float(np.quantile(np.abs(pb), .98)), 3)]}
 out['分段'] = B; json.dump(out, open('data/threshold.json', 'w'), ensure_ascii=False, indent=1); print('ok')

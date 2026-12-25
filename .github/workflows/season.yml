@@ -20,9 +20,8 @@ jobs:
         with:
           node-version: 22
       - run: pip install -q numpy scikit-learn
+      - run: node cloud/season/replay.mjs
       - run: python cloud/season/threshold.py
-      - if: ${{ github.event_name == 'workflow_dispatch' }}
-        run: node cloud/season/replay.mjs
       - if: ${{ github.event_name == 'workflow_dispatch' }}
         run: python cloud/season/season.py
       - name: 保存结果
