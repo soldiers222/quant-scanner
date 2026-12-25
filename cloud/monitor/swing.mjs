@@ -25,12 +25,21 @@ export function compute(bars, m) {                     // → { 币: {P, tgt} }
     out[c] = { P: (l * m.al + y * m.at) / 2, tgt: f.tgt, X };
   } return { t, out };
 }
+// 目标波动:用最近60天"按同样规则做顺势"的日收益算波动,把总仓位调到年化15%,最多1倍(不加杠杆)、最少0.25倍。
+// bars: 每币至少 722+61*24 根小时线,最后一根收在UTC 0点。与 cloud/ext/vt.py 的 "60天 目标15% 上限1倍" 同口径(不含资金费率)
+const SLIP = { BTC: 0.1, ETH: 0.2, SOL: 0.5, XRP: 1, BNB: 1 };
+export function volMult(bars, coins, win = 60, target = 0.15) {
+  const n = Math.min(...coins.map((c) => bars[c]?.length || 0)), K = coins.length; if (n < 722 + win * 24 + 24) return null; const B = Object.fromEntries(coins.map((c) => [c, bars[c].slice(-n)]));
+  const end = n - 1; if ((B[coins[0]][end][0] + HR) % 86400 !== 0 || coins.some((c) => B[c][end][0] !== B[coins[0]][end][0])) return null; const S = []; for (let d = win + 1; d >= 1; d--) { const e = end - d * 24; S.push([e, coins.map((c) => (e >= 721 ? one(B[c].slice(e - 721, e + 1))?.tgt : 0) || 0)]); }
+  const r = []; for (let i = 1; i < S.length; i++) { const [e, s] = S[i]; let x = 0; coins.forEach((c, j) => { const a = B[c][e + 1][1], b = e + 25 <= end ? B[c][e + 25][1] : B[c][end][4]; x += (s[j] * (b / a - 1) - Math.abs(s[j] - S[i - 1][1][j]) * (4.5 + (SLIP[c] ?? 2.5)) / 1e4) / K; }); r.push(x); }
+  const m = r.reduce((a, x) => a + x, 0) / r.length, vol = Math.sqrt(r.reduce((a, x) => a + (x - m) ** 2, 0) / r.length * 365); return { k: Math.min(1, Math.max(0.25, target / Math.max(vol, 0.02))), vol, n: r.length };
+}
 export function stats(p) {                            // p: 每笔净收益%(时间顺序)。期望值、t值、预期损失、半凯利
   const n = p.length; if (!n) return { n: 0 }; const m = p.reduce((a, x) => a + x, 0) / n, v = n > 1 ? p.reduce((a, x) => a + (x - m) ** 2, 0) / (n - 1) : 0, s = [...p].sort((a, b) => a - b), k = Math.max(1, Math.ceil(n * 0.05));
   return { n, win: p.filter((x) => x > 0).length / n, avg: m, t: v ? m / Math.sqrt(v / n) : 0, es: -s.slice(0, k).reduce((a, x) => a + x, 0) / k, kelly: v ? Math.max(0, 0.5 * (m / 100) / (v / 1e4)) : 0 };
 }
 export class Swing {
-  constructor(st, model, c = SW) { this.s = st; this.m = model; this.c = c; this.q = {}; st.tr ||= { pos: {}, days: [], eq: 0 }; st.trf ||= { pos: {}, days: [], eq: 0 }; st.sig ||= { pos: {}, closed: [], sum: { n: 0, w: 0, x: 0, xx: 0 } }; st.done ||= 0; st.trDay ||= 0; }
+  constructor(st, model, c = SW) { this.s = st; this.m = model; this.c = c; this.q = {}; st.tr ||= { pos: {}, days: [], eq: 0 }; st.trf ||= { pos: {}, days: [], eq: 0 }; st.trv ||= { pos: {}, days: [], eq: 0 }; st.sig ||= { pos: {}, closed: [], sum: { n: 0, w: 0, x: 0, xx: 0 } }; st.done ||= 0; st.trDay ||= 0; }
   quote(coin, t, bid, ask) { if (bid && ask) this.q[coin] = { t, bid, ask }; }
   fresh(c, t) { const q = this.q[c]; return q && t - q.t < 60 ? q : null; }
   due(t) { const h = Math.floor(t / HR) * HR; return this.s.done !== h && t - h >= 2; }          // 这个整点还没算过
@@ -55,12 +64,15 @@ export class Swing {
   }
   async rebalance(t, day, out, fund) {
     if (Object.keys(out).some((c) => !this.fresh(c, t))) return null;                                   // 报价不全就等下个整点
-    const S = this.s, f = {}, F = {}; for (const [c, p] of [...Object.entries(S.tr.pos), ...Object.entries(S.trf.pos)]) f[c] ??= { t: p.t }; await Promise.all(Object.entries(f).map(async ([c, x]) => { F[c] = await fund(c, x.t, t).catch(() => 0) || 0; }));
+    const S = this.s, f = {}, F = {}; for (const [c, p] of [...Object.entries(S.tr.pos), ...Object.entries(S.trf.pos), ...Object.entries(S.trv.pos)]) f[c] ??= { t: p.t }; await Promise.all(Object.entries(f).map(async ([c, x]) => { F[c] = await fund(c, x.t, t).catch(() => 0) || 0; }));
     // 影子账:稳定币总量4周增长时只做多,减少时只做空。取不到就用3天内的上次结果,再没有就保持原仓
     try { const x = await this.stable?.(day); if (x) S.sc = { day, chg: +x.chg.toFixed(2), last: +x.last.toFixed(2) }; } catch (e) { console.log(`::warning::[稳定币] ${e.message}`); }
     const ok = S.sc && day - S.sc.day <= 3, up = ok && S.sc.chg > 0, a = this.track(S.tr, t, day, (c) => out[c]?.tgt, F);
     const b = ok || S.trf.days.length ? this.track(S.trf, t, day, (c) => (!ok || !out[c] ? null : (out[c].tgt > 0) === up ? out[c].tgt : 0), F) : null;
-    S.trDay = day; return { what: '调仓', ...a, b, sc: ok ? S.sc : null };
+    // 影子账2:目标波动。算不出就用3天内的上次倍数,再没有就保持原仓
+    try { const x = await this.vol?.(t); if (x) S.vk = { day, k: +x.k.toFixed(3), vol: +(x.vol * 100).toFixed(1) }; } catch (e) { console.log(`::warning::[目标波动] ${e.message}`); }
+    const vo = S.vk && day - S.vk.day <= 3, v = vo || S.trv.days.length ? this.track(S.trv, t, day, (c) => (!vo || !out[c] ? null : out[c].tgt * S.vk.k), F) : null;
+    S.trDay = day; return { what: '调仓', ...a, b, sc: ok ? S.sc : null, v, vk: vo ? S.vk : null };
   }
   async tick(t, fund = async () => 0) {               // 4小时到点平仓
     const S = this.s.sig, ev = []; for (const p of Object.values(S.pos)) {

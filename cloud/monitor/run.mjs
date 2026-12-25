@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './engine.mjs';
 import { Wick, sum as wkSum } from './wick.mjs';
 import { Trader } from './trade.mjs';
-import { Swing, stats } from './swing.mjs';
+import { Swing, stats, volMult } from './swing.mjs';
 import { readPrivate, tag } from '../private.mjs';
 import { BO, step, to4h, channel, view, atr } from './breakout.mjs';
 
@@ -44,6 +44,10 @@ if (sw) sw.stable = async (day) => {                 // 稳定币总量(DefiLlam
   const m = new Map((await r.json()).map((x) => [Math.floor(x.date / 86400), (x.totalCirculatingUSD?.peggedUSD || 0) / 1e9])), at = (d) => { for (let k = 0; k < 4; k++) if (m.get(d - k)) return m.get(d - k); return null; };
   const a = at(day - 1), b = at(day - 29); if (!a || !b) throw new Error('数据不全'); return { last: a, chg: a - b };
 };
+if (sw) sw.vol = async (t) => {                      // 每天调仓时多取约3个月小时线,算目标波动的倍数
+  const z = Math.floor(t / 86400) * 86400, need = 722 + 62 * 24, B = {}; await Promise.all(WC.map(async (c) => { let a = [], end = z * 1000 - 1; while (a.length < need) { const r = await fetch(`${BNR}/api/v3/klines?symbol=${c}USDT&interval=1h&limit=1000&endTime=${end}`, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); const k = await r.json(); if (!k.length) break; a = [...k, ...a]; end = k[0][0] - 1; } B[c] = a.map((k) => [k[0] / 1000, +k[1], +k[2], +k[3], +k[4], +k[5], +k[9]]).filter((k) => k[0] < z).slice(-need); }));
+  const r = volMult(B, WC); if (!r) throw new Error('小时线不全'); return r;
+};
 const pc = (x, k = 2) => `${x >= 0 ? '+' : ''}${x.toFixed(k)}%`;
 async function runSwing() {
   if (!sw || swBusy) return; const t = now(); if (Object.values(st.sw.sig.pos).some((p) => t >= p.until)) { swBusy = true; try { for (const e of await sw.tick(t, funding)) { dirty = true; console.log('[4小时模拟]', JSON.stringify(e)); } } finally { swBusy = false; } }
@@ -59,11 +63,13 @@ async function runSwing() {
   } catch (e) { console.log(`::warning::[底层] ${e.message}`); if (now() % 3600 > 600 && st.sw.err !== e.message) { st.sw.err = e.message; dirty = true; } }
   finally { swBusy = false; }
 }
+const shadow = (name, r, T, why) => { const x = sw.trend(T), base = st.sw.tr.days.slice(-(x.n || 1)).reduce((p, y) => p + y[1], 0); return [`—— ${name} ——`, why, ...(r ? [r.first ? '今天开始记账' : `昨天 ${pc(r.pct)},累计 ${x.n} 天 ${pc(x.total)},最大回撤 ${x.dd.toFixed(2)}%(同期原顺势 ${pc(base)})`, `持有:${Object.entries(T.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、') || '空仓'}`] : [])]; };
 async function dailySwing(a) {                      // 每天北京8点调仓后发一封日报
   const t = now(), c = st.sw.sig.closed.filter((x) => x.tExit >= t - 86400), R = sw.rep(), T = sw.trend(), q = stats(st.sw.sig.closed.map((x) => x.pct)), pos = Object.entries(st.sw.tr.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、'), n = WC.length;
   try { await mail(`📊 【模拟】底层日报,无需操作${a.first ? ':今天开始记账' : `:顺势 ${pc(a.pct)},4小时信号 ${c.length} 笔 ${pc(c.reduce((x, y) => x + y.pct, 0) / n)}`}`, [`${bj(t)} 北京`,
     '—— 顺势(每币占本金1/11)——', ...(a.chg.length ? [`方向变化:${a.chg.join('、')}`] : ['方向没有变化']), `现在持有:${pos || '无'}(百分比是占该币额度的比例)`, `累计 ${T.n} 天 ${pc(T.total)},最大回撤 ${T.dd.toFixed(2)}%(回测:一年约 +18%~+21%,回撤约 23%)`,
-    '—— 影子账:顺势+稳定币过滤 ——', a.sc ? `稳定币4周${a.sc.chg >= 0 ? '增加' : '减少'} ${Math.abs(a.sc.chg * 10).toFixed(0)} 亿美元,今天只允许做${a.sc.chg > 0 ? '多' : '空'}` : '稳定币数据取不到,保持原仓', ...(a.b ? [a.b.first ? '今天开始记账' : `昨天 ${pc(a.b.pct)},累计 ${sw.trend(st.sw.trf).n} 天 ${pc(sw.trend(st.sw.trf).total)}(同期不过滤 ${pc(st.sw.tr.days.slice(-sw.trend(st.sw.trf).n || 1e9).reduce((x, y) => x + y[1], 0))})`, `持有:${Object.entries(st.sw.trf.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、') || '空仓'}`] : []),
+    ...shadow('影子账1:顺势+稳定币过滤', a.b, st.sw.trf, a.sc ? `稳定币4周${a.sc.chg >= 0 ? '增加' : '减少'} ${Math.abs(a.sc.chg * 10).toFixed(0)} 亿美元,今天只允许做${a.sc.chg > 0 ? '多' : '空'}` : '稳定币数据取不到,保持原仓'),
+    ...shadow('影子账2:顺势+目标波动', a.v, st.sw.trv, a.vk ? `最近60天年化波动 ${a.vk.vol}%,目标 15%,今天用 ${a.vk.k.toFixed(2)} 倍仓位` : '波动算不出来,保持原仓'),
     '—— 4小时信号(每笔占本金1/11)——', ...c.map((x) => `${bj(x.t).slice(5)} ${x.c} ${x.d > 0 ? '多' : '空'} ${x.entry} → ${x.exit} ${pc(x.pct)}`), `累计 ${R.n} 笔${R.n ? `,胜率 ${(R.win * 100).toFixed(0)}%,平均每笔 ${pc(R.avg, 3)},t ${R.t.toFixed(2)}` : ''}(回测平均每笔 +0.09%~+0.23%)`, ...(q.n >= 20 ? [`最差5%平均亏 ${q.es.toFixed(2)}%,半凯利 ${q.kelly.toFixed(2)} 倍`] : []),
     `转实盘门槛:4小时信号 ≥200 笔、平均为正、t>2;顺势模拟 ≥180 天、累计为正、回撤不超过 25%。现在 ${R.n}/200 笔、${T.n}/180 天`, '只记账,没有真实下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
