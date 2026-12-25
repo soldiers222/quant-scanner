@@ -20,9 +20,9 @@ jobs:
         with:
           node-version: 22
       - run: pip install -q numpy scipy scikit-learn arch optuna yfinance
-      - run: python cloud/ext/vt.py --live
+      - run: python cloud/ext/mt.py --live
       - if: ${{ github.event_name == 'workflow_dispatch' }}
-        run: node cloud/ext/jsx.mjs && python cloud/ext/ext.py --live
+        run: node cloud/ext/jsx.mjs && python cloud/ext/ext.py --live && python cloud/ext/vt.py --live
       - name: 保存结果
         if: always()
         run: |
