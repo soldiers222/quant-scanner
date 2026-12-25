@@ -20,14 +20,17 @@ jobs:
         with:
           node-version: 22
       - run: pip install -q numpy scikit-learn
-      - run: node cloud/season/replay.mjs
-      - run: python cloud/season/season.py
+      - run: python cloud/season/threshold.py
+      - if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: node cloud/season/replay.mjs
+      - if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python cloud/season/season.py
       - name: 保存结果
         if: always()
         run: |
           git config user.name "quant-scan-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/season*.json
+          git add data/threshold.json data/season*.json
           git diff --cached --quiet && exit 0
           git commit -q -m "season: $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 5; done; exit 1
