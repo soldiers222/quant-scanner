@@ -1,0 +1,33 @@
+name: season-study
+
+# 节假日、溢价、美元流动性研究。只写统计结果,不下单,不改模型。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cloud/season/**', '.github/workflows/season.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  season:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -q numpy scikit-learn
+      - run: node cloud/season/replay.mjs
+      - run: python cloud/season/season.py
+      - name: 保存结果
+        if: always()
+        run: |
+          git config user.name "quant-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/season*.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "season: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 5; done; exit 1
