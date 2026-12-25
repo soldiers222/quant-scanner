@@ -416,20 +416,20 @@
   1797910135.249,
   1797910720.002
  ],
- "ctxAt": 1798156805.659,
+ "ctxAt": 1798160114.114,
  "ctx": {
-  "at": 1798156805.659,
+  "at": 1798160114.114,
   "stale": false,
   "regime": "条件性Risk-On",
   "gateClosed": true,
-  "fr": 0.00006051270042435,
-  "dOi1": 0.7
+  "fr": 0.00006337982551815,
+  "dOi1": 0.2
  },
- "lastBar": 1798160100,
+ "lastBar": 1798163100,
  "status": {
-  "time": "2026-12-25T01:00:03.303Z",
+  "time": "2026-12-25T01:50:03.289Z",
   "bars": "官方",
-  "price": 49317.8,
+  "price": 49464.3,
   "regime": "条件性Risk-On",
   "breakUp": 49936.6,
   "breakDown": 42428.6,
@@ -579,6 +579,7 @@
   "last": "2026-12-25T01:00:00.000Z"
  },
  "connErr": null,
- "conn": "www.deribit.com 2026-12-24T20:33:36.333Z",
- "calcErr": null
+ "conn": "www.deribit.com 2026-12-25T01:26:25.128Z",
+ "calcErr": null,
+ "drops": 1
 }
