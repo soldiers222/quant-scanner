@@ -4,7 +4,8 @@
   "srr:ENA",
   "lvl:BTC:above:48400",
   "lvl:ETH:above:1510",
-  "lvl:XRP:above:0.811"
+  "lvl:XRP:above:0.811",
+  "h1:LIT:2026-12-25T21:10"
  ],
- "lastRun": "2026-12-25T20:15:07.247Z"
+ "lastRun": "2026-12-25T21:10:21.444Z"
 }
