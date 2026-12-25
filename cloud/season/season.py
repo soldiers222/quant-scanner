@@ -1,5 +1,5 @@
 """节假日、Coinbase溢价、美元流动性对币价和底层策略的影响。只输出统计到 data/season.json,不下单,不改模型。"""
-import sys, os, io, csv, json, math, time, urllib.request, datetime as dt
+import sys, os, io, csv, json, math, time, zipfile, urllib.request, datetime as dt
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(H, '..', 'swing', 'swing.py')).read()
 a = "    g, th, M = fit(int(t[-1]) + 10**9)"; assert src.count(a) == 1
@@ -77,19 +77,37 @@ W = lambda m: {'天数': int(m.sum()), '日均bp': round(float(p[m].mean()*1e4),
 q = [dt.datetime.fromtimestamp(int(x), U) for x in q4[:, 0]]; w4 = np.array([(x.month == 12 and x.day >= 24) or (x.month == 1 and x.day <= 3) for x in q]); h4 = np.array([x.date() in HOL or x.weekday() > 4 for x in q]); Q = lambda m: {'笔数': int(m.sum()), '平均bp': round(float(q4[m, 3].mean()*1e4), 1)} if m.any() else {'笔数': 0}
 out['策略'] = {'顺势': {'12/24-1/3': W(ok & win), '美股休市日(节假日)': W(ok & hd), '周末': W(ok & we), '其余': W(ok & ~win & ~hd & ~we), '12/24-1/3逐年%': {y: round(float(p[[i for i, x in enumerate(day) if win[i] and (x.year if x.month == 12 else x.year - 1) == y]].sum()*100), 2) for y in range(2021, 2026)}}, '4小时信号': {'12/24-1/3': Q(w4), '周末和休市日': Q(h4), '其余': Q(~w4 & ~h4)}}
 # ---- 4 利率与美元流动性:能否预测下一周
-def fred(s):
-    x = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd=2019-01-01'); r = {}
-    for z in csv.reader(io.StringIO(x.decode())) if x else []:
-        try: r[ts(*map(int, z[0].split('-')))] = float(z[1])
-        except Exception: pass
-    return r
-F = {s: fred(s) for s in ('WALCL', 'WTREGEN', 'RRPONTSYD', 'WRESBAL', 'DGS2', 'DGS10', 'DFII10', 'DTWEXBGS', 'SOFR', 'VIXCLS')}; print({k: len(v) for k, v in F.items()}, flush=True)
+def J(u):
+    x = get(u); 
+    try: return json.loads(x) if x else {}
+    except Exception as e: print('解析失败', u[:80], e); return {}
+D8 = lambda z: ts(*map(int, z[:10].split('-'))); F = {'SOMA': {}, 'TGA': {}, 'RRP': {}, 'DGS2': {}, 'DGS10': {}, 'DFII10': {}, 'SOFR': {}, 'DXY': {}}
+for r in J('https://markets.newyorkfed.org/api/soma/summary.json').get('soma', {}).get('summary', []): F['SOMA'][D8(r['asOfDate'])] = float(r['total'])/1e9
+for y in range(2019, 2027):
+    for r in J(f'https://markets.newyorkfed.org/api/rp/reverserepo/propositions/search.json?startDate={y}-01-01&endDate={y}-12-31').get('repo', {}).get('operations', []): F['RRP'][D8(r['operationDate'])] = float(r.get('totalAmtAccepted') or 0)/1e9
+    for r in J(f'https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate={y}-01-01&endDate={y}-12-31&type=rate').get('refRates', []): F['SOFR'][D8(r['effectiveDate'])] = float(r['percentRate'])
+    for typ, m in (('daily_treasury_yield_curve', {'2 Yr': 'DGS2', '10 Yr': 'DGS10'}), ('daily_treasury_real_yield_curve', {'10 YR': 'DFII10'})):
+        x = get(f'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all?type={typ}&field_tdr_date_value={y}&page&_format=csv')
+        for r in csv.DictReader(io.StringIO(x.decode())) if x else []:
+            mm, d_, yy_ = r['Date'].split('/')
+            for a_, b_ in m.items():
+                if r.get(a_): F[b_][ts(int(yy_), int(mm), int(d_))] = float(r[a_])
+for r in J('https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?filter=record_date:gte:2019-01-01&fields=record_date,account_type,close_today_bal,open_today_bal&page[size]=10000').get('data', []):
+    a_ = r['account_type']; v_ = r['close_today_bal'] if a_ == 'Federal Reserve Account' else r['open_today_bal'] if 'Closing Balance' in a_ else None
+    if v_ not in (None, 'null'): F['TGA'][D8(r['record_date'])] = float(v_)/1e3
+x = get('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip')
+if x:
+    z = zipfile.ZipFile(io.BytesIO(x))
+    for r in csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode())):
+        if r['Date'] < '2019': break
+        e = {k.strip(): float(q) for k, q in r.items() if k and k.strip() in ('USD', 'JPY', 'GBP', 'CAD', 'SEK', 'CHF')}; u = e['USD']; F['DXY'][D8(r['Date'])] = 50.14348112*u**-.576*(e['JPY']/u)**.136*(u/e['GBP'])**-.119*(e['CAD']/u)**.091*(e['SEK']/u)**.042*(e['CHF']/u)**.036
+print({k: [len(v), (max(v) if v else None)] for k, v in F.items()}, flush=True)
 grid = np.arange(ts(2020), int(dd[-1]) + 86400, 86400)
 def ser(r, lagd):
     k = sorted(r); 
     if not k: return np.full(len(grid), np.nan)
     j = np.searchsorted(k, grid - lagd*86400, 'right') - 1; v = np.array([r[x] for x in k]); return np.where(j >= 0, v[np.maximum(j, 0)], np.nan)
-G = {'净流动性(十亿)': ser(F['WALCL'], 2)/1e3 - ser(F['WTREGEN'], 2)/(1e3 if np.nanmax(list(F['WTREGEN'].values()) or [0]) > 5e4 else 1) - ser(F['RRPONTSYD'], 1), '2年期利率': ser(F['DGS2'], 1), '10年期实际利率': ser(F['DFII10'], 1), '美元指数(广义)': ser(F['DTWEXBGS'], 7), 'VIX': ser(F['VIXCLS'], 1)}
+G = {'净流动性(十亿)': ser(F['SOMA'], 2) - ser(F['TGA'], 2) - ser(F['RRP'], 1), '美联储持债(十亿)': ser(F['SOMA'], 2), '财政部现金TGA(十亿)': ser(F['TGA'], 2), '隔夜逆回购(十亿)': ser(F['RRP'], 1), 'SOFR': ser(F['SOFR'], 2), '2年期利率': ser(F['DGS2'], 1), '10年期利率': ser(F['DGS10'], 1), '10年期实际利率': ser(F['DFII10'], 1), '美元指数': ser(F['DXY'], 1)}
 x = get('https://stablecoins.llama.fi/stablecoincharts/all'); sc = {int(z['date'])//86400*86400: z['totalCirculatingUSD'].get('peggedUSD', 0)/1e9 for z in json.loads(x)} if x else {}; G['稳定币总量(十亿)'] = ser(sc, 1)
 pb = np.array([px(t) or np.nan for t in grid]); fw = np.full(len(grid), np.nan); fw[:-7] = pb[7:]/pb[:-7] - 1; res = {}
 for k, g in G.items():
@@ -103,9 +121,19 @@ for k, g in G.items():
     res[k] = e
 out['宏观'] = res
 # 用宏观方向过滤顺势:多头只在条件有利时保留
-sgn = {'净流动性4周上升': ('净流动性(十亿)', 1), '2年期利率4周下降': ('2年期利率', -1), '美元4周走弱': ('美元指数(广义)', -1), '稳定币4周增长': ('稳定币总量(十亿)', 1)}; T, yy = D['tgt'], D['yy']; gi = np.searchsorted(grid, dd); fl = {}
+sgn = {'净流动性4周上升': ('净流动性(十亿)', 1), '2年期利率4周下降': ('2年期利率', -1), '美元4周走弱': ('美元指数', -1), '稳定币4周增长': ('稳定币总量(十亿)', 1)}; T, yy = D['tgt'], D['yy']; gi = np.searchsorted(grid, dd); fl = {}
 def perf(s): z = (s*yy).sum(1) - (np.abs(np.diff(np.vstack([np.zeros(s.shape[1]), s]), axis=0))*S['SIDE']).sum(1); f = lambda a, b: (lambda m: {'夏普': round(float(z[m].mean()/z[m].std()*365**.5), 2), '年化%': round(float(z[m].mean()*36500), 1)})((dd >= a) & (dd < b)); return {'21-24': f(ts(2021), ts(2025)), '25-26': f(ts(2025), 9e9)}
 fl['不过滤'] = perf(T)
 for k, (n, d) in sgn.items(): g = G[n]; c = np.full(len(g), np.nan); c[28:] = g[28:] - g[:-28]; good = (np.nan_to_num(c[np.minimum(gi, len(g)-1)])*d > 0)[:, None]; fl[k + '才做多'] = perf(np.where((T > 0) & ~good, 0, T)); fl[k + '才做多、否则才做空'] = perf(np.where((T > 0) & ~good, 0, np.where((T < 0) & good, 0, T)))
 fl['节日窗口(12/24-1/3)减半'] = perf(T*np.where(win, .5, 1)[:, None]); fl['节日窗口空仓'] = perf(T*np.where(win, 0, 1)[:, None]); out['顺势加过滤(不含资金费率)'] = fl
+# 稳定币过滤的稳健性:不同窗口、逐年、随机平移对照
+g = G['稳定币总量(十亿)']; rb = {}; zs = lambda s_: (s_*yy).sum(1) - (np.abs(np.diff(np.vstack([np.zeros(s_.shape[1]), s_]), axis=0))*S['SIDE']).sum(1); sh = lambda z, m: float(z[m].mean()/z[m].std()*365**.5); al = dd >= ts(2021)
+def filt(good): return np.where((T > 0) & ~good[:, None], 0, np.where((T < 0) & good[:, None], 0, T))
+for n in (7, 14, 28, 42, 56, 90):
+    c = np.full(len(g), np.nan); c[n:] = g[n:] - g[:-n]; z = zs(filt(np.nan_to_num(c[np.minimum(gi, len(g)-1)]) > 0)); rb[f'{n}天'] = {**perf(filt(np.nan_to_num(c[np.minimum(gi, len(g)-1)]) > 0)), '逐年%': {y: round(float(z[(dd >= ts(y)) & (dd < ts(y+1))].sum()*100), 1) for y in range(2021, 2027)}}
+z0 = zs(T); rb['不过滤逐年%'] = {y: round(float(z0[(dd >= ts(y)) & (dd < ts(y+1))].sum()*100), 1) for y in range(2021, 2027)}
+c = np.full(len(g), np.nan); c[28:] = g[28:] - g[:-28]; good = np.nan_to_num(c[np.minimum(gi, len(g)-1)]) > 0; ii = np.flatnonzero(al); real = sh(zs(filt(good)), al); R_ = []
+for k in range(60, len(ii) - 60, 7): q_ = good.copy(); q_[ii] = np.roll(good[ii], k); R_.append(sh(zs(filt(q_)), al))
+rb['随机平移对照'] = {'真实夏普': round(real, 2), '不过滤夏普': round(sh(z0, al), 2), '随机中位': round(float(np.median(R_)), 2), '随机超过真实的比例': round(float((np.array(R_) >= real).mean()), 3)}; out['稳定币过滤稳健性'] = rb
+out['现在'] = {'顺势合计仓位%': round(float(T[-1].sum()*100), 1), '稳定币4周变化十亿': round(float(g[-1] - g[-29]), 2)}
 json.dump(out, open('data/season.json', 'w'), ensure_ascii=False, indent=1, default=str); print(json.dumps(out, ensure_ascii=False, default=str))
