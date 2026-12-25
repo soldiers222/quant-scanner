@@ -1,5 +1,5 @@
 {
- "lastDigestSlot": "2026-12-25T00:00:00.000Z",
+ "lastDigestSlot": "2026-12-25T12:00:00.000Z",
  "activeAlertKeys": [
   "srr:ENA",
   "lvl:BTC:above:48400",
@@ -8,11 +8,7 @@
   "lvl:ETH:above:1586",
   "lvl:BNB:above:467",
   "lvl:XRP:above:0.811",
-  "hi7:ETH:2026-12-25",
-  "hi7:SOL:2026-12-25",
-  "hi7:BNB:2026-12-25",
-  "hi7:XRP:2026-12-25",
-  "h1:SKYAI:2026-12-25T11:57"
+  "hi7:XRP:2026-12-25"
  ],
- "lastRun": "2026-12-25T11:57:52.586Z"
+ "lastRun": "2026-12-25T12:53:07.931Z"
 }
