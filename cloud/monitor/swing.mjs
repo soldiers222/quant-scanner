@@ -39,7 +39,7 @@ export function stats(p) {                            // p: 每笔净收益%(时
   return { n, win: p.filter((x) => x > 0).length / n, avg: m, t: v ? m / Math.sqrt(v / n) : 0, es: -s.slice(0, k).reduce((a, x) => a + x, 0) / k, kelly: v ? Math.max(0, 0.5 * (m / 100) / (v / 1e4)) : 0 };
 }
 export class Swing {
-  constructor(st, model, c = SW) { this.s = st; this.m = model; this.c = c; this.q = {}; st.tr ||= { pos: {}, days: [], eq: 0 }; st.trf ||= { pos: {}, days: [], eq: 0 }; st.trv ||= { pos: {}, days: [], eq: 0 }; st.sig ||= { pos: {}, closed: [], sum: { n: 0, w: 0, x: 0, xx: 0 } }; st.done ||= 0; st.trDay ||= 0; }
+  constructor(st, model, c = SW) { this.s = st; this.m = model; this.c = c; this.q = {}; st.tr ||= { pos: {}, days: [], eq: 0 }; st.trf ||= { pos: {}, days: [], eq: 0 }; st.trv ||= { pos: {}, days: [], eq: 0 }; st.trc ||= { pos: {}, days: [], eq: 0 }; st.sig ||= { pos: {}, closed: [], sum: { n: 0, w: 0, x: 0, xx: 0 } }; st.done ||= 0; st.trDay ||= 0; }
   quote(coin, t, bid, ask) { if (bid && ask) this.q[coin] = { t, bid, ask }; }
   fresh(c, t) { const q = this.q[c]; return q && t - q.t < 60 ? q : null; }
   due(t) { const h = Math.floor(t / HR) * HR; return this.s.done !== h && t - h >= 2; }          // 这个整点还没算过
@@ -64,7 +64,7 @@ export class Swing {
   }
   async rebalance(t, day, out, fund) {
     if (Object.keys(out).some((c) => !this.fresh(c, t))) return null;                                   // 报价不全就等下个整点
-    const S = this.s, f = {}, F = {}; for (const [c, p] of [...Object.entries(S.tr.pos), ...Object.entries(S.trf.pos), ...Object.entries(S.trv.pos)]) f[c] ??= { t: p.t }; await Promise.all(Object.entries(f).map(async ([c, x]) => { F[c] = await fund(c, x.t, t).catch(() => 0) || 0; }));
+    const S = this.s, f = {}, F = {}; for (const [c, p] of [...Object.entries(S.tr.pos), ...Object.entries(S.trf.pos), ...Object.entries(S.trv.pos), ...Object.entries(S.trc.pos)]) f[c] ??= { t: p.t }; await Promise.all(Object.entries(f).map(async ([c, x]) => { F[c] = await fund(c, x.t, t).catch(() => 0) || 0; }));
     // 影子账:稳定币总量4周增长时只做多,减少时只做空。取不到就用3天内的上次结果,再没有就保持原仓
     try { const x = await this.stable?.(day); if (x) S.sc = { day, chg: +x.chg.toFixed(2), last: +x.last.toFixed(2) }; } catch (e) { console.log(`::warning::[稳定币] ${e.message}`); }
     const ok = S.sc && day - S.sc.day <= 3, up = ok && S.sc.chg > 0, a = this.track(S.tr, t, day, (c) => out[c]?.tgt, F);
@@ -72,7 +72,10 @@ export class Swing {
     // 影子账2:目标波动。算不出就用3天内的上次倍数,再没有就保持原仓
     try { const x = await this.vol?.(t); if (x) S.vk = { day, k: +x.k.toFixed(3), vol: +(x.vol * 100).toFixed(1) }; } catch (e) { console.log(`::warning::[目标波动] ${e.message}`); }
     const vo = S.vk && day - S.vk.day <= 3, v = vo || S.trv.days.length ? this.track(S.trv, t, day, (c) => (!vo || !out[c] ? null : out[c].tgt * S.vk.k), F) : null;
-    S.trDay = day; return { what: '调仓', ...a, b, sc: ok ? S.sc : null, v, vk: vo ? S.vk : null };
+    // 影子账3:目标波动,再加"散户比平时更偏向我们这一边时减半"。两样数据都要有才开始记
+    try { const x = await this.crowd?.(t); if (x) S.cw = { day, z: x.z, asof: x.asof }; } catch (e) { console.log(`::warning::[散户多空比] ${e.message}`); }
+    const co = vo && S.cw && day - S.cw.day <= 1, half = (c) => co && (S.cw.z[c] ?? 0) * Math.sign(out[c]?.tgt || 0) > 0.5, w = co || S.trc.days.length ? this.track(S.trc, t, day, (c) => (!co || !out[c] ? null : out[c].tgt * S.vk.k * (half(c) ? 0.5 : 1)), F) : null;
+    S.trDay = day; return { what: '调仓', ...a, b, sc: ok ? S.sc : null, v, vk: vo ? S.vk : null, w, cw: co ? { asof: S.cw.asof, half: this.m.coins.filter(half) } : null };
   }
   async tick(t, fund = async () => 0) {               // 4小时到点平仓
     const S = this.s.sig, ev = []; for (const p of Object.values(S.pos)) {

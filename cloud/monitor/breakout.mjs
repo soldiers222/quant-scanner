@@ -19,7 +19,8 @@ export function view(p, c = BO) {
   return { dir: p.dir, qty: q, avg: r1(cost(p) / q), entry: p.entry, stop: r1(p.stop), R: r1(p.R), riskUsd: +Math.max(0, -pnlAt(p, p.stop - p.dir * p.stop * c.slip, c)).toFixed(3), nextAdd: next ? { price: r1(p.entry + p.dir * p.legs.length * p.R), qty: next } : null };
 }
 // 推进一根5m。h4 = 截至这根5m收盘时已收完的4h K线。S = { pos, closed:[] },返回事件列表
-export function step(S, k, h4, c = BO) {
+// gate(方向)=false 时不进场,只记一条"跳过"(影子账用;主账不传)
+export function step(S, k, h4, c = BO, gate = null) {
   const ev = [], [t0, o, h, l, cl] = k, end = t0 + 300; let p = S.pos;
   if (p) {
     const d = p.dir, worst = d > 0 ? l : h, best = d > 0 ? h : l;
@@ -39,7 +40,8 @@ export function step(S, k, h4, c = BO) {
     const a = atr(h4);
     if (p) { const ns = p.best - p.dir * c.trailAtr * a; if ((ns - p.stop) * p.dir > 0) p.stop = ns; }
     else { const ch = channel(h4.slice(0, -1)), d = cl > ch.hi ? 1 : cl < ch.lo ? -1 : 0;
-      if (d) { S.pos = p = { t: end, dir: d, entry: cl, R: c.stopAtr * a, stop: cl - d * c.stopAtr * a, best: cl, legs: [{ p: cl, q: c.legs[0], t: end }] }; ev.push({ what: '入场', level: r1(d > 0 ? ch.hi : ch.lo), ...view(p, c) }); } }
+      if (d && gate && !gate(d)) ev.push({ what: '跳过', t: end, dir: d, entry: cl });
+      else if (d) { S.pos = p = { t: end, dir: d, entry: cl, R: c.stopAtr * a, stop: cl - d * c.stopAtr * a, best: cl, legs: [{ p: cl, q: c.legs[0], t: end }] }; ev.push({ what: '入场', level: r1(d > 0 ? ch.hi : ch.lo), ...view(p, c) }); } }
   }
   return ev;
 }
