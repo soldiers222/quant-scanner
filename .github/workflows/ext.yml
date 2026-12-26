@@ -20,15 +20,15 @@ jobs:
         with:
           node-version: 22
       - run: pip install -q numpy scipy scikit-learn arch optuna yfinance
-      - run: python cloud/ext/review2.py --live
+      - run: python cloud/ext/candle.py --live
       - if: ${{ github.event_name == 'workflow_dispatch' }}
-        run: node cloud/ext/jsx.mjs && python cloud/ext/ext.py --live && python cloud/ext/vt.py --live && python cloud/ext/mt.py --live && python cloud/ext/plat.py --live && python cloud/ext/crowd.py --live && node cloud/ext/review-week.mjs && python cloud/ext/review.py --live
+        run: node cloud/ext/jsx.mjs && python cloud/ext/ext.py --live && python cloud/ext/vt.py --live && python cloud/ext/mt.py --live && python cloud/ext/plat.py --live && python cloud/ext/crowd.py --live && node cloud/ext/review-week.mjs && python cloud/ext/review.py --live && python cloud/ext/review2.py --live
       - name: 保存结果
         if: always()
         run: |
           git config user.name "quant-scan-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ext*.json data/plat.json data/crowd.json data/review.json data/review2.json data/review-week.json
+          git add data/ext*.json data/plat.json data/crowd.json data/review.json data/review2.json data/candle.json data/candle-dec.json data/review-week.json
           git diff --cached --quiet && exit 0
           git commit -q -m "ext: $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 5; done; exit 1
