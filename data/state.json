@@ -3,10 +3,13 @@
  "activeAlertKeys": [
   "srr:ENA",
   "lvl:BTC:above:48400",
+  "lvl:BTC:above:50000",
   "lvl:ETH:above:1510",
   "lvl:ETH:above:1586",
+  "lvl:BNB:above:467",
   "lvl:XRP:above:0.811",
-  "h1:SN51:2026-12-26T00:49"
+  "h1:META:2026-12-26T01:44",
+  "h1:ORCA:2026-12-26T01:44"
  ],
- "lastRun": "2026-12-26T00:49:18.641Z"
+ "lastRun": "2026-12-26T01:44:38.167Z"
 }
