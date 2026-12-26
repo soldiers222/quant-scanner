@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-26T09:06:43.852Z",
+  "time": "2026-12-26T09:06:43.852Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:ORCA +5.1% SKYAI +4.1% META -4.0%",
+  "lines": [
+   "ORCA 55分 +5.1% · $1.12 · 24h +13.4% ⚠MICRO · VEX ATL-N",
+   "SKYAI 55分 +4.1% · $0.0996 · 24h +34.6% ⚠MICRO · RPE-2 MOM+",
+   "META 55分 -4.0% · $2.40 · 24h -19.6% ⚠MICRO/POST-PUMP · RPE-2 MOM+ CRASH"
+  ],
+  "keys": [
+   "h1:ORCA:2026-12-26T09:06",
+   "h1:SKYAI:2026-12-26T09:06",
+   "h1:META:2026-12-26T09:06"
+  ]
+ },
+ {
   "id": "cloud:2026-12-26T08:11:21.215Z",
   "time": "2026-12-26T08:11:21.215Z",
   "src": "cloud",
@@ -1808,19 +1825,6 @@
    "h1:PEARL:2026-12-21T21:11",
    "h1:SKYAI:2026-12-21T21:11",
    "h1:AIOZ:2026-12-21T21:11"
-  ]
- },
- {
-  "id": "cloud:2026-12-21T20:16:15.161Z",
-  "time": "2026-12-21T20:16:15.161Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 1 个:INIT -3.9%",
-  "lines": [
-   "INIT 55分 -3.9% · $0.2369 · 24h -28.4% ⚠MICRO/POST-PUMP · MOM+ CRASH"
-  ],
-  "keys": [
-   "h1:INIT:2026-12-21T20:16"
   ]
  }
 ]
