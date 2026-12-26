@@ -1,0 +1,50 @@
+name: stocks-paper
+
+# 美股USDC合约模拟账:美股收盘后跑,连跑三次防漏(同一天只处理一次)。不含下单代码,不使用交易密钥。
+on:
+  schedule:
+    - cron: '23 21 * * 1-5'
+    - cron: '23 22 * * 1-5'
+    - cron: '23 23 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cloud/stocks/**', '.github/workflows/stocks.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stocks-paper
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: pip install -q numpy yfinance
+      - run: python cloud/stocks/fetch.py
+      - run: node cloud/stocks/run.mjs
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+      - name: 保存
+        run: |
+          git config user.name "quant-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stocks-book.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "stocks: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 5; done; exit 1
