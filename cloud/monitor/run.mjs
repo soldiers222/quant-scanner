@@ -55,6 +55,10 @@ let cwDay = 0, cwTry = 0, cwP = null; const cwGet = (t) => {     // 散户多空
   const d = Math.round(t / 86400); if (cwDay !== d || !cwP) { cwDay = d; const p = crowd(WC, d * 86400, env.MON_BV || undefined); cwP = p; p.catch(() => { if (cwP === p) cwP = null; }); } return cwP;
 };
 if (sw) sw.crowd = (t) => Promise.race([cwGet(Math.floor(t / 86400) * 86400), new Promise((_, bad) => setTimeout(() => bad(new Error('下载超时')), 45000))]);
+if (sw) sw.carry = async (t) => {                    // 最近7天资金费率合计(我们自己交易的合约)
+  const b = Math.floor(t / 86400) * 86400, o = {}; await Promise.all(WC.map(async (c) => { for (let i = 0; i < 2; i++) try { const x = await rpc('public/get_funding_rate_value', { instrument_name: wInst(c), start_timestamp: (b - 7 * 86400) * 1000, end_timestamp: b * 1000 }); if (typeof x === 'number' && Number.isFinite(x)) { o[c] = x; return; } } catch { await sleep(1000); } }));
+  if (Object.keys(o).length < 9) throw new Error(`只取到 ${Object.keys(o).length} 个币`); return o;
+};
 const pc = (x, k = 2) => `${x >= 0 ? '+' : ''}${x.toFixed(k)}%`;
 async function runSwing() {
   if (!sw || swBusy) return; const t = now(); if (t % 86400 > 84600 && !cwP && Date.now() > cwTry) { cwTry = Date.now() + 300000; cwGet(t).catch((e) => console.log(`::warning::[散户多空比] 预下载 ${e.message}`)); } if (t % 86400 < 84600 && cwDay * 86400 < t - 1800) cwP = null; if (Object.values(st.sw.sig.pos).some((p) => t >= p.until)) { swBusy = true; try { for (const e of await sw.tick(t, funding)) { dirty = true; safe(() => tags.close(st.tags, '4小时', e.c, e.what === '作废' ? null : e.pct)); console.log('[4小时模拟]', JSON.stringify(e)); } } finally { swBusy = false; } }
@@ -80,6 +84,7 @@ async function dailySwing(a) {                      // 每天北京8点调仓后
     ...shadow('影子账1:顺势+稳定币过滤', a.b, st.sw.trf, a.sc ? `稳定币4周${a.sc.chg >= 0 ? '增加' : '减少'} ${Math.abs(a.sc.chg * 10).toFixed(0)} 亿美元,今天只允许做${a.sc.chg > 0 ? '多' : '空'}` : '稳定币数据取不到,保持原仓'),
     ...shadow('影子账2:顺势+目标波动', a.v, st.sw.trv, a.vk ? `最近60天年化波动 ${a.vk.vol}%,目标 15%,今天用 ${a.vk.k.toFixed(2)} 倍仓位` : '波动算不出来,保持原仓'),
     ...shadow('影子账3:目标波动+散户偏多减半', a.w, st.sw.trc, a.cw ? `散户数据截至 ${bj(a.cw.asof).slice(5)},今天减半:${a.cw.half.join('、') || '无'}` : '散户或波动数据取不到,保持原仓'),
+    ...shadow('影子账4:目标波动+币间费率', a.y, st.sw.trk, a.cy ? `7天费率最低做多:${a.cy.up.join('、')};最高做空:${a.cy.dn.join('、')}` : '费率或波动数据取不到,保持原仓'),
     ...boLines(st.bo2, '突破影子账1:逆28天趋势不做'), ...boLines(st.bo3, '突破影子账2:1小时RSI不够强不做'), ...tags.lines(st.tags),
     '—— 4小时信号(每笔占本金1/11)——', ...c.map((x) => `${bj(x.t).slice(5)} ${x.c} ${x.d > 0 ? '多' : '空'} ${x.entry} → ${x.exit} ${pc(x.pct)}`), `累计 ${R.n} 笔${R.n ? `,胜率 ${(R.win * 100).toFixed(0)}%,平均每笔 ${pc(R.avg, 3)},t ${R.t.toFixed(2)}` : ''}(回测平均每笔 +0.09%~+0.23%)`, ...(q.n >= 20 ? [`最差5%平均亏 ${q.es.toFixed(2)}%,半凯利 ${q.kelly.toFixed(2)} 倍`] : []),
     `转实盘门槛:4小时信号 ≥200 笔、平均为正、t>2;顺势模拟 ≥180 天、累计为正、回撤不超过 25%。现在 ${R.n}/200 笔、${T.n}/180 天`, '只记账,没有真实下单。']); }

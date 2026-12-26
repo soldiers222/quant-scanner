@@ -20,9 +20,9 @@ jobs:
         with:
           node-version: 22
       - run: pip install -q numpy scipy scikit-learn arch optuna yfinance
-      - run: python cloud/ext/carry.py --live
+      - run: node cloud/ext/carrycheck.mjs
       - if: ${{ github.event_name == 'workflow_dispatch' }}
-        run: node cloud/ext/jsx.mjs && python cloud/ext/ext.py --live && python cloud/ext/vt.py --live && python cloud/ext/mt.py --live && python cloud/ext/plat.py --live && python cloud/ext/crowd.py --live && node cloud/ext/review-week.mjs && python cloud/ext/review.py --live && python cloud/ext/review2.py --live && python cloud/ext/candle.py --live && python cloud/ext/candle2.py --live && python cloud/ext/stocks.py && python cloud/ext/guide.py --live && python cloud/ext/stocks2.py --live
+        run: node cloud/ext/jsx.mjs && python cloud/ext/ext.py --live && python cloud/ext/vt.py --live && python cloud/ext/mt.py --live && python cloud/ext/plat.py --live && python cloud/ext/crowd.py --live && node cloud/ext/review-week.mjs && python cloud/ext/review.py --live && python cloud/ext/review2.py --live && python cloud/ext/candle.py --live && python cloud/ext/candle2.py --live && python cloud/ext/stocks.py && python cloud/ext/guide.py --live && python cloud/ext/stocks2.py --live && python cloud/ext/carry.py --live
       - name: 保存结果
         if: always()
         run: |

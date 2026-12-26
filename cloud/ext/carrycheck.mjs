@@ -1,0 +1,4 @@
+// 核对:线上取的"7天费率合计"和选币方向,与 data/carry.json 里研究代码的结果是否一致
+import fs from 'node:fs'; import { carrySign } from '../monitor/swing.mjs';
+const J = JSON.parse(fs.readFileSync('data/carry.json')), R = J['最近信号'], o = {}; for (const [d, X] of Object.entries(R)) { const b = Date.parse(d + 'T00:00:00Z'), f = {}; for (const c of Object.keys(X)) { const r = await (await fetch(`https://www.deribit.com/api/v2/public/get_funding_rate_value?instrument_name=${c}_USDC-PERPETUAL&start_timestamp=${b - 7 * 864e5}&end_timestamp=${b}`)).json(); f[c] = r.result; } const g = carrySign(f); o[d] = { 方向不一致: Object.keys(X).filter((c) => g[c] !== X[c][0]), 年化对比: Object.fromEntries(Object.keys(X).map((c) => [c, [+(f[c] / 7 * 36500).toFixed(1), X[c][1]]])) }; }
+fs.writeFileSync('data/ext-carrycheck.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o));
