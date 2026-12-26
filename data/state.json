@@ -4,8 +4,8 @@
   "srr:ENA",
   "lvl:BTC:above:48400",
   "lvl:ETH:above:1510",
-  "h1:INIT:2026-12-26T17:24",
-  "h1:ICNT:2026-12-26T17:24"
+  "lvl:BNB:above:467",
+  "h1:PIEVERSE:2026-12-26T18:19"
  ],
- "lastRun": "2026-12-26T17:24:26.756Z"
+ "lastRun": "2026-12-26T18:19:23.641Z"
 }
