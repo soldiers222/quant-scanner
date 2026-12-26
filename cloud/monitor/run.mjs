@@ -9,6 +9,7 @@ import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './
 import { Wick, sum as wkSum } from './wick.mjs';
 import { Trader } from './trade.mjs';
 import { Swing, stats, volMult } from './swing.mjs';
+import { crowd } from './crowd.mjs';
 import { readPrivate, tag } from '../private.mjs';
 import { BO, step, to4h, channel, view, atr } from './breakout.mjs';
 
@@ -26,7 +27,7 @@ const cfg = { ...DEFAULTS, ...((await readJson(path.join(ROOT, 'cloud/config.jso
 const priv = readPrivate(); cfg.priceAlerts = [...(cfg.priceAlerts || []), ...(priv.monitor?.priceAlerts || []).filter((x) => x?.inst && Array.isArray(x.levels)).map((x) => ({ ...x, priv: true }))];
 const WAKE_CAP = cfg.wakePerDay ?? 20;
 const st = await readJson(STATE, {});
-st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= []; st.bo ||= { pos: null, closed: [], since: null };
+st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= []; st.bo ||= { pos: null, closed: [], since: null }; st.bo2 ||= { pos: null, closed: [], since: null, skip: [] };
 const bo = { ...BO, ...(cfg.breakout || {}) };
 st.wk ||= { pos: {}, closed: [], since: null };
 { const keep = new Set(cfg.priceAlerts.flatMap((w) => w.levels.map((l) => { const k = `${w.name}:${l.dir}:${l.price}`; return w.priv ? tag(priv, k) : k; })));   // 删掉已不用的价位记录
@@ -48,9 +49,13 @@ if (sw) sw.vol = async (t) => {                      // 每天调仓时多取约
   const z = Math.floor(t / 86400) * 86400, need = 722 + 62 * 24, B = {}; await Promise.all(WC.map(async (c) => { let a = [], end = z * 1000 - 1; while (a.length < need) { const r = await fetch(`${BNR}/api/v3/klines?symbol=${c}USDT&interval=1h&limit=1000&endTime=${end}`, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); const k = await r.json(); if (!k.length) break; a = [...k, ...a]; end = k[0][0] - 1; } B[c] = a.map((k) => [k[0] / 1000, +k[1], +k[2], +k[3], +k[4], +k[5], +k[9]]).filter((k) => k[0] < z).slice(-need); }));
   const r = volMult(B, WC); if (!r) throw new Error('小时线不全'); return r;
 };
+let cwDay = 0, cwTry = 0, cwP = null; const cwGet = (t) => {     // 散户多空比:调仓前半小时先在后台下载好,免得8点耽误平仓
+  const d = Math.round(t / 86400); if (cwDay !== d || !cwP) { cwDay = d; const p = crowd(WC, d * 86400, env.MON_BV || undefined); cwP = p; p.catch(() => { if (cwP === p) cwP = null; }); } return cwP;
+};
+if (sw) sw.crowd = (t) => Promise.race([cwGet(Math.floor(t / 86400) * 86400), new Promise((_, bad) => setTimeout(() => bad(new Error('下载超时')), 45000))]);
 const pc = (x, k = 2) => `${x >= 0 ? '+' : ''}${x.toFixed(k)}%`;
 async function runSwing() {
-  if (!sw || swBusy) return; const t = now(); if (Object.values(st.sw.sig.pos).some((p) => t >= p.until)) { swBusy = true; try { for (const e of await sw.tick(t, funding)) { dirty = true; console.log('[4小时模拟]', JSON.stringify(e)); } } finally { swBusy = false; } }
+  if (!sw || swBusy) return; const t = now(); if (t % 86400 > 84600 && !cwP && Date.now() > cwTry) { cwTry = Date.now() + 300000; cwGet(t).catch((e) => console.log(`::warning::[散户多空比] 预下载 ${e.message}`)); } if (t % 86400 < 84600 && cwDay * 86400 < t - 1800) cwP = null; if (Object.values(st.sw.sig.pos).some((p) => t >= p.until)) { swBusy = true; try { for (const e of await sw.tick(t, funding)) { dirty = true; console.log('[4小时模拟]', JSON.stringify(e)); } } finally { swBusy = false; } }
   if (!sw.due(now())) { swWait = 0; return; } if (Date.now() < swNext) return; swWait ||= Date.now();
   if (!WC.every((c) => sw.fresh(c, now())) && Date.now() - swWait < 60000) return;      // 等11个币的报价到齐,最多等1分钟
   swBusy = true; swNext = Date.now() + 10000;
@@ -64,12 +69,15 @@ async function runSwing() {
   finally { swBusy = false; }
 }
 const shadow = (name, r, T, why) => { const x = sw.trend(T), base = st.sw.tr.days.slice(-(x.n || 1)).reduce((p, y) => p + y[1], 0); return [`—— ${name} ——`, why, ...(r ? [r.first ? '今天开始记账' : `昨天 ${pc(r.pct)},累计 ${x.n} 天 ${pc(x.total)},最大回撤 ${x.dd.toFixed(2)}%(同期原顺势 ${pc(base)})`, `持有:${Object.entries(T.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、') || '空仓'}`] : [])]; };
+const bo2Lines = () => { const S = st.bo2, q = (B) => { const c = B.closed.filter((x) => x.t >= Date.parse(S.since) / 1000); return `${c.length} 笔平仓,合计 ${c.reduce((p, x) => p + x.pnl, 0).toFixed(2)} USDC`; }; if (!S.since) return []; return ['—— 突破影子账:逆28天趋势不做 ——', `影子账 ${q(S)};同期主账 ${q(st.bo)}`, `影子账${S.pos ? `持有${S.pos.dir > 0 ? '多' : '空'}单,进场 ${S.pos.entry}` : '空仓'},累计跳过 ${S.skipN || 0} 次`]; };
 async function dailySwing(a) {                      // 每天北京8点调仓后发一封日报
   const t = now(), c = st.sw.sig.closed.filter((x) => x.tExit >= t - 86400), R = sw.rep(), T = sw.trend(), q = stats(st.sw.sig.closed.map((x) => x.pct)), pos = Object.entries(st.sw.tr.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、'), n = WC.length;
   try { await mail(`📊 【模拟】底层日报,无需操作${a.first ? ':今天开始记账' : `:顺势 ${pc(a.pct)},4小时信号 ${c.length} 笔 ${pc(c.reduce((x, y) => x + y.pct, 0) / n)}`}`, [`${bj(t)} 北京`,
     '—— 顺势(每币占本金1/11)——', ...(a.chg.length ? [`方向变化:${a.chg.join('、')}`] : ['方向没有变化']), `现在持有:${pos || '无'}(百分比是占该币额度的比例)`, `累计 ${T.n} 天 ${pc(T.total)},最大回撤 ${T.dd.toFixed(2)}%(回测:一年约 +18%~+21%,回撤约 23%)`,
     ...shadow('影子账1:顺势+稳定币过滤', a.b, st.sw.trf, a.sc ? `稳定币4周${a.sc.chg >= 0 ? '增加' : '减少'} ${Math.abs(a.sc.chg * 10).toFixed(0)} 亿美元,今天只允许做${a.sc.chg > 0 ? '多' : '空'}` : '稳定币数据取不到,保持原仓'),
     ...shadow('影子账2:顺势+目标波动', a.v, st.sw.trv, a.vk ? `最近60天年化波动 ${a.vk.vol}%,目标 15%,今天用 ${a.vk.k.toFixed(2)} 倍仓位` : '波动算不出来,保持原仓'),
+    ...shadow('影子账3:目标波动+散户偏多减半', a.w, st.sw.trc, a.cw ? `散户数据截至 ${bj(a.cw.asof).slice(5)},今天减半:${a.cw.half.join('、') || '无'}` : '散户或波动数据取不到,保持原仓'),
+    ...bo2Lines(),
     '—— 4小时信号(每笔占本金1/11)——', ...c.map((x) => `${bj(x.t).slice(5)} ${x.c} ${x.d > 0 ? '多' : '空'} ${x.entry} → ${x.exit} ${pc(x.pct)}`), `累计 ${R.n} 笔${R.n ? `,胜率 ${(R.win * 100).toFixed(0)}%,平均每笔 ${pc(R.avg, 3)},t ${R.t.toFixed(2)}` : ''}(回测平均每笔 +0.09%~+0.23%)`, ...(q.n >= 20 ? [`最差5%平均亏 ${q.es.toFixed(2)}%,半凯利 ${q.kelly.toFixed(2)} 倍`] : []),
     `转实盘门槛:4小时信号 ≥200 笔、平均为正、t>2;顺势模拟 ≥180 天、累计为正、回撤不超过 25%。现在 ${R.n}/200 笔、${T.n}/180 天`, '只记账,没有真实下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
@@ -205,6 +213,10 @@ async function loadCtx() {
   } catch (e) { console.log(`::warning::读取扫描器状态失败: ${e.message}`); if (!ctx.at || now() - ctx.at > 3 * 3600) ctx = {}; }
 }
 /* ---------- 每根5m收完 ---------- */
+async function chg28(end, px, d1) {                  // BTC 28天涨跌%:币安现货28天前那根小时线的收盘;取不到就用日线
+  try { const o = (end - 673 * 3600) * 1000, r = await fetch(`${BNR}/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1&startTime=${o}`, { signal: AbortSignal.timeout(5000) }); if (r.ok) { const k = (await r.json())[0]; if (k && k[0] === o) return (px / +k[4] - 1) * 100; } } catch {}
+  const k = d1.filter((x) => x[0] + 86400 <= end - 672 * 3600 + 43200).at(-1); return k && end - 672 * 3600 - k[0] < 3 * 86400 ? (px / k[4] - 1) * 100 : null;
+}
 async function onClose() {
   const gap = st.lastBar ? Math.min(2000, Math.ceil((now() - st.lastBar) / 300) + 15) : 30;   // 断线期间的K线逐根补算
   const [m5, h1, d1] = await Promise.all([candles('5', 300, Math.max(30, gap)), candles('60', 3600, 400), candles('1D', 86400, 30)]);
@@ -214,10 +226,12 @@ async function onClose() {
   if (last[0] <= (st.lastBar || 0)) return null;
   const fresh = m5.filter((k) => k[0] > (st.lastBar || last[0] - 1));
   for (const k of fresh) if ((k[0] + 300) % 14400 === 0 && !h4.some((x) => x[0] + 14400 === k[0] + 300)) throw new Error('4小时K线还没到齐,稍后重试');
-  st.bo.since ||= new Date((last[0] + 300) * 1000).toISOString();
+  st.bo.since ||= new Date((last[0] + 300) * 1000).toISOString(); st.bo2.since ||= st.bo2.pos ? null : new Date((last[0] + 300) * 1000).toISOString();
+  const c28 = {}; for (const k of fresh) { const end = k[0] + 300; if (end % 14400 === 0 && !st.bo2.pos) c28[end] = await chg28(end, k[4], d1); }
   for (const k of fresh) {
-    const evs = step(st.bo, k, h4.filter((x) => x[0] + 14400 <= k[0] + 300), bo); st.lastBar = k[0];
-    for (const e of evs) await emit({ type: 'paper', title: `【模拟】BTC ${e.dir > 0 ? '多' : '空'}单${e.what} ${e.what === '加仓' ? e.price : e.what === '离场' ? e.exit : e.entry}` }, false, paperLines(e, k[0] + 300));
+    const evs = step(st.bo, k, h4.filter((x) => x[0] + 14400 <= k[0] + 300), bo), e2 = step(st.bo2, k, h4.filter((x) => x[0] + 14400 <= k[0] + 300), bo, (d) => { const x = c28[k[0] + 300]; return x == null || x * d > 0; }); st.lastBar = k[0];
+    for (const e of e2) { dirty = true; if (e.what === '跳过') { st.bo2.skipN = (st.bo2.skipN || 0) + 1; st.bo2.skip.push({ ...e, c28: +c28[e.t].toFixed(2) }); if (st.bo2.skip.length > 200) st.bo2.skip.shift(); } console.log('[突破影子账]', JSON.stringify(e)); }
+    for (const e of evs) await emit({ type: 'paper', title: `【模拟】BTC ${e.dir > 0 ? '多' : '空'}单${e.what} ${e.what === '加仓' ? e.price : e.what === '离场' ? e.exit : e.entry}` }, false, [...paperLines(e, k[0] + 300), ...(e.what === '入场' && c28[k[0] + 300] != null && c28[k[0] + 300] * e.dir <= 0 ? [`注意:逆着28天趋势(28天 ${pc(c28[k[0] + 300], 1)}),影子账跳过这一笔`] : [])]);
   }
   if (age < 200) { const b = rangeBreak(m5, ind, cfg); if (b) await emit(b, false); }
   const ch = channel(h4, bo.n), done = st.bo.closed;
