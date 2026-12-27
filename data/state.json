@@ -1,9 +1,10 @@
 {
- "lastDigestSlot": "2026-12-26T12:00:00.000Z",
+ "lastDigestSlot": "2026-12-27T00:00:00.000Z",
  "activeAlertKeys": [
   "lvl:BTC:above:48400",
   "lvl:ETH:above:1510",
-  "h1:BTW:2026-12-26T23:56"
+  "lvl:BNB:above:467",
+  "h1:PROM:2026-12-27T05"
  ],
- "lastRun": "2026-12-26T23:56:33.837Z"
+ "lastRun": "2026-12-27T05:30:30.756Z"
 }
