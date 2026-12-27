@@ -1,12 +1,15 @@
 {
  "lastDigestSlot": "2026-12-27T12:00:00.000Z",
  "activeAlertKeys": [
+  "srr:ENA",
   "lvl:BTC:above:48400",
+  "lvl:BTC:above:50000",
   "lvl:ETH:above:1510",
-  "h1:CAP:2026-12-27T13:47",
-  "h1:MAGMA:2026-12-27T13:47",
-  "h1:INIT:2026-12-27T13:47",
-  "h1:ALGO:2026-12-27T13:47"
+  "lvl:ETH:above:1586",
+  "lvl:BNB:above:467",
+  "h1:SKYAI:2026-12-27T14:42",
+  "h1:MAGMA:2026-12-27T14:42",
+  "h1:COW:2026-12-27T14:42"
  ],
- "lastRun": "2026-12-27T13:47:40.343Z"
+ "lastRun": "2026-12-27T14:42:53.669Z"
 }
