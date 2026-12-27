@@ -3,12 +3,17 @@
  "activeAlertKeys": [
   "srr:ENA",
   "lvl:BTC:above:48400",
+  "lvl:BTC:above:50000",
   "lvl:ETH:above:1510",
   "lvl:ETH:above:1586",
   "lvl:BNB:above:467",
-  "h1:SKYAI:2026-12-27T17:28",
-  "h1:BTW:2026-12-27T17:28",
-  "h1:CARDS:2026-12-27T17:28"
+  "h1:RIVER:2026-12-27T18:24",
+  "h1:MON:2026-12-27T18:24",
+  "h1:SKYAI:2026-12-27T18:24",
+  "h1:PUMP:2026-12-27T18:24",
+  "h1:GRASS:2026-12-27T18:24",
+  "h1:CARDS:2026-12-27T18:24",
+  "h1:BTW:2026-12-27T18:24"
  ],
- "lastRun": "2026-12-27T17:28:38.883Z"
+ "lastRun": "2026-12-27T18:23:55.054Z"
 }
