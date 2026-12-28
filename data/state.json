@@ -1,13 +1,12 @@
 {
  "lastDigestSlot": "2026-12-28T12:00:00.000Z",
  "activeAlertKeys": [
-  "regime:弱势震荡",
-  "srr:ENA",
   "lvl:BTC:above:48400",
   "lvl:ETH:above:1510",
-  "h1:SKYAI:2026-12-28T13:45",
-  "h1:BAN:2026-12-28T13:45",
-  "h1:USELESS:2026-12-28T13:45"
+  "h1:MAGMA:2026-12-28T20",
+  "h1:ICNT:2026-12-28T20",
+  "h1:INIT:2026-12-28T20",
+  "h1:VVV:2026-12-28T20"
  ],
- "lastRun": "2026-12-28T13:45:36.758Z"
+ "lastRun": "2026-12-28T20:21:53.713Z"
 }
