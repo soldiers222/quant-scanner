@@ -632,11 +632,11 @@
   "fr": 0.00004870111895145,
   "dOi1": -0.8
  },
- "lastBar": 1798467900,
+ "lastBar": 1798468200,
  "status": {
-  "time": "2026-12-28T14:30:03.192Z",
+  "time": "2026-12-28T14:35:46.428Z",
   "bars": "官方",
-  "price": 48391.5,
+  "price": 48546,
   "regime": "弱势震荡",
   "breakUp": 50691,
   "breakDown": 43783.2,
@@ -1115,7 +1115,7 @@
   }
  },
  "connErr": null,
- "conn": "www.deribit.com 2026-12-28T12:00:11.245Z",
+ "conn": "www.deribit.com 2026-12-28T14:35:43.466Z",
  "calcErr": null,
  "drops": 4,
  "bo2": {
