@@ -617,24 +617,24 @@
   1797910135.249,
   1797910720.002
  ],
- "ctxAt": 1798455562.044,
+ "ctxAt": 1798458875.607,
  "ctx": {
-  "at": 1798455562.044,
+  "at": 1798458875.607,
   "stale": false,
   "regime": "Risk-Off",
   "gateClosed": true,
-  "fr": 0.0000204741211625,
-  "dOi1": 0.1
+  "fr": 0.0000261895408383,
+  "dOi1": 0
  },
- "lastBar": 1798455600,
+ "lastBar": 1798459200,
  "status": {
-  "time": "2026-12-28T11:05:03.157Z",
+  "time": "2026-12-28T12:05:03.218Z",
   "bars": "官方",
-  "price": 48308.2,
-  "regime": "弱势震荡",
+  "price": 48110.5,
+  "regime": "Risk-Off",
   "breakUp": 50691,
   "breakDown": 43783.2,
-  "atr4h": 759.8,
+  "atr4h": 686.8,
   "position": null,
   "wick": {
    "since": "2026-12-22T08:58:53.081Z",
@@ -795,12 +795,12 @@
     "xx": 0
    }
   },
-  "done": 1798455600,
+  "done": 1798459200,
   "trDay": 20815,
-  "hours": 124,
+  "hours": 125,
   "ready": "2026-12-23T08:17:36.403Z",
   "err": null,
-  "last": "2026-12-28T11:00:00.000Z",
+  "last": "2026-12-28T12:00:00.000Z",
   "trf": {
    "pos": {
     "ADA": {
@@ -1109,9 +1109,9 @@
   }
  },
  "connErr": null,
- "conn": "www.deribit.com 2026-12-28T09:15:04.576Z",
+ "conn": "www.deribit.com 2026-12-28T12:00:11.245Z",
  "calcErr": null,
- "drops": 3,
+ "drops": 4,
  "bo2": {
   "pos": null,
   "closed": [],
