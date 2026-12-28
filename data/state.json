@@ -1,9 +1,13 @@
 {
  "lastDigestSlot": "2026-12-28T00:00:00.000Z",
  "activeAlertKeys": [
+  "regime:Risk-Off",
   "lvl:ETH:above:1510",
-  "h1:SKYAI:2026-12-28T06:22",
-  "h1:EGLD:2026-12-28T06:22"
+  "h1:MAGMA:2026-12-28T07:17",
+  "h1:SKYAI:2026-12-28T07:17",
+  "h1:ICNT:2026-12-28T07:17",
+  "h1:PUMP:2026-12-28T07:17",
+  "h1:META:2026-12-28T07:17"
  ],
- "lastRun": "2026-12-28T06:22:45.422Z"
+ "lastRun": "2026-12-28T07:17:54.731Z"
 }
