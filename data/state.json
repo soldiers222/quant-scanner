@@ -3,10 +3,7 @@
  "activeAlertKeys": [
   "srr:ENA",
   "lvl:BTC:above:48400",
-  "lvl:ETH:above:1510",
-  "h1:MAGMA:2026-12-28T00:50",
-  "h1:ZRO:2026-12-28T00:50",
-  "h1:ICNT:2026-12-28T00:50"
+  "lvl:ETH:above:1510"
  ],
- "lastRun": "2026-12-28T00:50:37.006Z"
+ "lastRun": "2026-12-28T01:46:29.657Z"
 }
