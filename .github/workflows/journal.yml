@@ -1,0 +1,35 @@
+name: journal
+
+# 4小时信号的决策流水账:没做的也记录,事后对结果。只读公开行情,不下单,不碰盯盘程序和密钥。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cloud/journal/**', '.github/workflows/journal.yml']
+  schedule:
+    - cron: '23 1 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: journal
+
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node cloud/journal/journal.mjs
+      - name: 保存
+        run: |
+          git config user.name "quant-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/journal.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "journal: $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 5; done; exit 1
