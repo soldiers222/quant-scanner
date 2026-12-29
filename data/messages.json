@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-29T16:37:43.469Z",
+  "time": "2026-12-29T16:37:43.469Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:MAGMA +12.1% FIGHT +4.0% ZEC +3.2%",
+  "lines": [
+   "MAGMA 55分 +12.1% · $3.89 · 24h +405.3% ⚠EXTENDED · HCEP",
+   "FIGHT 55分 +4.0% · $0.0259 · 24h +31.0% ⚠MICRO · RPE-1 WEAK",
+   "ZEC 55分 +3.2% · $870.36 · 24h +10.6% · MOM+"
+  ],
+  "keys": [
+   "h1:MAGMA:2026-12-29T16:37",
+   "h1:FIGHT:2026-12-29T16:37",
+   "h1:ZEC:2026-12-29T16:37"
+  ]
+ },
+ {
   "id": "cloud:2026-12-29T15:42:28.797Z",
   "time": "2026-12-29T15:42:28.797Z",
   "src": "cloud",
@@ -1719,21 +1736,6 @@
   ],
   "keys": [
    "lvl:BTC:above:48400"
-  ]
- },
- {
-  "id": "cloud:2026-12-24T20:19:07.682Z",
-  "time": "2026-12-24T20:19:07.682Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:SKYAI -3.0% DGAI -3.0%",
-  "lines": [
-   "SKYAI 55分 -3.0% · $0.0776 · 24h -20.9% ⚠MICRO/POST-PUMP · MOM+ ATL-N CRASH",
-   "DGAI 55分 -3.0% · $0.6516 · 24h -11.0% ⚠MICRO · RPE-2 CRASH WEAK"
-  ],
-  "keys": [
-   "h1:SKYAI:2026-12-24T20:19",
-   "h1:DGAI:2026-12-24T20:19"
   ]
  }
 ]
