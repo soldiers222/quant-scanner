@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './engine.mjs';
 import { Wick, sum as wkSum } from './wick.mjs';
 import { Trader } from './trade.mjs';
-import { Swing, stats, volMult } from './swing.mjs';
+import { Swing, stats, volMult, guard, DD } from './swing.mjs';
 import { crowd } from './crowd.mjs';
 import * as tags from './tags.mjs';
 import { readPrivate, tag } from '../private.mjs';
@@ -71,23 +71,27 @@ async function runSwing() {
     const old = structuredClone(st.sw.tr.pos), ev = await sw.decide(now(), bars, funding); if (!ev) throw new Error('小时线还没更新'); lastH1 = bars;
     for (const e of ev) if (e.what === '进场') safe(() => tags.open(st.tags, '4小时', e.c, e.d, e.t, bars[e.c]));
     if (st.sw.err || !st.sw.ready) { st.sw.ready = new Date(now() * 1000).toISOString(); dirty = true; } st.sw.err = null; st.sw.last = new Date(h * 1000).toISOString(); for (const e of ev) { dirty = true; console.log('[底层模拟]', JSON.stringify(e)); }
-    const a = ev.find((e) => e.what === '调仓'); if (a) safe(() => { for (const c of WC) { const x = old[c], y = st.sw.tr.pos[c]; if (Math.sign(x?.s || 0) === Math.sign(y?.s || 0)) continue; const q = sw.q[c], px = y?.px ?? (q ? (q.bid + q.ask) / 2 : null), z = st.tags.findLast((v) => v.b === '顺势' && v.c === c && v.r === undefined); if (z) tags.close(st.tags, '顺势', c, px && z.e ? z.d * (px / z.e - 1) * 100 : null); if (y) tags.open(st.tags, '顺势', c, Math.sign(y.s), y.t, bars[c]).e = +y.px.toPrecision(7); } }); if (a) later(() => dailySwing(a));
+    const a = ev.find((e) => e.what === '调仓'); if (a) safe(() => { for (const c of WC) { const x = old[c], y = st.sw.tr.pos[c]; if (Math.sign(x?.s || 0) === Math.sign(y?.s || 0)) continue; const q = sw.q[c], px = y?.px ?? (q ? (q.bid + q.ask) / 2 : null), z = st.tags.findLast((v) => v.b === '顺势' && v.c === c && v.r === undefined); if (z) tags.close(st.tags, '顺势', c, px && z.e ? z.d * (px / z.e - 1) * 100 : null); if (y) tags.open(st.tags, '顺势', c, Math.sign(y.s), y.t, bars[c]).e = +y.px.toPrecision(7); } }); if (a) { try { if (a.v) a.g = guard(st.sw.trv, st.sw.trDay); } catch (e) { console.log(`::warning::[回撤线] ${e.message}`); } later(() => dailySwing(a)); if (a.g?.ev) later(() => ddMail(a.g)); }
   } catch (e) { console.log(`::warning::[底层] ${e.message}`); if (now() % 3600 > 600 && st.sw.err !== e.message) { st.sw.err = e.message; dirty = true; } }
   finally { swBusy = false; }
 }
 const shadow = (name, r, T, why) => { const x = sw.trend(T), base = st.sw.tr.days.slice(-(x.n || 1)).reduce((p, y) => p + y[1], 0); return [`—— ${name} ——`, why, ...(r ? [r.first ? '今天开始记账' : `昨天 ${pc(r.pct)},累计 ${x.n} 天 ${pc(x.total)},最大回撤 ${x.dd.toFixed(2)}%(同期原顺势 ${pc(base)})`, `持有:${Object.entries(T.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、') || '空仓'}`] : [])]; };
 const boLines = (S, name) => { const q = (B) => { const c = B.closed.filter((x) => x.t >= Date.parse(S.since) / 1000); return `${c.length} 笔平仓,合计 ${c.reduce((p, x) => p + x.pnl, 0).toFixed(2)} USDC`; }; if (!S.since) return []; return [`—— ${name} ——`, `影子账 ${q(S)};同期主账 ${q(st.bo)}`, `影子账${S.pos ? `持有${S.pos.dir > 0 ? '多' : '空'}单,进场 ${S.pos.entry}` : '空仓'},累计跳过 ${S.skipN || 0} 次`]; };
+const dday = (d) => bj(d * 86400).slice(5, 10), ddLine = (g) => (g ? [`回撤线:现在从高点回落 ${g.dd.toFixed(2)}%(${DD.warn}% 提醒,${DD.stop}% 停用复查)${g.halt ? `;⛔ ${dday(g.halt)} 已触发停用,复查前不能转实盘` : g.warn ? `;⚠️ ${dday(g.warn)} 已触发提醒` : ''}`] : []);
+async function ddMail(g) {                          // 只在第一次碰线时发
+  const stop = g.ev === 'halt'; await mail(stop ? `⛔ 【模拟】顺势+目标波动回撤 ${g.dd.toFixed(1)}%,已标记停用` : `⚠️ 【模拟】顺势+目标波动回撤 ${g.dd.toFixed(1)}%,到提醒线`, [`${bj(now())} 北京`, `最近180天从高点回落 ${g.dd.toFixed(2)}%。`, stop ? `历史模拟里只有约 1% 的情况会到 ${DD.stop}%,规则可能已经失效。` : `历史模拟里只有约 5% 的情况会到 ${DD.warn}%。`, stop ? '已标记停用:复查前不能转实盘。模拟账继续记录,方便复查。' : `到 ${DD.stop}% 会标记停用。`, '只记账,没有真实下单,不影响插针实盘。', stop ? '下一步:告诉 Claude 复查这本账。' : '现在不用操作。']);
+}
 async function dailySwing(a) {                      // 每天北京8点调仓后发一封日报
   const t = now(), c = st.sw.sig.closed.filter((x) => x.tExit >= t - 86400), R = sw.rep(), T = sw.trend(), q = stats(st.sw.sig.closed.map((x) => x.pct)), pos = Object.entries(st.sw.tr.pos).map(([k, p]) => `${k}${p.s > 0 ? '多' : '空'}${Math.abs(p.s * 100).toFixed(0)}%`).join('、'), n = WC.length;
   try { await mail(`📊 【模拟】底层日报,无需操作${a.first ? ':今天开始记账' : `:顺势 ${pc(a.pct)},4小时信号 ${c.length} 笔 ${pc(c.reduce((x, y) => x + y.pct, 0) / n)}`}`, [`${bj(t)} 北京`,
     '—— 顺势(每币占本金1/11)——', ...(a.chg.length ? [`方向变化:${a.chg.join('、')}`] : ['方向没有变化']), `现在持有:${pos || '无'}(百分比是占该币额度的比例)`, `累计 ${T.n} 天 ${pc(T.total)},最大回撤 ${T.dd.toFixed(2)}%(回测:一年约 +18%~+21%,回撤约 23%)`,
     ...shadow('影子账1:顺势+稳定币过滤', a.b, st.sw.trf, a.sc ? `稳定币4周${a.sc.chg >= 0 ? '增加' : '减少'} ${Math.abs(a.sc.chg * 10).toFixed(0)} 亿美元,今天只允许做${a.sc.chg > 0 ? '多' : '空'}` : '稳定币数据取不到,保持原仓'),
-    ...shadow('影子账2:顺势+目标波动', a.v, st.sw.trv, a.vk ? `最近60天年化波动 ${a.vk.vol}%,目标 15%,今天用 ${a.vk.k.toFixed(2)} 倍仓位` : '波动算不出来,保持原仓'),
+    ...shadow('影子账2:顺势+目标波动', a.v, st.sw.trv, a.vk ? `最近60天年化波动 ${a.vk.vol}%,目标 15%,今天用 ${a.vk.k.toFixed(2)} 倍仓位` : '波动算不出来,保持原仓'), ...ddLine(a.g),
     ...shadow('影子账3:目标波动+散户偏多减半', a.w, st.sw.trc, a.cw ? `散户数据截至 ${bj(a.cw.asof).slice(5)},今天减半:${a.cw.half.join('、') || '无'}` : '散户或波动数据取不到,保持原仓'),
     ...shadow('影子账4:目标波动+币间费率', a.y, st.sw.trk, a.cy ? `7天费率最低做多:${a.cy.up.join('、')};最高做空:${a.cy.dn.join('、')}` : '费率或波动数据取不到,保持原仓'),
     ...boLines(st.bo2, '突破影子账1:逆28天趋势不做'), ...boLines(st.bo3, '突破影子账2:1小时RSI不够强不做'), ...tags.lines(st.tags),
     '—— 4小时信号(每笔占本金1/11)——', ...c.map((x) => `${bj(x.t).slice(5)} ${x.c} ${x.d > 0 ? '多' : '空'} ${x.entry} → ${x.exit} ${pc(x.pct)}`), `累计 ${R.n} 笔${R.n ? `,胜率 ${(R.win * 100).toFixed(0)}%,平均每笔 ${pc(R.avg, 3)},t ${R.t.toFixed(2)}` : ''}(回测平均每笔 +0.09%~+0.23%)`, ...(q.n >= 20 ? [`最差5%平均亏 ${q.es.toFixed(2)}%,半凯利 ${q.kelly.toFixed(2)} 倍`] : []),
-    `转实盘门槛:4小时信号 ≥200 笔、平均为正、t>2;顺势模拟 ≥180 天、累计为正、回撤不超过 25%。现在 ${R.n}/200 笔、${T.n}/180 天`, '只记账,没有真实下单。']); }
+    `转实盘门槛:4小时信号 ≥200 笔、平均为正、t>2;顺势模拟 ≥180 天、累计为正、回撤不超过 25%(目标波动版不超过 ${DD.stop}%)。现在 ${R.n}/200 笔、${T.n}/180 天`, '只记账,没有真实下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
 }
 

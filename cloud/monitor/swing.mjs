@@ -36,6 +36,14 @@ export function volMult(bars, coins, win = 60, target = 0.15) {
 }
 // 币间费率:最近7天资金费率最低的几个做多、最高的几个做空(11个币时各3个)。口径与 cloud/ext/carry.py 一致
 export function carrySign(f) { const s = Object.entries(f).filter(([, x]) => Number.isFinite(x)).sort((a, b) => a[1] - b[1]), n = s.length; return Object.fromEntries(s.map(([c], k) => { const r = k / Math.max(n - 1, 1) - 0.5; return [c, r > 0.25 ? -1 : r < -0.25 ? 1 : 0]; })); }
+// 回撤线(只用于"顺势+目标波动"模拟账):最近180天从高点回落 ≥14% 提醒,≥18% 标记停用、等人工复查。只改标记,不改仓位和记账。
+// 两条线来自 cloud/ext/ten.py 的蒙特卡洛:正常情况下180天最大回撤 95%/99% 分位是 14.2%/17.8%
+export const DD = { warn: 14, stop: 18, win: 180 };
+export function guard(T, day, c = DD) {
+  let e = 0, pk = 0; for (const [, x] of T.days.slice(1).slice(-c.win)) { e += x; pk = Math.max(pk, e); } const dd = +(pk - e).toFixed(4), g = (T.g ||= { warn: null, halt: null }); g.dd = dd; let ev = null;
+  if (dd >= c.stop && !g.halt) { g.halt = day; g.warn ||= day; ev = 'halt'; } else if (dd >= c.warn && !g.warn) { g.warn = day; ev = 'warn'; } else if (dd < c.warn / 2 && !g.halt) g.warn = null;   // 回到7%以内才重新计,免得在线附近反复提醒;停用标记不会自动取消
+  return { dd, ev, warn: g.warn, halt: g.halt };
+}
 export function stats(p) {                            // p: 每笔净收益%(时间顺序)。期望值、t值、预期损失、半凯利
   const n = p.length; if (!n) return { n: 0 }; const m = p.reduce((a, x) => a + x, 0) / n, v = n > 1 ? p.reduce((a, x) => a + (x - m) ** 2, 0) / (n - 1) : 0, s = [...p].sort((a, b) => a - b), k = Math.max(1, Math.ceil(n * 0.05));
   return { n, win: p.filter((x) => x > 0).length / n, avg: m, t: v ? m / Math.sqrt(v / n) : 0, es: -s.slice(0, k).reduce((a, x) => a + x, 0) / k, kelly: v ? Math.max(0, 0.5 * (m / 100) / (v / 1e4)) : 0 };
