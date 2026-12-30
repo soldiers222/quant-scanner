@@ -69,6 +69,9 @@ for gm in (.9, .95, .98, 1.): L4[f'汤普森 每周按胜出概率分配 遗忘{
 def bdiff(x, y, B=2000, bl=20): x, y = x[a0:], y[a0:]; n = len(x); g = np.random.default_rng(2); i = ((g.integers(0, n, (B, n//bl + 1))[:, :, None] + np.arange(bl)) % n).reshape(B, -1)[:, :n]; sh = lambda q: q.mean(1)/q.std(1)*365**.5; q = sh(x[i]) - sh(y[i]); return [r_(v) for v in np.percentile(q, [5, 50, 95])]
 R4 = {k: {**two(z), **({} if k == '波动率平价' else {'对平价夏普差[5%,中位,95%]': bdiff(z, B0)})} for k, z in L4.items()}
 for gm in (.95, .98): q = [alloc('单选', gm, sd) for sd in range(40)]; sh = np.array([[per(z, ts(2022), P1)['夏普'], per(z, P1, END)['夏普']] for z in q]); R4[f'汤普森 每周只选一个 遗忘{gm}(40次)'] = {'22-24夏普 中位[最差,最好]': [r_(np.median(sh[:, 0])), r_(sh[:, 0].min()), r_(sh[:, 0].max())], '25-26': [r_(np.median(sh[:, 1])), r_(sh[:, 1].min()), r_(sh[:, 1].max())]}
+TVs = A['顺势+目标波动']; R4['波动率平价']['对只做顺势+目标波动 夏普差[5%,中位,95%]'] = bdiff(B0, TVs); D_, vol_ = D, vol
+for j, k in enumerate(nmA): q = [i for i in range(len(nmA)) if i != j]; D, vol = D_[:, q], vol_[:, q]; z = alloc('波动率平价'); R4[f'平价 去掉{k}'] = {**two(z), '对全部四个夏普差[5%,中位,95%]': bdiff(z, B0)}
+D, vol = D_, vol_
 out['④分配方法(每周调一次)'] = R4; save()
 # ---- ③ 特征
 OI = np.full((N, K), np.nan)
@@ -86,7 +89,6 @@ if not SYN:
         for j, R in p.map(one, [(j, d) for j in range(K) for d in days]):
             for i, x in R.items():
                 if 0 <= i < N and x > 0: OI[i, j] = x
-    OI = lag(OI, 0)
 else: OI = np.exp(np.cumsum(np.random.default_rng(4).normal(0, .01, (N, K)), 0))
 out['持仓量覆盖%'] = {C[j]: r_(np.isfinite(OI[t >= ts(2022), j]).mean()*100, 0) for j in range(K)}; lo = np.log(OI); bt = lambda x: np.repeat(x[:, :1], K, 1); mv = np.log(roll(g_['L']['v'], 24)) if 'v' in g_['L'] else lc*0
 E = [roll(fr, 24)*1.2e5, roll(fr, 168)*1.2e5] + [(lo - lag(lo, n))*10 for n in (4, 24, 168)] + [(lo - lag(lo, 24))*10*np.sign(lc - lag(lc, 24)), lo - mv - roll(lo - mv, 720)] + [bt(m1 - m168), bt(np.log(roll(pk, 4))/2 - m168), bt(m24 - m168), bt((lc - lag(lc, 1))/sg), m168 - bt(m168), m1 - bt(m1)]
