@@ -7,5 +7,5 @@ for nm, k in KEY.items():
     JJ = {}
     for s_ in ('SPY', 'QQQ'): t, p = q['run'](s_, *q['sig'](s_)[k]); JJ[s_] = [[int(x), float(y)] for x, y in zip(q['D'][s_][0][1:], q['port'](s_, p)[:-1]) if x >= q['day'](2021)]
     g = {'__name__': 'x', '__file__': os.path.join(H_, 'plan3.py'), 'JJ': JJ}; exec(body.replace("FN = '/tmp/plan3.json' if SYN else 'data/plan3.json'", "FN = '/tmp/plan3x.json'"), g); o = g['out']; assert 'ETF错误' not in o, o.get('ETF错误'); out[nm] = {'相关': o['④四个策略']['相关'], 'ETF单独': o['④四个策略']['单独']['美股ETF反弹'], '分配': {x: y for x, y in o['④分配方法(每周调一次)'].items() if '单选' not in x and '只选' not in x}}
-    if nm == 'A': D, dy = g['D'], g['day0']; out['顺序'] = g['nmA']; out['日收益'] = [[int(dy[i])] + [round(float(x), 6) for x in D[i]] for i in range(len(dy) - 150, len(dy))]; out['年化波动%'] = [round(float(D[-120:, j].std()*365**.5*100), 2) for j in range(4)]
+    if nm == 'B': D, dy = g['D'], g['day0']; out['顺序'] = g['nmA']; out['日收益'] = [[int(dy[i])] + [round(float(x), 6) for x in D[i]] for i in range(len(dy) - 150, len(dy))]; out['年化波动%'] = [round(float(D[-120:, j].std()*365**.5*100), 2) for j in range(4)]
 json.dump(out, open('/tmp/comboseed.json' if SYN else 'data/comboseed.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(json.dumps({k: v for k, v in out.items() if k != '日收益'}, ensure_ascii=False)); print(out['日收益'][-3:])
