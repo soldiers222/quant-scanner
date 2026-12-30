@@ -1,5 +1,24 @@
 [
  {
+  "id": "cloud:2026-12-30T15:36:49.660Z",
+  "time": "2026-12-30T15:36:49.660Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近56分钟异动 4 个:ACU +10.0% MAGMA +5.8% COW -4.5% 等",
+  "lines": [
+   "ACU 56分 +10.0% · $0.1166 · 24h +50.5% ⚠MICRO · MOM+",
+   "MAGMA 56分 +5.8% · $4.54 · 24h +58.3% ⚠EXTENDED · MOM+",
+   "COW 56分 -4.5% · $0.1218 · 24h +11.5% ⚠MICRO · RPE-1 MOM+ VEX ATL-N",
+   "ICNT 56分 -3.4% · $0.3154 · 24h -13.2% ⚠MICRO · CRASH WEAK"
+  ],
+  "keys": [
+   "h1:ACU:2026-12-30T15:36",
+   "h1:MAGMA:2026-12-30T15:36",
+   "h1:COW:2026-12-30T15:36",
+   "h1:ICNT:2026-12-30T15:36"
+  ]
+ },
+ {
   "id": "cloud:2026-12-30T14:41:19.335Z",
   "time": "2026-12-30T14:41:19.335Z",
   "src": "cloud",
@@ -1840,21 +1859,6 @@
   ],
   "keys": [
    "lvl:XRP:above:0.811"
-  ]
- },
- {
-  "id": "cloud:2026-12-25T17:29:32.461Z",
-  "time": "2026-12-25T17:29:32.461Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:SKYAI +4.7% META -4.3%",
-  "lines": [
-   "SKYAI 55分 +4.7% · $0.0813 · 24h -8.1% ⚠MICRO/POST-PUMP · MOM+ ATL-N",
-   "META 55分 -4.3% · $2.64 · 24h +7.9% ⚠MICRO · RPE-2 MOM+ VEX"
-  ],
-  "keys": [
-   "h1:SKYAI:2026-12-25T17:29",
-   "h1:META:2026-12-25T17:29"
   ]
  }
 ]
