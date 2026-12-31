@@ -1473,7 +1473,7 @@
   }
  },
  "connErr": null,
- "conn": "www.deribit.com 2026-12-31T03:01:02.125Z",
+ "conn": "www.deribit.com 2026-12-31T03:03:56.843Z",
  "calcErr": null,
  "drops": 5,
  "bo2": {
@@ -1674,5 +1674,11 @@
    "m1": 0.26,
    "m4": 0.17
   }
- ]
+ ],
+ "bo4": {
+  "pos": null,
+  "closed": [],
+  "since": null,
+  "skip": []
+ }
 }
