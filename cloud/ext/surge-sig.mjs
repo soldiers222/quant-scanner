@@ -1,0 +1,4 @@
+// 用正式模型重算最近16个整点各币4小时信号强度(1=门槛)。只读。
+import { compute } from '../monitor/swing.mjs'; import { readFile } from 'node:fs/promises';
+const m = JSON.parse(await readFile('data/swing-model.json', 'utf8')), B = {}; for (const c of m.coins) { const r = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${c}USDT&interval=1h&limit=1000`); B[c] = (await r.json()).filter((k) => k[6] < Date.now()).map((k) => [k[0] / 1000, +k[1], +k[2], +k[3], +k[4], +k[5], +k[9]]); }
+const n = B.BTC.length; for (let i = n - 16; i < n; i++) { const t = B.BTC[i][0], q = {}; for (const c of m.coins) { const k = B[c].findIndex((x) => x[0] === t); q[c] = B[c].slice(Math.max(0, k - 720), k + 1); } const r = compute(q, m); console.log('SIG', new Date((t + 3600 + 28800) * 1000).toISOString().slice(5, 16), m.coins.map((c) => `${c} ${r?.out[c] ? (r.out[c].P / m.th).toFixed(2) : '-'}`).join(' ')); }
