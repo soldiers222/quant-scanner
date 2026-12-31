@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './engine.mjs';
 import { Wick, sum as wkSum } from './wick.mjs';
 import { Trader } from './trade.mjs';
+import * as rvol from './rvol.mjs';
 import { Swing, stats, volMult, guard, DD } from './swing.mjs';
 import { crowd } from './crowd.mjs';
 import * as tags from './tags.mjs';
@@ -28,7 +29,7 @@ const cfg = { ...DEFAULTS, ...((await readJson(path.join(ROOT, 'cloud/config.jso
 const priv = readPrivate(); cfg.priceAlerts = [...(cfg.priceAlerts || []), ...(priv.monitor?.priceAlerts || []).filter((x) => x?.inst && Array.isArray(x.levels)).map((x) => ({ ...x, priv: true }))];
 const WAKE_CAP = cfg.wakePerDay ?? 20;
 const st = await readJson(STATE, {});
-st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= []; st.bo ||= { pos: null, closed: [], since: null }; st.bo2 ||= { pos: null, closed: [], since: null, skip: [] }; st.bo3 ||= { pos: null, closed: [], since: null, skip: [] }; st.tags ||= []; let lastH1 = {};
+st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= []; st.bo ||= { pos: null, closed: [], since: null }; st.bo2 ||= { pos: null, closed: [], since: null, skip: [] }; st.bo3 ||= { pos: null, closed: [], since: null, skip: [] }; st.bo4 ||= { pos: null, closed: [], since: null, skip: [] }; st.tags ||= []; let lastH1 = {};
 const safe = (f) => { try { return f(); } catch (e) { console.log(`::warning::[进场体检] ${e.message}`); return null; } };   // 只记录,出错也不能影响进出场
 const bo = { ...BO, ...(cfg.breakout || {}) };
 st.wk ||= { pos: {}, closed: [], since: null };
@@ -89,7 +90,7 @@ async function dailySwing(a) {                      // 每天北京8点调仓后
     ...shadow('影子账2:顺势+目标波动', a.v, st.sw.trv, a.vk ? `最近60天年化波动 ${a.vk.vol}%,目标 15%,今天用 ${a.vk.k.toFixed(2)} 倍仓位` : '波动算不出来,保持原仓'), ...ddLine(a.g),
     ...shadow('影子账3:目标波动+散户偏多减半', a.w, st.sw.trc, a.cw ? `散户数据截至 ${bj(a.cw.asof).slice(5)},今天减半:${a.cw.half.join('、') || '无'}` : '散户或波动数据取不到,保持原仓'),
     ...shadow('影子账4:目标波动+币间费率', a.y, st.sw.trk, a.cy ? `7天费率最低做多:${a.cy.up.join('、')};最高做空:${a.cy.dn.join('、')}` : '费率或波动数据取不到,保持原仓'),
-    ...boLines(st.bo2, '突破影子账1:逆28天趋势不做'), ...boLines(st.bo3, '突破影子账2:1小时RSI不够强不做'), ...tags.lines(st.tags),
+    ...boLines(st.bo2, '突破影子账1:逆28天趋势不做'), ...boLines(st.bo3, '突破影子账2:1小时RSI不够强不做'), ...boLines(st.bo4, `突破影子账3:成交不到平时${rvol.MIN4H}倍不做`), ...tags.lines(st.tags),
     '—— 4小时信号(每笔占本金1/11)——', ...c.map((x) => `${bj(x.t).slice(5)} ${x.c} ${x.d > 0 ? '多' : '空'} ${x.entry} → ${x.exit} ${pc(x.pct)}`), `累计 ${R.n} 笔${R.n ? `,胜率 ${(R.win * 100).toFixed(0)}%,平均每笔 ${pc(R.avg, 3)},t ${R.t.toFixed(2)}` : ''}(回测平均每笔 +0.09%~+0.23%)`, ...(q.n >= 20 ? [`最差5%平均亏 ${q.es.toFixed(2)}%,半凯利 ${q.kelly.toFixed(2)} 倍`] : []),
     `转实盘门槛:4小时信号 ≥200 笔、平均为正、t>2;顺势模拟 ≥180 天、累计为正、回撤不超过 25%(目标波动版不超过 ${DD.stop}%)。现在 ${R.n}/200 笔、${T.n}/180 天`, '只记账,没有真实下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
@@ -181,12 +182,14 @@ async function wake(payload) {
     return r.ok ? '已唤起' : `失败 HTTP ${r.status}`;
   } catch (e) { return `失败 ${e.name}`; }
 }
+const volLine = async (sec, name) => { try { return sec ? rvol.line(await rvol.recent(BNR, now(), sec), name) : []; } catch (e) { console.log(`::warning::[成交倍数] ${e.message}`); return []; } };
 async function emit(ev, doWake, extra = []) {
   const t = now(); if (ev.key && !allow(st.sent, ev, t, cfg)) return false;
   if (SMOKE) return false;
   const how = doWake ? await wake({ source: 'btc-monitor', time: new Date(t * 1000).toISOString(), price, ...ev }) : '仅邮件';
   st.events = [{ t: Math.round(t), title: ev.pub || ev.title, price, how }, ...st.events].slice(0, 200); dirty = true;
   console.log(`[${bj(t)}] ${ev.pub || ev.title} | ${price} | ${how}`);
+  if (typeof extra === 'function') extra = await extra();       // 去重之后才取数,免得每5秒重复请求
   try { await mail(`${ev.type === 'paper' ? '🧪' : ev.type === 'health' ? '⚠️' : '🔔'} ${ev.title}`, [`${bj(t)} 北京,现价 ${price}`, ...extra, `Claude:${how}`, ev.type === 'paper' ? '模拟记账,没有真实下单。' : '本邮件由 GitHub 自动发出,仅为提醒,未下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
   return true;
@@ -238,17 +241,18 @@ async function onClose() {
   if (last[0] <= (st.lastBar || 0)) return null;
   const fresh = m5.filter((k) => k[0] > (st.lastBar || last[0] - 1));
   for (const k of fresh) if ((k[0] + 300) % 14400 === 0 && !h4.some((x) => x[0] + 14400 === k[0] + 300)) throw new Error('4小时K线还没到齐,稍后重试');
-  st.bo.since ||= new Date((last[0] + 300) * 1000).toISOString(); for (const B of [st.bo2, st.bo3]) B.since ||= new Date((last[0] + 300) * 1000).toISOString();
+  st.bo.since ||= new Date((last[0] + 300) * 1000).toISOString(); for (const B of [st.bo2, st.bo3, st.bo4]) B.since ||= new Date((last[0] + 300) * 1000).toISOString();
   const c28 = {}; for (const k of fresh) { const end = k[0] + 300; if (end % 14400 === 0 && !st.bo2.pos) c28[end] = await chg28(end, k[4], d1); }
+  const rv4 = {}; for (const k of fresh) { const end = k[0] + 300; if (end % 14400 === 0 && (!st.bo.pos || !st.bo4.pos)) rv4[end] = await rvol.bar4h(BNR, end); }
   for (const k of fresh) {
     const end = k[0] + 300, H4 = h4.filter((x) => x[0] + 14400 <= end), H1 = end % 14400 === 0 ? h1.filter((x) => x[0] + 3600 <= end) : null, r1 = H1 ? tags.rsi(H1) : null;
     // 影子账只在主账进场的那一刻决定跟不跟(和历史检验同口径),跳过后不会在后面的K线补进
     const evs = step(st.bo, k, H4, bo), book = (B, name, gate, info) => safe(() => { if (!B.pos && !evs.some((e) => e.what === '入场')) return; for (const e of step(B, k, H4, bo, gate)) { dirty = true; if (e.what === '跳过') { B.skipN = (B.skipN || 0) + 1; B.skip.push({ ...e, ...info() }); if (B.skip.length > 200) B.skip.shift(); } console.log(`[${name}]`, JSON.stringify(e)); } });
-    book(st.bo2, '突破影子账1', (d) => c28[end] == null || c28[end] * d > 0, () => ({ c28: +c28[end].toFixed(2) })); book(st.bo3, '突破影子账2', (d) => r1 == null || (r1 - 50) * d >= 20, () => ({ rsi1h: +r1.toFixed(1) })); st.lastBar = k[0];
+    book(st.bo2, '突破影子账1', (d) => c28[end] == null || c28[end] * d > 0, () => ({ c28: +c28[end].toFixed(2) })); book(st.bo3, '突破影子账2', (d) => r1 == null || (r1 - 50) * d >= 20, () => ({ rsi1h: +r1.toFixed(1) })); book(st.bo4, '突破影子账3', () => rv4[end] == null || rv4[end] >= rvol.MIN4H, () => ({ rv: +rv4[end].toFixed(2) })); st.lastBar = k[0];
     const tag = {}; for (const e of evs) { if (e.what === '入场') tag.x = safe(() => tags.open(st.tags, '突破', 'BTC', e.dir, end, H1)); if (e.what === '离场') safe(() => tags.close(st.tags, '突破', 'BTC', e.R)); }
-    for (const e of evs) await emit({ type: 'paper', title: `【模拟】BTC ${e.dir > 0 ? '多' : '空'}单${e.what} ${e.what === '加仓' ? e.price : e.what === '离场' ? e.exit : e.entry}` }, false, [...paperLines(e, k[0] + 300), ...(e.what === '入场' && c28[k[0] + 300] != null && c28[k[0] + 300] * e.dir <= 0 ? [`注意:逆着28天趋势(28天 ${pc(c28[k[0] + 300], 1)}),影子账1跳过这一笔`] : []), ...(e.what === '入场' && r1 != null && (r1 - 50) * e.dir < 20 ? [`注意:1小时RSI ${r1.toFixed(0)} 不够强,影子账2跳过这一笔`] : []), ...(e.what === '入场' && tags.text(tag.x) ? [tags.text(tag.x)] : [])]);
+    for (const e of evs) await emit({ type: 'paper', title: `【模拟】BTC ${e.dir > 0 ? '多' : '空'}单${e.what} ${e.what === '加仓' ? e.price : e.what === '离场' ? e.exit : e.entry}` }, false, [...paperLines(e, k[0] + 300), ...(e.what === '入场' && c28[k[0] + 300] != null && c28[k[0] + 300] * e.dir <= 0 ? [`注意:逆着28天趋势(28天 ${pc(c28[k[0] + 300], 1)}),影子账1跳过这一笔`] : []), ...(e.what === '入场' && r1 != null && (r1 - 50) * e.dir < 20 ? [`注意:1小时RSI ${r1.toFixed(0)} 不够强,影子账2跳过这一笔`] : []), ...(e.what === '入场' && rv4[k[0] + 300] != null ? [`突破那根4小时成交是平时同一时段的 ${rv4[k[0] + 300].toFixed(1)} 倍${rv4[k[0] + 300] < rvol.MIN4H ? ',偏少,影子账3跳过这一笔' : ''}`] : []), ...(e.what === '入场' && tags.text(tag.x) ? [tags.text(tag.x)] : [])]);
   }
-  if (age < 200) { const b = rangeBreak(m5, ind, cfg); if (b) await emit(b, false); }
+  if (age < 200) { const b = rangeBreak(m5, ind, cfg); if (b) await emit(b, false, () => volLine(300, '5分钟')); }
   const ch = channel(h4, bo.n), done = st.bo.closed;
   st.status = { time: new Date(now() * 1000).toISOString(), bars: barSrc, price: last[4], regime: ctx.regime ?? null, breakUp: ch.hi, breakDown: ch.lo, atr4h: +atr(h4).toFixed(1), position: st.bo.pos ? view(st.bo.pos, bo) : null, wick: { since: st.wk.since, open: Object.keys(st.wk.pos), d6: wkSum(st.wk, 0.06), d5: wkSum(st.wk, 0.05), feed: WC.filter((c) => wick.q[c] && now() - wick.q[c].t < 120).length }, paper: { since: st.bo.since, trades: done.length, wins: done.filter((x) => x.pnl > 0).length, total: +done.reduce((a, x) => a + x.pnl, 0).toFixed(3) } };
   console.log(`[${bj(now())}] ${last[4]} 突破位 ${ch.hi} / ${ch.lo} ${st.bo.pos ? '模拟持仓 ' + JSON.stringify(view(st.bo.pos, bo)) : '空仓'}`);
@@ -323,7 +327,7 @@ while (!stop && Date.now() < end) {
     const args = [{ type: 'paper', title: `【模拟】深针 ${[ins.length ? `进场 ${ins.map((x) => x.coin).join('、')}` : '', outs.length ? `离场 ${outs.map((x) => `${x.coin}${x.pct > 0 ? '+' : ''}${x.pct}%`).join('、')}` : ''].filter(Boolean).join(';')}` }, false,
       [...ins.map((x) => `${x.coin} 5分钟跌 ${x.drop}%,买入 ${x.entry},止盈 ${x.tp},止损 ${x.sl},最多4小时`), ...outs.map((x) => `${x.coin} ${x.how}:${x.entry} → ${x.exit},${x.pct > 0 ? '+' : ''}${x.pct}%(已扣手续费)`), `模拟累计:${s6.n} 笔,赢 ${s6.win},平均每笔 ${s6.avg ?? '-'}%`]]; later(() => emit(...args));
   }
-  while (queue.length) { const e = queue.shift(); later(() => (e.type === 'level' ? emit(e, false, e.note ? [e.note] : []) : emit(e, e.win !== '4小时', [`最近${e.win}变化 ${e.pct}%`]))); }
+  while (queue.length) { const e = queue.shift(); later(() => (e.type === 'level' ? emit(e, false, e.note ? [e.note] : []) : emit(e, e.win !== '4小时', async () => [`最近${e.win}变化 ${e.pct}%`, ...(await volLine({ '5分钟': 300, '1小时': 3600, '4小时': 14400 }[e.win], e.win))]))); }
   if (now() >= nextBar && !closing) {                 // 放在后台算,出错或变慢都不耽误插针下单
     closing = true; nextBar = Infinity;
     onClose().then(() => { nextBar = (Math.floor(now() / 300) + 1) * 300 + 3; if (fails >= 30) { const n = fails; later(() => emit({ type: 'health', title: '盯盘计算已恢复,无需操作' }, false, [`中断约 ${Math.round(n / 6)} 分钟`])); } fails = 0; if (st.calcErr || !calcOk) dirty = true; calcOk = true; st.calcErr = null; })
