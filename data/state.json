@@ -1,17 +1,15 @@
 {
- "lastDigestSlot": "2026-12-31T00:00:00.000Z",
+ "lastDigestSlot": "2026-12-31T12:00:00.000Z",
  "activeAlertKeys": [
   "lvl:BTC:above:48400",
   "lvl:BTC:above:50000",
   "lvl:ETH:above:1510",
   "lvl:ETH:above:1586",
   "lvl:BNB:above:467",
-  "h1:MAGMA:2026-12-31T11:53",
-  "h1:MINA:2026-12-31T11:53",
-  "h1:ZAMA:2026-12-31T11:53",
-  "h1:STRK:2026-12-31T11:53",
-  "h1:COW:2026-12-31T11:53",
-  "h1:ACU:2026-12-31T11:53"
+  "h1:USELESS:2026-12-31T12:48",
+  "h1:PUMP:2026-12-31T12:48",
+  "h1:COW:2026-12-31T12:48",
+  "h1:BTW:2026-12-31T12:48"
  ],
- "lastRun": "2026-12-31T11:53:02.114Z"
+ "lastRun": "2026-12-31T12:48:16.438Z"
 }
