@@ -3,10 +3,7 @@
  "activeAlertKeys": [
   "lvl:BTC:above:48400",
   "lvl:ETH:above:1510",
-  "lvl:ETH:above:1586",
-  "h1:MAGMA:2026-12-31T20:10",
-  "h1:RITUAL:2026-12-31T20:10",
-  "h1:RIVER:2026-12-31T20:10"
+  "lvl:ETH:above:1586"
  ],
- "lastRun": "2026-12-31T20:09:59.144Z"
+ "lastRun": "2026-12-31T21:05:12.298Z"
 }
