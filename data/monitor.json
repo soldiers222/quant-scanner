@@ -1038,11 +1038,8 @@
   "since": "2026-12-22T08:58:53.081Z"
  },
  "trade": {
-  "ready": true,
-  "live": true,
-  "checked": true,
-  "tested": "1",
-  "testOk": true
+  "ready": false,
+  "error": "public/auth 无响应"
  },
  "privMark": "p:fd852b49c030",
  "sw": {
@@ -1549,7 +1546,7 @@
   }
  },
  "connErr": null,
- "conn": "www.deribit.com 2026-12-31T13:44:49.264Z",
+ "conn": "www.deribit.com 2026-12-31T19:05:19.845Z",
  "calcErr": null,
  "drops": 7,
  "bo2": {
