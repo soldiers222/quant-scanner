@@ -1,5 +1,30 @@
 [
  {
+  "id": "cloud:2026-12-31T14:38:53.268Z",
+  "time": "2026-12-31T14:38:53.268Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 7 个:MAGMA +8.6% BTW -6.4% COW +4.9% 等",
+  "lines": [
+   "MAGMA 55分 +8.6% · $5.05 · 24h +15.1% ⚠EXTENDED · RPE-2 MOM+",
+   "BTW 55分 -6.4% · $0.2459 · 24h -43.5% · ATL-N CRASH WEAK",
+   "COW 55分 +4.9% · $0.1435 · 24h +12.4% ⚠MICRO · MOM+ VEX ATL-N",
+   "WLD 55分 -4.0% · $0.2403 · 24h -5.6% · ATL-N WEAK",
+   "FLUID 55分 +3.9% · $1.34 · 24h +20.8% ⚠MICRO · ATL-N HCEP",
+   "ACU 55分 +3.7% · $0.1141 · 24h +6.4% ⚠MICRO · MOM+ VEX",
+   "BAN 55分 -3.4% · $0.0972 · 24h -3.2% ⚠MICRO/POST-PUMP/EXTENDED · MOM+"
+  ],
+  "keys": [
+   "h1:MAGMA:2026-12-31T14:38",
+   "h1:BTW:2026-12-31T14:38",
+   "h1:COW:2026-12-31T14:38",
+   "h1:WLD:2026-12-31T14:38",
+   "h1:FLUID:2026-12-31T14:38",
+   "h1:ACU:2026-12-31T14:38",
+   "h1:BAN:2026-12-31T14:38"
+  ]
+ },
+ {
   "id": "cloud:2026-12-31T13:43:37.496Z",
   "time": "2026-12-31T13:43:37.496Z",
   "src": "cloud",
@@ -2001,21 +2026,6 @@
    "srr:ENA",
    "lvl:ETH:above:1586",
    "h1:INIT:2026-12-27T08:16"
-  ]
- },
- {
-  "id": "cloud:2026-12-27T07:21:07.851Z",
-  "time": "2026-12-27T07:21:07.851Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:MAGMA +4.9% BTW +3.0%",
-  "lines": [
-   "MAGMA 55分 +4.9% · $0.3740 · 24h +73.3% ⚠MICRO/EXTENDED · HCEP",
-   "BTW 55分 +3.0% · $0.7342 · 24h -15.8% · CRASH WEAK"
-  ],
-  "keys": [
-   "h1:MAGMA:2026-12-27T07:21",
-   "h1:BTW:2026-12-27T07:21"
   ]
  }
 ]
