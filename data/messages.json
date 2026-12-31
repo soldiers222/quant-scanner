@@ -1,5 +1,22 @@
 [
  {
+  "id": "cloud:2026-12-31T17:24:31.707Z",
+  "time": "2026-12-31T17:24:31.707Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 3 个:MAGMA -4.7% ICNT -3.6% USELESS -3.2%",
+  "lines": [
+   "MAGMA 55分 -4.7% · $2.61 · 24h -63.2% ⚠POST-PUMP/EXTENDED · MOM+ CRASH",
+   "ICNT 55分 -3.6% · $0.2813 · 24h -9.6% ⚠MICRO · WEAK",
+   "USELESS 55分 -3.2% · $0.1016 · 24h -7.8% ⚠MICRO · RPE-2 WEAK"
+  ],
+  "keys": [
+   "h1:MAGMA:2026-12-31T17:24",
+   "h1:ICNT:2026-12-31T17:24",
+   "h1:USELESS:2026-12-31T17:24"
+  ]
+ },
+ {
   "id": "cloud:2026-12-31T16:29:19.282Z",
   "time": "2026-12-31T16:29:19.282Z",
   "src": "cloud",
@@ -2052,19 +2069,6 @@
    "lvl:BTC:above:50000",
    "h1:SKYAI:2026-12-27T11:57",
    "h1:PROM:2026-12-27T11:57"
-  ]
- },
- {
-  "id": "cloud:2026-12-27T10:06:55.637Z",
-  "time": "2026-12-27T10:06:55.637Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 1 个:MAGMA +10.9%",
-  "lines": [
-   "MAGMA 55分 +10.9% · $0.4264 · 24h +101.9% ⚠MICRO/EXTENDED · HCEP"
-  ],
-  "keys": [
-   "h1:MAGMA:2026-12-27T10:06"
   ]
  }
 ]
