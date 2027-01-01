@@ -1,5 +1,20 @@
 [
  {
+  "id": "cloud:2027-01-01T03:31:53.024Z",
+  "time": "2027-01-01T03:31:53.024Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "离开 Risk-Off → 弱势震荡 等2条",
+  "lines": [
+   "离开 Risk-Off → 弱势震荡",
+   "BAN 55分 +13.7% · $0.0993 · 24h -0.1% ⚠MICRO/EXTENDED · MOM+"
+  ],
+  "keys": [
+   "regime:弱势震荡",
+   "h1:BAN:2027-01-01T03:31"
+  ]
+ },
+ {
   "id": "cloud:2027-01-01T02:36:34.996Z",
   "time": "2027-01-01T02:36:34.996Z",
   "src": "cloud",
@@ -2054,21 +2069,6 @@
   "keys": [
    "lvl:ETH:above:1586",
    "h1:ICNT:2026-12-27T23:00"
-  ]
- },
- {
-  "id": "cloud:2026-12-27T21:09:41.202Z",
-  "time": "2026-12-27T21:09:41.202Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:INIT -4.1% FF -3.1%",
-  "lines": [
-   "INIT 55分 -4.1% · $0.2453 · 24h -5.2% ⚠MICRO · RPE-2 WEAK",
-   "FF 1h -3.1% · $0.0368 · 24h -8.5% ⚠MICRO · RPE-2 ATL-N WEAK"
-  ],
-  "keys": [
-   "h1:INIT:2026-12-27T21:09",
-   "h1:FF:2026-12-27T21:09"
   ]
  }
 ]
