@@ -1,5 +1,24 @@
 [
  {
+  "id": "cloud:2027-01-01T13:19:56.466Z",
+  "time": "2027-01-01T13:19:56.466Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 4 个:RED +8.8% FLUID +8.0% MAGMA +3.6% 等",
+  "lines": [
+   "RED 55分 +8.8% · $0.1082 · 24h +6.7% ⚠MICRO · RPE-2 MOM+ VEX",
+   "FLUID 55分 +8.0% · $1.48 · 24h +13.9% ⚠MICRO · MOM+ VEX ATL-N",
+   "MAGMA 55分 +3.6% · $3.15 · 24h -29.6% ⚠POST-PUMP/EXTENDED · MOM+ CRASH",
+   "USELESS 55分 +3.4% · $0.1035 · 24h -11.9% ⚠MICRO · RPE-2 CRASH WEAK"
+  ],
+  "keys": [
+   "h1:RED:2027-01-01T13:19",
+   "h1:FLUID:2027-01-01T13:19",
+   "h1:MAGMA:2027-01-01T13:19",
+   "h1:USELESS:2027-01-01T13:19"
+  ]
+ },
+ {
   "id": "cloud:2027-01-01T12:24:45.712Z",
   "time": "2027-01-01T12:24:45.712Z",
   "src": "cloud",
@@ -2061,29 +2080,6 @@
   ],
   "keys": [
    "h1:RUNE:2026-12-28T08:13"
-  ]
- },
- {
-  "id": "cloud:2026-12-28T07:17:59.443Z",
-  "time": "2026-12-28T07:17:59.443Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "进入 Risk-Off(此前:弱势震荡) 等6条",
-  "lines": [
-   "进入 Risk-Off(此前:弱势震荡)",
-   "MAGMA 55分 +20.5% · $0.5801 · 24h +53.9% ⚠MICRO/EXTENDED · HCEP",
-   "SKYAI 55分 -9.7% · $0.0816 · 24h -28.9% ⚠MICRO · ATL-N CRASH WEAK",
-   "ICNT 55分 +8.1% · $0.2388 · 24h +6.1% ⚠MICRO · RPE-3 VEX WEAK",
-   "PUMP 55分 -3.9% · $0.003034 · 24h -2.7%",
-   "META 55分 -3.1% · $2.54 · 24h +9.0% ⚠MICRO · RPE-2 VEX"
-  ],
-  "keys": [
-   "regime:Risk-Off",
-   "h1:MAGMA:2026-12-28T07:17",
-   "h1:SKYAI:2026-12-28T07:17",
-   "h1:ICNT:2026-12-28T07:17",
-   "h1:PUMP:2026-12-28T07:17",
-   "h1:META:2026-12-28T07:17"
   ]
  }
 ]
