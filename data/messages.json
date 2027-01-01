@@ -1,5 +1,28 @@
 [
  {
+  "id": "cloud:2027-01-01T11:29:33.065Z",
+  "time": "2027-01-01T11:29:33.065Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 6 个:BAN +3.8% MAGMA -3.8% META -3.7% 等",
+  "lines": [
+   "BAN 55分 +3.8% · $0.1126 · 24h +18.0% ⚠MICRO/EXTENDED · MOM+",
+   "MAGMA 55分 -3.8% · $3.03 · 24h -14.8% ⚠POST-PUMP/EXTENDED · MOM+ CRASH",
+   "META 55分 -3.7% · $2.59 · 24h +14.7% ⚠MICRO · HCEP",
+   "UB 55分 -3.6% · $0.0863 · 24h +8.3% ⚠MICRO · HCEP",
+   "FARTCOIN 55分 +3.2% · $0.0664 · 24h +4.5% ⚠MICRO · VEX ATL-N TRRP?",
+   "COW 55分 -3.1% · $0.1364 · 24h -0.9% ⚠MICRO · MOM+ ATL-N"
+  ],
+  "keys": [
+   "h1:BAN:2027-01-01T11:29",
+   "h1:MAGMA:2027-01-01T11:29",
+   "h1:META:2027-01-01T11:29",
+   "h1:UB:2027-01-01T11:29",
+   "h1:FARTCOIN:2027-01-01T11:29",
+   "h1:COW:2027-01-01T11:29"
+  ]
+ },
+ {
   "id": "cloud:2027-01-01T10:34:42.664Z",
   "time": "2027-01-01T10:34:42.664Z",
   "src": "cloud",
@@ -2065,21 +2088,6 @@
   "keys": [
    "h1:SKYAI:2026-12-28T06:22",
    "h1:EGLD:2026-12-28T06:22"
-  ]
- },
- {
-  "id": "cloud:2026-12-28T05:27:53.184Z",
-  "time": "2026-12-28T05:27:53.184Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近56分钟异动 2 个:SKYAI -7.8% META +5.2%",
-  "lines": [
-   "SKYAI 56分 -7.8% · $0.0788 · 24h -29.2% ⚠MICRO · ATL-N CRASH WEAK",
-   "META 56分 +5.2% · $2.65 · 24h +13.9% ⚠MICRO · RPE-2 VEX"
-  ],
-  "keys": [
-   "h1:SKYAI:2026-12-28T05:27",
-   "h1:META:2026-12-28T05:27"
   ]
  }
 ]
