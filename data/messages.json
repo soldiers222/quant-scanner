@@ -1,5 +1,24 @@
 [
  {
+  "id": "cloud:2027-01-01T02:36:34.996Z",
+  "time": "2027-01-01T02:36:34.996Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "近55分钟异动 4 个:RIVER -4.1% MAGMA -3.9% RITUAL +3.9% 等",
+  "lines": [
+   "RIVER 55分 -4.1% · $1.17 · 24h -27.2% ⚠MICRO · ATL-N CRASH",
+   "MAGMA 55分 -3.9% · $2.45 · 24h -44.3% ⚠POST-PUMP/EXTENDED · MOM+ CRASH",
+   "RITUAL 55分 +3.9% · $0.0308 · 24h +18.4% ⚠MICRO · RPE-1 ATL-N",
+   "META 1h +3.5% · $2.46 · 24h +8.5% ⚠MICRO · RPE-1 VEX WEAK"
+  ],
+  "keys": [
+   "h1:RIVER:2027-01-01T02:36",
+   "h1:MAGMA:2027-01-01T02:36",
+   "h1:RITUAL:2027-01-01T02:36",
+   "h1:META:2027-01-01T02:36"
+  ]
+ },
+ {
   "id": "cloud:2027-01-01T01:41:35.622Z",
   "time": "2027-01-01T01:41:35.622Z",
   "src": "cloud",
@@ -2050,19 +2069,6 @@
   "keys": [
    "h1:INIT:2026-12-27T21:09",
    "h1:FF:2026-12-27T21:09"
-  ]
- },
- {
-  "id": "cloud:2026-12-27T19:19:10.676Z",
-  "time": "2026-12-27T19:19:10.676Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 1 个:SKYAI +3.3%",
-  "lines": [
-   "SKYAI 55分 +3.3% · $0.1031 · 24h -9.5% ⚠MICRO · RPE-2"
-  ],
-  "keys": [
-   "h1:SKYAI:2026-12-27T19:19"
   ]
  }
 ]
