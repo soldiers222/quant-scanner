@@ -1,5 +1,24 @@
 [
  {
+  "id": "cloud:2027-01-01T07:18:29.479Z",
+  "time": "2027-01-01T07:18:29.479Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "离开 Risk-Off → 弱势震荡 等4条",
+  "lines": [
+   "离开 Risk-Off → 弱势震荡",
+   "ACU 60分 +12.2% · $0.1263 · 24h +26.5% ⚠MICRO · MOM+",
+   "BAN 60分 +9.6% · $0.0979 · 24h +3.9% ⚠MICRO/EXTENDED · MOM+ VEX",
+   "MAGMA 60分 +4.3% · $2.88 · 24h -41.2% ⚠POST-PUMP/EXTENDED · MOM+ CRASH"
+  ],
+  "keys": [
+   "regime:弱势震荡",
+   "h1:ACU:2027-01-01T07:18",
+   "h1:BAN:2027-01-01T07:18",
+   "h1:MAGMA:2027-01-01T07:18"
+  ]
+ },
+ {
   "id": "cloud:2027-01-01T06:18:13.192Z",
   "time": "2027-01-01T06:18:13.192Z",
   "src": "cloud",
@@ -2059,23 +2078,6 @@
   "keys": [
    "h1:META:2026-12-28T03:36",
    "h1:ICNT:2026-12-28T03:36"
-  ]
- },
- {
-  "id": "cloud:2026-12-28T02:41:38.203Z",
-  "time": "2026-12-28T02:41:38.203Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 3 个:META +6.7% MAGMA +4.6% ICNT -3.8%",
-  "lines": [
-   "META 55分 +6.7% · $2.85 · 24h +20.5% ⚠MICRO · RPE-1 MOM+",
-   "MAGMA 55分 +4.6% · $0.4671 · 24h +136.5% ⚠MICRO/EXTENDED · HCEP",
-   "ICNT 55分 -3.8% · $0.2213 · 24h -4.1% ⚠MICRO · RPE-3 WEAK"
-  ],
-  "keys": [
-   "h1:META:2026-12-28T02:41",
-   "h1:MAGMA:2026-12-28T02:41",
-   "h1:ICNT:2026-12-28T02:41"
   ]
  }
 ]
