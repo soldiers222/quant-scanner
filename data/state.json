@@ -4,11 +4,7 @@
   "srr:ENA",
   "lvl:BTC:above:48400",
   "lvl:ETH:above:1510",
-  "lvl:ETH:above:1586",
-  "h1:QNT:2027-01-01T19:46",
-  "h1:MAGMA:2027-01-01T19:46",
-  "h1:FLUID:2027-01-01T19:46",
-  "h1:BAN:2027-01-01T19:46"
+  "lvl:ETH:above:1586"
  ],
- "lastRun": "2027-01-01T19:46:43.443Z"
+ "lastRun": "2027-01-01T20:41:37.521Z"
 }
