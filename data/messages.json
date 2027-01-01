@@ -1,5 +1,28 @@
 [
  {
+  "id": "cloud:2027-01-01T09:39:07.948Z",
+  "time": "2027-01-01T09:39:07.948Z",
+  "src": "cloud",
+  "kind": "alert",
+  "title": "1小时异动 6 个:BAN +11.6% MAGMA +11.3% ACU -7.8% 等",
+  "lines": [
+   "BAN 1h +11.6% · $0.1102 · 24h +13.7% ⚠MICRO/EXTENDED · MOM+ VEX",
+   "MAGMA 1h +11.3% · $2.98 · 24h -39.8% ⚠POST-PUMP/EXTENDED · MOM+ CRASH",
+   "ACU 1h -7.8% · $0.1131 · 24h +8.8% ⚠MICRO · RPE-1 MOM+ VEX",
+   "FF 1h -4.1% · $0.0237 · 24h +4.3% ⚠MICRO · RPE-3 VEX ATL-N WEAK",
+   "WIN 1h -3.4% · $0.000077 · 24h -7.5% ⚠MICRO · ATL-N",
+   "ZAMA 1h +3.0% · $0.0390 · 24h -8.1% ⚠MICRO · MOM+"
+  ],
+  "keys": [
+   "h1:BAN:2027-01-01T09",
+   "h1:MAGMA:2027-01-01T09",
+   "h1:ACU:2027-01-01T09",
+   "h1:FF:2027-01-01T09",
+   "h1:WIN:2027-01-01T09",
+   "h1:ZAMA:2027-01-01T09"
+  ]
+ },
+ {
   "id": "cloud:2027-01-01T07:18:29.479Z",
   "time": "2027-01-01T07:18:29.479Z",
   "src": "cloud",
@@ -2063,21 +2086,6 @@
    "h1:META:2026-12-28T04:31",
    "h1:BTW:2026-12-28T04:31",
    "h1:ICNT:2026-12-28T04:31"
-  ]
- },
- {
-  "id": "cloud:2026-12-28T03:36:37.630Z",
-  "time": "2026-12-28T03:36:37.630Z",
-  "src": "cloud",
-  "kind": "alert",
-  "title": "近55分钟异动 2 个:META -7.0% ICNT +6.1%",
-  "lines": [
-   "META 55分 -7.0% · $2.65 · 24h +14.5% ⚠MICRO · RPE-2 MOM+ VEX",
-   "ICNT 55分 +6.1% · $0.2348 · 24h +3.1% ⚠MICRO · RPE-3 VEX WEAK"
-  ],
-  "keys": [
-   "h1:META:2026-12-28T03:36",
-   "h1:ICNT:2026-12-28T03:36"
   ]
  }
 ]
