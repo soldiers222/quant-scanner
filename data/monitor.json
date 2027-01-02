@@ -1080,14 +1080,14 @@
   1797910135.249,
   1797910720.002
  ],
- "ctxAt": 1798856022.524,
+ "ctxAt": 1798859224.88,
  "ctx": {
-  "at": 1798856022.524,
+  "at": 1798859224.88,
   "stale": false,
-  "regime": "弱势震荡",
+  "regime": "Risk-Off",
   "gateClosed": true,
-  "fr": -0.0000566508648105,
-  "dOi1": 0.8
+  "fr": -0.0000589858114804,
+  "dOi1": 0
  },
  "lastBar": 1798858800,
  "status": {
@@ -1715,7 +1715,7 @@
   }
  },
  "connErr": null,
- "conn": "www.deribit.com 2027-01-02T02:08:05.872Z",
+ "conn": "www.deribit.com 2027-01-02T03:08:02.514Z",
  "calcErr": null,
  "drops": 10,
  "bo2": {
