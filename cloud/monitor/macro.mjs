@@ -7,7 +7,7 @@ const pct = (a, b) => (a / b - 1) * 100;
 export class Oil {
   constructor(cfg = {}, st = {}) { this.c = { ...MC, ...cfg }; this.m = {}; this.v = {}; this.n = {}; this.last = st.olast ||= {}; this.p5 = {}; }
   ring(o, bars1) { this.m[o] = bars1.map((x) => [...x]); }                                   // 启动或重连后,用1分钟线补齐最近4.5小时
-  seed(o, bars5) { for (const [t, c] of bars5) this.#vol(o, t, c); }                          // bars5: [收盘秒, 收盘价],5分钟
+  seed(o, bars5) { if (!bars5.length) return; delete this.p5[o]; this.v[o] = this.n[o] = 0; for (const [t, c] of bars5) this.#vol(o, t, c); }                          // bars5: [收盘秒, 收盘价],5分钟
   #vol(o, t, c) { const g = this.p5[o]; if (g && t - g[0] < 300) return; if (g && t - g[0] <= 900) { const r = Math.max(-5, Math.min(5, pct(c, g[1]))), a = 1 - 0.5 ** (1 / this.c.half); const n = this.n[o] = (this.n[o] || 0) + 1, w = Math.max(a, 1 / n); this.v[o] = (1 - w) * (this.v[o] || 0) + w * r * r; } this.p5[o] = [t, c]; }
   add(o, t, c) { const q = this.m[o] ||= []; if (q.length && t - q.at(-1)[0] < 30) return; q.push([t, c]); while (q[0][0] < t - 16200) q.shift(); this.#vol(o, t, c); }
   chg(o, sec, t) { const q = this.m[o]; if (!q?.length || t - q.at(-1)[0] > 180) return null; let ref = null; for (const x of q) { if (x[0] <= t - sec) ref = x; else break; } return ref && t - sec - ref[0] < 300 ? pct(q.at(-1)[1], ref[1]) : null; }

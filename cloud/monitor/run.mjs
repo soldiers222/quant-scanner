@@ -138,8 +138,9 @@ async function bars(inst, res, sec, from, to) {
 async function candles(res, sec, n) { const t = now(); return (await bars(INST, res, sec, t - sec * (n + 1), t)).filter((k) => k[0] + sec <= t); }   // 只返回已收完的
 async function seedOil() {                          // 直接用交易所自己的K线;原油没有备用源,取不到就等实时价攒够
   const t = now(), g = async (o, res, sec) => { const r = await rpc('public/get_tradingview_chart_data', { instrument_name: oInst(o), resolution: res, start_timestamp: Math.floor((t - sec) * 1000), end_timestamp: Math.floor(t * 1000) }); const w = Number(res) * 60; return (r?.ticks || []).map((x, i) => [x / 1000 + w, r.close[i]]).filter((x) => x[0] <= t && x[1] > 0); };
-  for (const o of OILS) { if (!mx.oil.n[o]) mx.oil.seed(o, await g(o, '5', 7 * 86400)); mx.oil.ring(o, await g(o, '1', 16200)); }
+  for (const o of OILS) { if (!(mx.oil.n[o] >= 288)) mx.oil.seed(o, await g(o, '5', 7 * 86400)); mx.oil.ring(o, await g(o, '1', 16200)); }
   if (!mx.btc.length) for (const [a, p] of hist.slice(-75)) mx.price(a, p);
+  st.mx.now = mx.now(now()); dirty = true;            // 补完就存一次,方便核对
 }
 async function runMacro() {
   const t = now(); if (SMOKE || !price) return; mx.price(t, price);
