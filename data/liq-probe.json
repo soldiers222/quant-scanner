@@ -1,0 +1,152 @@
+{
+ "币安 um/daily/": [
+  0,
+  [],
+  [],
+  [
+   "data/futures/um/daily/",
+   "data/futures/um/daily/aggTrades/",
+   "data/futures/um/daily/bookDepth/",
+   "data/futures/um/daily/bookTicker/",
+   "data/futures/um/daily/indexPriceKlines/",
+   "data/futures/um/daily/klines/",
+   "data/futures/um/daily/markPriceKlines/",
+   "data/futures/um/daily/metrics/",
+   "data/futures/um/daily/premiumIndexKlines/",
+   "data/futures/um/daily/trades/"
+  ]
+ ],
+ "币安 cm/daily/": [
+  0,
+  [],
+  [],
+  [
+   "data/futures/cm/daily/",
+   "data/futures/cm/daily/aggTrades/",
+   "data/futures/cm/daily/bookDepth/",
+   "data/futures/cm/daily/bookTicker/",
+   "data/futures/cm/daily/indexPriceKlines/",
+   "data/futures/cm/daily/klines/",
+   "data/futures/cm/daily/liquidationSnapshot/",
+   "data/futures/cm/daily/markPriceKlines/",
+   "data/futures/cm/daily/metrics/",
+   "data/futures/cm/daily/premiumIndexKlines/",
+   "data/futures/cm/daily/trades/"
+  ]
+ ],
+ "币安 um/daily/liquidationSnapshot/BTCUSDT/": [
+  0,
+  [],
+  [],
+  [
+   "data/futures/um/daily/liquidationSnapshot/BTCUSDT/"
+  ]
+ ],
+ "币安 um/daily/liquidationSnapshot/ETHUSDT/": [
+  0,
+  [],
+  [],
+  [
+   "data/futures/um/daily/liquidationSnapshot/ETHUSDT/"
+  ]
+ ],
+ "币安 cm/daily/liquidationSnapshot/BTCUSD_PERP/": [
+  472,
+  [
+   "data/futures/cm/daily/liquidationSnapshot/BTCUSD_PERP/BTCUSD_PERP-liquidationSnapshot-2023-06-25.zip"
+  ],
+  [
+   "data/futures/cm/daily/liquidationSnapshot/BTCUSD_PERP/BTCUSD_PERP-liquidationSnapshot-2024-10-14.zip"
+  ],
+  null
+ ],
+ "币安 um/daily/metrics/BTCUSDT/": [
+  2314,
+  [
+   "data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2020-09-01.zip"
+  ],
+  [
+   "data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2027-01-01.zip"
+  ],
+  null
+ ],
+ "币安 um/daily/metrics/SOLUSDT/": [
+  1858,
+  [
+   "data/futures/um/daily/metrics/SOLUSDT/SOLUSDT-metrics-2021-12-01.zip"
+  ],
+  [
+   "data/futures/um/daily/metrics/SOLUSDT/SOLUSDT-metrics-2027-01-01.zip"
+  ],
+  null
+ ],
+ "样例 um/daily/liquidationSnapshot/BTCUSDT/": "失败 IndexError('list index out of range')",
+ "样例 cm/daily/liquidationSnapshot/BTCUSD_PERP/": [
+  "data/futures/cm/daily/liquidationSnapshot/BTCUSD_PERP/BTCUSD_PERP-liquidationSnapshot-2024-10-14.zip",
+  "time,side,order_type,time_in_force,original_quantity,price,average_price,order_status,last_fill_quantity,accumulated_fill_quantity",
+  "1728866962145,SELL,LIMIT,IOC,1,62246.2,62472.0,FILLED,1,1",
+  "1728866962145,SELL,LIMIT,IOC,1,62246.2,62472.0,FILLED,1,1",
+  "1728867043085,SELL,LIMIT,IOC,9,62196.9,62436.4,FILLED,9,9"
+ ],
+ "样例 um/daily/metrics/BTCUSDT/": [
+  "data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2027-01-01.zip",
+  "create_time,symbol,sum_open_interest,sum_open_interest_value,count_toptrader_long_short_ratio,sum_toptrader_long_short_ratio,count_long_short_ratio,sum_taker_long_short_vol_ratio",
+  "2027-01-01 00:55:00,BTCUSDT,115044.1170000000000000,5664669481.4492140000000000,2.15019492,2.16084400,1.91052230,1.07896100",
+  "2027-01-01 01:25:00,BTCUSDT,115277.0070000000000000,5671692837.5224950000000000,2.13320413,2.16892700,1.89018241,1.05506600",
+  "2027-01-01 01:30:00,BTCUSDT,115308.0880000000000000,5669168269.7552000000000000,2.13369474,2.16972600,1.89056266,0.72501800"
+ ],
+ "Deribit 成交": [
+  [
+   "history",
+   1767200000000,
+   1000,
+   true,
+   985.28,
+   0,
+   0.36,
+   []
+  ],
+  [
+   "history",
+   1798837200000,
+   1000,
+   true,
+   76.745,
+   0,
+   0.33,
+   []
+  ],
+  [
+   "www.der",
+   1767200000000,
+   0,
+   false,
+   null,
+   0,
+   0.15,
+   []
+  ],
+  [
+   "www.der",
+   1798837200000,
+   1000,
+   true,
+   76.745,
+   0,
+   0.16,
+   []
+  ]
+ ],
+ "OKX 清算": [
+  1,
+  100,
+  "[{'details': [{'bkLoss': '0', 'bkPx': '46160.8', 'ccy': '', 'posSide': 'long', 'side': 'sell', 'sz': '0.13', 'time': 1798904283875, 'ts': '1798904283875'}, {'bkLoss': '0', 'bkPx': '46160.8', 'ccy': '', 'posSide': 'long', 'side': 'sell', 'sz': '10.79', 'time': 1798904283875, 'ts': '1798904283875'}, {"
+ ],
+ "Bybit 历史目录": [
+  "kline_for_metatrader4/",
+  "premium_index/",
+  "spot_index/",
+  "trading/",
+  "spot/"
+ ]
+}
