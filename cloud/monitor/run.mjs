@@ -9,6 +9,7 @@ import { DEFAULTS, indicators, shocks, rangeBreak, derivEvents, allow } from './
 import { Wick, sum as wkSum } from './wick.mjs';
 import { Trader } from './trade.mjs';
 import * as rvol from './rvol.mjs';
+import { Macro, OILS, pull } from './macro.mjs';
 import { Swing, stats, volMult, guard, DD } from './swing.mjs';
 import { crowd } from './crowd.mjs';
 import * as tags from './tags.mjs';
@@ -30,6 +31,7 @@ const priv = readPrivate(); cfg.priceAlerts = [...(cfg.priceAlerts || []), ...(p
 const WAKE_CAP = cfg.wakePerDay ?? 20;
 const st = await readJson(STATE, {});
 st.sent ||= {}; st.signals ||= []; st.events ||= []; st.wakes ||= []; st.bo ||= { pos: null, closed: [], since: null }; st.bo2 ||= { pos: null, closed: [], since: null, skip: [] }; st.bo3 ||= { pos: null, closed: [], since: null, skip: [] }; st.bo4 ||= { pos: null, closed: [], since: null, skip: [] }; st.tags ||= []; let lastH1 = {};
+st.mx ||= {}; const mx = new Macro(st.mx, cfg.macro || {}), oInst = (o) => `${o}_USDC-PERPETUAL`, oOf = Object.fromEntries(OILS.map((o) => [oInst(o), o])); let mxAt = 0, mxNews = 0, mxBusy = false;   // 原油+新闻:只提醒和记账,出错不影响别的
 const safe = (f) => { try { return f(); } catch (e) { console.log(`::warning::[进场体检] ${e.message}`); return null; } };   // 只记录,出错也不能影响进出场
 const bo = { ...BO, ...(cfg.breakout || {}) };
 st.wk ||= { pos: {}, closed: [], since: null };
@@ -90,7 +92,7 @@ async function dailySwing(a) {                      // 每天北京8点调仓后
     ...shadow('影子账2:顺势+目标波动', a.v, st.sw.trv, a.vk ? `最近60天年化波动 ${a.vk.vol}%,目标 15%,今天用 ${a.vk.k.toFixed(2)} 倍仓位` : '波动算不出来,保持原仓'), ...ddLine(a.g),
     ...shadow('影子账3:目标波动+散户偏多减半', a.w, st.sw.trc, a.cw ? `散户数据截至 ${bj(a.cw.asof).slice(5)},今天减半:${a.cw.half.join('、') || '无'}` : '散户或波动数据取不到,保持原仓'),
     ...shadow('影子账4:目标波动+币间费率', a.y, st.sw.trk, a.cy ? `7天费率最低做多:${a.cy.up.join('、')};最高做空:${a.cy.dn.join('、')}` : '费率或波动数据取不到,保持原仓'),
-    ...boLines(st.bo2, '突破影子账1:逆28天趋势不做'), ...boLines(st.bo3, '突破影子账2:1小时RSI不够强不做'), ...boLines(st.bo4, `突破影子账3:成交不到平时${rvol.MIN4H}倍不做`), ...tags.lines(st.tags),
+    ...boLines(st.bo2, '突破影子账1:逆28天趋势不做'), ...boLines(st.bo3, '突破影子账2:1小时RSI不够强不做'), ...boLines(st.bo4, `突破影子账3:成交不到平时${rvol.MIN4H}倍不做`), ...tags.lines(st.tags), ...(safe(() => mx.daily(now())) || []),
     '—— 4小时信号(每笔占本金1/11)——', ...c.map((x) => `${bj(x.t).slice(5)} ${x.c} ${x.d > 0 ? '多' : '空'} ${x.entry} → ${x.exit} ${pc(x.pct)}`), `累计 ${R.n} 笔${R.n ? `,胜率 ${(R.win * 100).toFixed(0)}%,平均每笔 ${pc(R.avg, 3)},t ${R.t.toFixed(2)}` : ''}(回测平均每笔 +0.09%~+0.23%)`, ...(q.n >= 20 ? [`最差5%平均亏 ${q.es.toFixed(2)}%,半凯利 ${q.kelly.toFixed(2)} 倍`] : []),
     `转实盘门槛:4小时信号 ≥200 笔、平均为正、t>2;顺势模拟 ≥180 天、累计为正、回撤不超过 25%(目标波动版不超过 ${DD.stop}%)。现在 ${R.n}/200 笔、${T.n}/180 天`, '只记账,没有真实下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
@@ -108,7 +110,7 @@ function connect(url) {
       lastMsg = Date.now(); let j; try { j = JSON.parse(m.data); } catch { return; }
       if (j.id && waits.has(j.id)) { const w = waits.get(j.id); waits.delete(j.id); j.error ? w.bad(new Error(JSON.stringify(j.error))) : w.ok(j.result); }
       else if (j.method === 'heartbeat' && j.params?.type === 'test_request') rpc('public/test', {}).catch(() => {});
-      else if (j.method === 'subscription' && j.params?.data?.last_price) { const d = j.params.data, wc = wOf[d.instrument_name]; live[d.instrument_name] = { p: d.last_price, t: now() }; if (wc && !SMOKE) { sw?.quote(wc, now(), d.best_bid_price, d.best_ask_price); onWick(wick.tick(wc, now(), d.last_price, d.best_bid_price, d.best_ask_price)); } const w = (cfg.priceAlerts || []).find((x) => x.inst === d.instrument_name); if (w) onLevel(w, d.mark_price || d.last_price); else if (!d.instrument_name || d.instrument_name === INST) onPrice(d.last_price); }
+      else if (j.method === 'subscription' && j.params?.data?.last_price) { const d = j.params.data, wc = wOf[d.instrument_name]; live[d.instrument_name] = { p: d.last_price, t: now() }; if (oOf[d.instrument_name]) { safe(() => mx.oil.add(oOf[d.instrument_name], now(), d.last_price)); return; } if (wc && !SMOKE) { sw?.quote(wc, now(), d.best_bid_price, d.best_ask_price); onWick(wick.tick(wc, now(), d.last_price, d.best_bid_price, d.best_ask_price)); } const w = (cfg.priceAlerts || []).find((x) => x.inst === d.instrument_name); if (w) onLevel(w, d.mark_price || d.last_price); else if (!d.instrument_name || d.instrument_name === INST) onPrice(d.last_price); }
     };
   });
 }
@@ -134,6 +136,18 @@ async function bars(inst, res, sec, from, to) {
   const m = new Map(); for (const k of out) { const b = Math.floor((k[0] - 28800) / 86400) * 86400 + 28800, x = m.get(b); if (!x) m.set(b, [b, ...k.slice(1)]); else { x[2] = Math.max(x[2], k[2]); x[3] = Math.min(x[3], k[3]); x[4] = k[4]; x[5] += k[5]; } } return [...m.values()];
 }
 async function candles(res, sec, n) { const t = now(); return (await bars(INST, res, sec, t - sec * (n + 1), t)).filter((k) => k[0] + sec <= t); }   // 只返回已收完的
+async function seedOil() {                          // 直接用交易所自己的K线;原油没有备用源,取不到就等实时价攒够
+  const t = now(), g = async (o, res, sec) => { const r = await rpc('public/get_tradingview_chart_data', { instrument_name: oInst(o), resolution: res, start_timestamp: Math.floor((t - sec) * 1000), end_timestamp: Math.floor(t * 1000) }); const w = Number(res) * 60; return (r?.ticks || []).map((x, i) => [x / 1000 + w, r.close[i]]).filter((x) => x[0] <= t && x[1] > 0); };
+  for (const o of OILS) { if (!mx.oil.n[o]) mx.oil.seed(o, await g(o, '5', 7 * 86400)); mx.oil.ring(o, await g(o, '1', 16200)); }
+  if (!mx.btc.length) for (const [a, p] of hist.slice(-75)) mx.price(a, p);
+}
+async function runMacro() {
+  const t = now(); if (SMOKE || !price) return; mx.price(t, price);
+  if (t - mxAt >= 20 && t - lastPt < 90) { mxAt = t; for (const e of mx.tick(t, price)) { dirty = true; console.log('[原油]', JSON.stringify(e)); if (e.type === 'oil') later(() => oilMail(e)); } }
+  if (!mxBusy && t >= mxNews) { mxBusy = true; mxNews = t + 120; try { const { ok, bad } = await pull(env.MON_RSS ? [['', env.MON_RSS]] : undefined); if (ok.length) { st.mx.nAt = new Date(now() * 1000).toISOString(); for (const e of mx.headlines(ok, now(), price)) { dirty = true; console.log('[新闻]', e.kind, e.n, e.base); later(() => newsMail(e)); } } st.mx.nErr = bad.length ? bad.join(';') : null; st.mx.now = mx.now(now()); } finally { mxBusy = false; } }
+}
+const oilMail = (e) => emit({ type: 'oil', title: `原油${e.d > 0 ? '急涨' : '急跌'}:${e.oil} ${e.win} ${e.pct > 0 ? '+' : ''}${e.pct}%` }, false, [`布油 ${e.px.布油},WTI ${e.px.WTI};幅度是平时的 ${e.x} 倍`, ...mx.lines(now()), '历史上原油急动时 BTC 常同时反向动,但之后的方向没有规律。', '这是风险提示,不是开仓信号。']);
+const newsMail = (e) => emit({ type: 'news', title: `地缘新闻突增:${e.kind}(30分钟 ${e.n} 家媒体)` }, false, [`平时30分钟约 ${e.base} 家`, ...e.ex.map((x) => `${bj(x.t).slice(11)} ${x.src}:${x.title}`), ...mx.lines(now()).filter((x) => !x.startsWith('近30分钟')), '标题由程序按关键词归类,没有核实真假。', '这是风险提示,不是开仓信号。']);
 let urlIdx = 0, downSince = null;
 async function ensure() {
   if (ws && Date.now() - lastMsg < 60000) return true;
@@ -143,7 +157,7 @@ async function ensure() {
   try {
     await connect(url);
     await rpc('public/set_heartbeat', { interval: 30 });
-    await rpc('public/subscribe', { channels: [...new Set([INST, ...WC.map(wInst), ...(cfg.priceAlerts || []).map((x) => x.inst)])].map((x) => `ticker.${x}.100ms`) });
+    await rpc('public/subscribe', { channels: [...new Set([INST, ...WC.map(wInst), ...OILS.map(oInst), ...(cfg.priceAlerts || []).map((x) => x.inst)])].map((x) => `ticker.${x}.100ms`) });
     try { const m = await candles('1', 60, 245); hist = m.map((k) => [k[0] + 60, k[4]]); }      // 用1分钟线补齐断线期间的价格;补不到也照样盯盘
     catch (e) { console.log(`::warning::补历史价格失败: ${e.message}`); } price ??= hist.at(-1)?.[1] ?? null;
     st.wk.since ||= new Date(now() * 1000).toISOString();
@@ -152,6 +166,7 @@ async function ensure() {
       try { const k = (await bars(wInst(c), '1', 60, now() - 60 * need, now())).filter((x) => x[0] + 60 <= now()).map((x) => x.slice(0, 5)); ps.length ? onWick(wick.catchup(c, k)) : wick.seed(c, k); }
       catch (e) { console.log(`::warning::${c} 1分钟K线: ${e.message}`); }
     }
+    seedOil().catch((e) => console.log(`::warning::[原油] 补历史: ${e.message}`));
     st.connErr = null; st.conn = `${new URL(url).host} ${new Date(now() * 1000).toISOString()}`; console.log(`已连接 ${url},断开 ${Math.round((Date.now() - downSince) / 1000)} 秒`); downSince = null; urlIdx--; return true;
   } catch (e) {
     console.log(`::warning::连接失败 ${url}: ${e.message}`); st.connErr = `${new URL(url).host} ${String(e.message).slice(0, 160)}`; try { ws?.close(); } catch {} ws = null;
@@ -190,7 +205,8 @@ async function emit(ev, doWake, extra = []) {
   st.events = [{ t: Math.round(t), title: ev.pub || ev.title, price, how }, ...st.events].slice(0, 200); dirty = true;
   console.log(`[${bj(t)}] ${ev.pub || ev.title} | ${price} | ${how}`);
   if (typeof extra === 'function') extra = await extra();       // 去重之后才取数,免得每5秒重复请求
-  try { await mail(`${ev.type === 'paper' ? '🧪' : ev.type === 'health' ? '⚠️' : '🔔'} ${ev.title}`, [`${bj(t)} 北京,现价 ${price}`, ...extra, `Claude:${how}`, ev.type === 'paper' ? '模拟记账,没有真实下单。' : '本邮件由 GitHub 自动发出,仅为提醒,未下单。']); }
+  if (ev.type === 'shock' || ev.type === 'break') extra = [...extra, ...(safe(() => mx.lines(now())) || [])];
+  try { await mail(`${({ paper: '🧪', health: '⚠️', oil: '🛢', news: '📰' })[ev.type] || '🔔'} ${ev.title}`, [`${bj(t)} 北京,现价 ${price}`, ...extra, `Claude:${how}`, ev.type === 'paper' ? '模拟记账,没有真实下单。' : '本邮件由 GitHub 自动发出,仅为提醒,未下单。']); }
   catch (e) { console.log(`::error::邮件发送失败: ${e.message}`); }
   return true;
 }
@@ -320,7 +336,7 @@ while (!stop && Date.now() < end) {
   if (!(await ensure())) { if (Date.now() >= nextPush) { nextPush = Date.now() + 300000; await save(true); } continue; }
   if (Date.now() >= nextCtx) { await loadCtx(); nextCtx = Date.now() + 600000; }
   if (!SMOKE) { for (const c of WC) onWick(wick.roll(c, now())); const w = wick.decide(now()); if (w.cands.length && trader) trader.enter(w.cands).then((r) => console.log(`[实盘] ${r}`)); onWick(w.ev);
-    runSwing().catch((e) => console.log(`::warning::[底层] ${e.message}`)); }
+    runSwing().catch((e) => console.log(`::warning::[底层] ${e.message}`)); runMacro().catch((e) => console.log(`::warning::[原油新闻] ${e.message}`)); }
   if (trader) trader.watch();
   if (wBuf.length && Date.now() - wAt > 20000) {      // 20秒内的合成一封,避免大跌时刷屏
     const b = wBuf.splice(0), s6 = wkSum(st.wk, 0.06), ins = b.filter((x) => x.what === '进场'), outs = b.filter((x) => x.what !== '进场');
