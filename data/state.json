@@ -1,8 +1,10 @@
 {
  "lastDigestSlot": "2027-01-02T12:00:00.000Z",
  "activeAlertKeys": [
+  "btc24:down",
   "lvl:ETH:above:1510",
-  "h1:BAN:2027-01-02T12:19"
+  "h1:BAN:2027-01-02T13:14",
+  "h1:MAGMA:2027-01-02T13:14"
  ],
- "lastRun": "2027-01-02T12:19:19.624Z"
+ "lastRun": "2027-01-02T13:14:13.455Z"
 }
