@@ -1,10 +1,11 @@
 {
  "lastDigestSlot": "2027-01-02T00:00:00.000Z",
  "activeAlertKeys": [
-  "regime:弱势震荡",
+  "regime:Risk-Off",
   "lvl:ETH:above:1510",
-  "h1:RED:2027-01-02T02:13",
-  "h1:META:2027-01-02T02:13"
+  "h1:MAGMA:2027-01-02T03:07",
+  "h1:BAN:2027-01-02T03:07",
+  "h1:ZEC:2027-01-02T03:07"
  ],
- "lastRun": "2027-01-02T02:13:36.551Z"
+ "lastRun": "2027-01-02T03:06:59.317Z"
 }
