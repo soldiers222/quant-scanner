@@ -1,0 +1,517 @@
+{
+ "yahoo CL=F 日线": "失败 HTTPError HTTP Error 429: Too Many Requests",
+ "yahoo CL=F 1小时": "失败 HTTPError HTTP Error 429: Too Many Requests",
+ "yahoo CL=F 5分钟": "失败 HTTPError HTTP Error 429: Too Many Requests",
+ "yahoo BZ=F 日线": "失败 HTTPError HTTP Error 429: Too Many Requests",
+ "yahoo BZ=F 1小时": "失败 HTTPError HTTP Error 429: Too Many Requests",
+ "yahoo BZ=F 5分钟": "失败 HTTPError HTTP Error 429: Too Many Requests",
+ "HL dexs": [
+  null,
+  "xyz",
+  "flx",
+  "vntl",
+  "hyna",
+  "km",
+  "abcd",
+  "cash",
+  "para",
+  "mkts",
+  "io"
+ ],
+ "HL 油相关": {
+  "xyz:XYZ100": [
+   "26737.0",
+   239.2,
+   null
+  ],
+  "xyz:GOLD": [
+   "3558.5",
+   21.1,
+   null
+  ],
+  "xyz:ORCL": [
+   "106.85",
+   1.5,
+   null
+  ],
+  "xyz:CRCL": [
+   "42.136",
+   8.1,
+   null
+  ],
+  "xyz:CL": [
+   "91.754",
+   334.6,
+   null
+  ],
+  "xyz:NATGAS": [
+   "2.8008",
+   3.8,
+   null
+  ],
+  "xyz:BRENTOIL": [
+   "99.506",
+   233.2,
+   null
+  ],
+  "xyz:SP500": [
+   "7160.1",
+   164.9,
+   null
+  ],
+  "xyz:NCLD": [
+   "10.751",
+   0.0,
+   null
+  ],
+  "xyz:CRUSOE": [
+   "51.109",
+   0.1,
+   null
+  ],
+  "flx:CRCL": [
+   "80.037",
+   0.0,
+   true
+  ],
+  "flx:GOLD": [
+   "4153.2",
+   0.0,
+   true
+  ],
+  "flx:OIL": [
+   "76.4",
+   0.0,
+   true
+  ],
+  "vntl:NUCLEAR": [
+   "128.05",
+   0.0,
+   true
+  ],
+  "vntl:GOLDJM": [
+   "124.0",
+   0.0,
+   true
+  ],
+  "hyna:GOLD": [
+   "4993.2",
+   0.0,
+   true
+  ],
+  "km:USOIL": [
+   "114.1",
+   0.0,
+   true
+  ],
+  "km:GOLD": [
+   "4348.8",
+   0.0,
+   true
+  ],
+  "cash:GOLD": [
+   "4035.0",
+   0.0,
+   true
+  ],
+  "cash:WTI": [
+   "69.373",
+   0.0,
+   true
+  ],
+  "mkts:USOIL": [
+   "114.1",
+   0.0,
+   true
+  ],
+  "mkts:GOLD": [
+   "4348.8",
+   0.0,
+   true
+  ],
+  "io:CRCL": [
+   "42.189",
+   0.1,
+   null
+  ],
+  "io:GOLD": [
+   "3646.75",
+   0.0,
+   true
+  ]
+ },
+ "HL xyz:CL 1h": [
+  5000,
+  "2026-06-08 04:00",
+  "92.559",
+  "2027-01-02 11:00"
+ ],
+ "HL xyz:CL 5m": [
+  5000,
+  "2026-12-16 02:55",
+  "92.601",
+  "2027-01-02 11:30"
+ ],
+ "HL xyz:CL 1d": [
+  362,
+  "2026-01-06 00:00",
+  "92.6",
+  "2027-01-02 00:00"
+ ],
+ "HL xyz:BRENTOIL 1h": [
+  5000,
+  "2026-06-08 04:00",
+  "99.506",
+  "2027-01-02 11:00"
+ ],
+ "HL xyz:BRENTOIL 5m": [
+  5000,
+  "2026-12-16 02:55",
+  "99.506",
+  "2027-01-02 11:30"
+ ],
+ "HL xyz:BRENTOIL 1d": [
+  305,
+  "2026-03-04 00:00",
+  "99.506",
+  "2027-01-02 00:00"
+ ],
+ "Deribit 油": [
+  "BRENTOIL_USDC-PERPETUAL",
+  "CRCL_USDC-PERPETUAL",
+  "ORCL_USDC-PERPETUAL",
+  "PAXG_USDC-PERPETUAL",
+  "WTIOIL_USDC-PERPETUAL"
+ ],
+ "币安历史目录": 1001,
+ "币安 CLUSDT": [
+  276,
+  [
+   "2026-04-01"
+  ],
+  [
+   "2027-01-01"
+  ]
+ ],
+ "币安 BZUSDT": [
+  276,
+  [
+   "2026-04-01"
+  ],
+  [
+   "2027-01-01"
+  ]
+ ],
+ "币安 USOUSDT": [
+  0,
+  [],
+  []
+ ],
+ "币安 XTIUSDT": [
+  0,
+  [],
+  []
+ ],
+ "GDELT 近况 量": "失败 RuntimeError HTTP Error 429: Too Many RequestsNone",
+ "GDELT 长史 量": [
+  1052,
+  [
+   {
+    "date": "20240101T000000Z",
+    "value": 322,
+    "norm": 89190
+   },
+   {
+    "date": "20240102T000000Z",
+    "value": 281,
+    "norm": 113699
+   }
+  ],
+  [
+   {
+    "date": "20270101T000000Z",
+    "value": 1210,
+    "norm": 110213
+   },
+   {
+    "date": "20270102T000000Z",
+    "value": 2619,
+    "norm": 38586
+   }
+  ]
+ ],
+ "GDELT 标题": [
+  242,
+  [
+   [
+    "20270101T200000Z",
+    "How Albanese could rebuild trust with voters doing it tough | Manning River Times",
+    "manningrivertimes.com.au"
+   ],
+   [
+    "20270101T200000Z",
+    "Trump Says New Strikes Against Iran Are Not Imminent but Leaves Military Options Open",
+    "myeaglecountry.com"
+   ],
+   [
+    "20270101T200000Z",
+    "Legal experts question Trump justification for strikes on Cuba",
+    "jamaicantimes.com"
+   ],
+   [
+    "20270101T200000Z",
+    "Hot Talk Radio | News and Information with Commentary and Streaming",
+    "hottalkradio.com"
+   ]
+  ]
+ ],
+ "GDELT 2024标题": "失败 RuntimeError HTTP Error 429: Too Many RequestsNone",
+ "谷歌新闻 1小时": [
+  100,
+  [
+   [
+    "Sat, 02 Jan 2027 11:25:00 GMT",
+    "U.S. embassy in Doha damaged in drone attack, without casualties, Qatar’s interior ministr"
+   ],
+   [
+    "Sat, 02 Jan 2027 11:26:54 GMT",
+    "US, Israel strike Iran in major escalation of 10-month-old war - Reuters"
+   ],
+   [
+    "Sat, 02 Jan 2027 10:52:30 GMT",
+    "US and Israel attack Iran again: What we know so far - Al Jazeera"
+   ],
+   [
+    "Sat, 02 Jan 2027 11:01:01 GMT",
+    "India news: Modi calls for de-escalation amid renewed Iran war - DW.com"
+   ]
+  ]
+ ],
+ "谷歌新闻 历史段": [
+  100,
+  [
+   [
+    "Sat, 13 Apr 2024 07:00:00 GMT",
+    "Will Iran’s unprecedented strike on Israel lead to a regional war? - Atlantic Council"
+   ],
+   [
+    "Sun, 14 Apr 2024 07:00:00 GMT",
+    "Iran’s Attempt to Hit Israel with a Russian-Style Strike Package Failed…for Now - Institut"
+   ],
+   [
+    "Sat, 13 Apr 2024 07:00:00 GMT",
+    "Here’s how Iran’s strike on Israel has unfolded - Politico"
+   ],
+   [
+    "Sun, 14 Apr 2024 07:00:00 GMT",
+    "Iran launches retaliatory attack on Israel with hundreds of drones, missiles - Reuters"
+   ]
+  ]
+ ],
+ "BBC": [
+  34,
+  [
+   [
+    "Sat, 02 Jan 2027 11:13:58 GMT",
+    "What we know about US and Israel's latest strikes on Iran"
+   ],
+   [
+    "Sat, 02 Jan 2027 06:53:12 GMT",
+    "Watch: Moment strikes hit Iran, sending clouds of smoke into sky"
+   ],
+   [
+    "Fri, 01 Jan 2027 22:20:53 GMT",
+    "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say"
+   ],
+   [
+    "Sat, 02 Jan 2027 09:57:02 GMT",
+    "Burnham urged alternative to Iran strikes in Trump call, No 10 says"
+   ]
+  ]
+ ],
+ "半岛": [
+  25,
+  [
+   [
+    "Sat, 02 Jan 2027 11:02:26 +0000",
+    "America’s military supremacy is exposing the limits of its power"
+   ],
+   [
+    "Sat, 02 Jan 2027 10:43:57 +0000",
+    "New wave of US-Iran strikes disrupts air travel across Middle East"
+   ],
+   [
+    "Sat, 02 Jan 2027 10:00:45 +0000",
+    "As US, Israel resume strikes on Iran, what happens next?"
+   ],
+   [
+    "Sat, 02 Jan 2027 09:48:13 +0000",
+    "Colombia’s president says strike on drug trafficking group kills 31"
+   ]
+  ]
+ ],
+ "CNBC能源": [
+  30,
+  [
+   [
+    "Sat, 02 Jan 2027 10:28:23 GMT",
+    "Oil prices could top $100 again, analysts say, amid fresh U.S. strikes on Iran"
+   ],
+   [
+    "Fri, 01 Jan 2027 21:01:48 GMT",
+    "UK withdraws embassy staff from Iran as Trump weighs major military strikes"
+   ],
+   [
+    "Fri, 01 Jan 2027 08:05:30 GMT",
+    "Will the Iran war end in 2027? Why experts see a prolonged standoff"
+   ],
+   [
+    "Fri, 01 Jan 2027 05:01:01 GMT",
+    "The strongest El Niño in decades is set to push up shipping and food prices in 2027"
+   ]
+  ]
+ ],
+ "OilPrice": [
+  15,
+  [
+   [
+    "Sat, 02 Jan 2027 03:42:39 -0600",
+    "Deadly Airstrikes Sweep Iraq as U.S. Embassy Comes Under Attack"
+   ],
+   [
+    "Sat, 02 Jan 2027 03:09:29 -0600",
+    "U.S. and Israel Reignite Iran War With Massive Wave of Strikes"
+   ],
+   [
+    "Fri, 01 Jan 2027 17:00:00 -0600",
+    "Cuba’s Critical Minerals Come Under Scrutiny After U.S. Strike"
+   ],
+   [
+    "Fri, 01 Jan 2027 16:00:00 -0600",
+    "Democrats Prepare to Challenge Trump’s Grip on US Foreign Policy"
+   ]
+  ]
+ ],
+ "Investing原油": [
+  10,
+  [
+   [
+    "2027-01-02 10:16:13",
+    "Oil-linked crypto futures surge on Hyperliquid after US-Israel strikes on Iran"
+   ],
+   [
+    "2027-01-02 08:36:22",
+    "Renewed attacks on Iran put fresh upward pressure on oil prices"
+   ],
+   [
+    "2027-01-02 05:36:23",
+    "US restricts China’s access to AI chips following Nvidia scandal"
+   ],
+   [
+    "2026-12-31 22:01:17",
+    "Gold prices see worst year since 2013, with spot prices down 36% from record high"
+   ]
+  ]
+ ],
+ "FinancialJuice": [
+  1,
+  [
+   [
+    "Thu, 31 Dec 2026 12:00:00 GMT",
+    "FinancialJuice: This RSS feed has closed. Use the FinancialJuice API instead"
+   ]
+  ]
+ ],
+ "联储": [
+  20,
+  [
+   [
+    "Wed, 30 Dec 2026 19:00:00 GMT",
+    "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+   ],
+   [
+    "Tue, 29 Dec 2026 19:00:00 GMT",
+    "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations"
+   ],
+   [
+    "Mon, 21 Dec 2026 21:00:00 GMT",
+    "Federal Reserve Board announces that its additional capital requirement for the largest an"
+   ],
+   [
+    "Thu, 17 Dec 2026 20:30:00 GMT",
+    "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thre"
+   ]
+  ]
+ ],
+ "EIA": "失败 HTTPError HTTP Error 403: Forbidden",
+ "CoinDesk": "失败 HTTPError HTTP Error 429: Too Many Requests",
+ "CrudeBERT 文件": [
+  [
+   ".gitattributes",
+   737
+  ],
+  [
+   "CrudeBERT.pth",
+   438019501
+  ],
+  [
+   "README.md",
+   6687
+  ],
+  [
+   "config.json",
+   842
+  ],
+  [
+   "crude_bert_config.json",
+   876
+  ],
+  [
+   "crude_bert_model.bin",
+   438019501
+  ],
+  [
+   "pytorch_model.bin",
+   438019501
+  ],
+  [
+   "tokenizer_config.json",
+   252
+  ],
+  "None"
+ ],
+ "CrudeBERT 配置": {
+  "_name_or_path": "C:\\Users\\KAPLAN\\Desktop\\pytorch_examples\\models\\language_model\\finbertTRC2",
+  "architectures": [
+   "BertForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+   "-1": "negative",
+   "0": "neutral",
+   "1": "positive"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+   "negative": 1,
+   "neutral": 2,
+   "positive": 0
+  },
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 0,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.6.0",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 30522
+ }
+}
