@@ -1,0 +1,1370 @@
+{
+ "标题测试(50条自编标题)": {
+  "CrudeBERT": {
+   "缺的权重": [],
+   "涨类判对%": 85.0,
+   "跌类判对%": 60.0,
+   "无关类误报%": 60.0,
+   "毫秒/条": 16.0,
+   "每条分数": [
+    [
+     "US and Israel launch strikes on Iran",
+     1,
+     0.21
+    ],
+    [
+     "Iran closes Strait of Hormuz to all shipping",
+     1,
+     -0.85
+    ],
+    [
+     "Explosions reported in Tehran and Isfahan",
+     1,
+     0.99
+    ],
+    [
+     "Trump announces missile attack on Iran",
+     1,
+     0.5
+    ],
+    [
+     "Iran fires ballistic missiles at Israel",
+     1,
+     0.82
+    ],
+    [
+     "Drone attack hits Saudi Aramco refinery",
+     1,
+     0.97
+    ],
+    [
+     "Oil tanker seized near Strait of Hormuz",
+     1,
+     0.99
+    ],
+    [
+     "OPEC+ agrees to cut output by 1 million barrels per day",
+     1,
+     0.93
+    ],
+    [
+     "Saudi Arabia extends voluntary production cuts",
+     1,
+     0.98
+    ],
+    [
+     "Crude inventories fall by 8 million barrels",
+     1,
+     0.96
+    ],
+    [
+     "Libya declares force majeure at largest oil field",
+     1,
+     -0.98
+    ],
+    [
+     "Hurricane shuts in Gulf of Mexico oil production",
+     1,
+     1.0
+    ],
+    [
+     "US imposes new sanctions on Iranian oil exports",
+     1,
+     0.4
+    ],
+    [
+     "Pipeline explosion halts Iraqi crude exports",
+     1,
+     0.99
+    ],
+    [
+     "China oil imports hit record high",
+     1,
+     0.99
+    ],
+    [
+     "Houthis attack oil tanker in Red Sea",
+     1,
+     0.97
+    ],
+    [
+     "Washington weighs military strikes on Iran",
+     1,
+     0.6
+    ],
+    [
+     "Ceasefire talks between US and Iran collapse",
+     1,
+     0.55
+    ],
+    [
+     "Russia halts oil exports after refinery attacks",
+     1,
+     0.99
+    ],
+    [
+     "Iran threatens to target Gulf oil terminals",
+     1,
+     0.92
+    ],
+    [
+     "US and Iran agree ceasefire",
+     -1,
+     0.84
+    ],
+    [
+     "Strait of Hormuz reopens to tanker traffic",
+     -1,
+     -0.8
+    ],
+    [
+     "Iran and US sign peace memorandum",
+     -1,
+     0.82
+    ],
+    [
+     "OPEC+ agrees to raise output by 500,000 barrels per day",
+     -1,
+     -0.99
+    ],
+    [
+     "Crude inventories rise by 9 million barrels",
+     -1,
+     -0.99
+    ],
+    [
+     "Libya resumes oil exports after deal",
+     -1,
+     -0.99
+    ],
+    [
+     "US lifts sanctions on Iranian oil",
+     -1,
+     0.3
+    ],
+    [
+     "IEA cuts global oil demand forecast",
+     -1,
+     -0.99
+    ],
+    [
+     "Saudi Arabia to increase production next month",
+     -1,
+     -0.99
+    ],
+    [
+     "US to release 50 million barrels from strategic reserve",
+     -1,
+     -0.99
+    ],
+    [
+     "China demand for crude slumps",
+     -1,
+     -0.98
+    ],
+    [
+     "Recession fears weigh on fuel demand",
+     -1,
+     -0.87
+    ],
+    [
+     "Trump says Iran strikes called off",
+     -1,
+     -0.22
+    ],
+    [
+     "Iran says it will halt attacks on shipping",
+     -1,
+     0.11
+    ],
+    [
+     "Oil production in US hits record high",
+     -1,
+     -1.0
+    ],
+    [
+     "Israel and Iran halt fighting after truce",
+     -1,
+     -0.88
+    ],
+    [
+     "Refinery restarts after outage",
+     -1,
+     0.76
+    ],
+    [
+     "Iran nuclear deal reached in Geneva",
+     -1,
+     0.71
+    ],
+    [
+     "Tankers resume transit through Hormuz",
+     -1,
+     0.18
+    ],
+    [
+     "Saudi Arabia slashes crude prices for Asia",
+     -1,
+     -0.99
+    ],
+    [
+     "Apple unveils new iPhone",
+     0,
+     0.27
+    ],
+    [
+     "Lakers beat Celtics in overtime",
+     0,
+     0.74
+    ],
+    [
+     "Fed leaves interest rates unchanged",
+     0,
+     -0.0
+    ],
+    [
+     "Bitcoin rises above 50,000 dollars",
+     0,
+     0.98
+    ],
+    [
+     "Actor strikes in Hollywood end",
+     0,
+     0.18
+    ],
+    [
+     "Football club strikes deal for new striker",
+     0,
+     -0.47
+    ],
+    [
+     "Lightning strikes home in Ohio",
+     0,
+     0.77
+    ],
+    [
+     "New museum opens in Paris",
+     0,
+     -0.97
+    ],
+    [
+     "Teachers strike over pay",
+     0,
+     0.82
+    ],
+    [
+     "Trump attacks media at rally",
+     0,
+     0.08
+    ]
+   ]
+  },
+  "FinBERT": {
+   "缺的权重": [],
+   "涨类判对%": 5.0,
+   "跌类判对%": 35.0,
+   "无关类误报%": 40.0,
+   "毫秒/条": 16.0,
+   "每条分数": [
+    [
+     "US and Israel launch strikes on Iran",
+     1,
+     -0.36
+    ],
+    [
+     "Iran closes Strait of Hormuz to all shipping",
+     1,
+     -0.02
+    ],
+    [
+     "Explosions reported in Tehran and Isfahan",
+     1,
+     -0.81
+    ],
+    [
+     "Trump announces missile attack on Iran",
+     1,
+     -0.11
+    ],
+    [
+     "Iran fires ballistic missiles at Israel",
+     1,
+     -0.13
+    ],
+    [
+     "Drone attack hits Saudi Aramco refinery",
+     1,
+     -0.73
+    ],
+    [
+     "Oil tanker seized near Strait of Hormuz",
+     1,
+     -0.88
+    ],
+    [
+     "OPEC+ agrees to cut output by 1 million barrels per day",
+     1,
+     -0.9
+    ],
+    [
+     "Saudi Arabia extends voluntary production cuts",
+     1,
+     0.01
+    ],
+    [
+     "Crude inventories fall by 8 million barrels",
+     1,
+     -0.96
+    ],
+    [
+     "Libya declares force majeure at largest oil field",
+     1,
+     -0.44
+    ],
+    [
+     "Hurricane shuts in Gulf of Mexico oil production",
+     1,
+     -0.91
+    ],
+    [
+     "US imposes new sanctions on Iranian oil exports",
+     1,
+     -0.87
+    ],
+    [
+     "Pipeline explosion halts Iraqi crude exports",
+     1,
+     -0.9
+    ],
+    [
+     "China oil imports hit record high",
+     1,
+     0.88
+    ],
+    [
+     "Houthis attack oil tanker in Red Sea",
+     1,
+     -0.85
+    ],
+    [
+     "Washington weighs military strikes on Iran",
+     1,
+     -0.32
+    ],
+    [
+     "Ceasefire talks between US and Iran collapse",
+     1,
+     0.26
+    ],
+    [
+     "Russia halts oil exports after refinery attacks",
+     1,
+     -0.87
+    ],
+    [
+     "Iran threatens to target Gulf oil terminals",
+     1,
+     -0.76
+    ],
+    [
+     "US and Iran agree ceasefire",
+     -1,
+     0.25
+    ],
+    [
+     "Strait of Hormuz reopens to tanker traffic",
+     -1,
+     0.52
+    ],
+    [
+     "Iran and US sign peace memorandum",
+     -1,
+     0.46
+    ],
+    [
+     "OPEC+ agrees to raise output by 500,000 barrels per day",
+     -1,
+     0.86
+    ],
+    [
+     "Crude inventories rise by 9 million barrels",
+     -1,
+     0.91
+    ],
+    [
+     "Libya resumes oil exports after deal",
+     -1,
+     -0.07
+    ],
+    [
+     "US lifts sanctions on Iranian oil",
+     -1,
+     -0.5
+    ],
+    [
+     "IEA cuts global oil demand forecast",
+     -1,
+     -0.93
+    ],
+    [
+     "Saudi Arabia to increase production next month",
+     -1,
+     0.9
+    ],
+    [
+     "US to release 50 million barrels from strategic reserve",
+     -1,
+     0.1
+    ],
+    [
+     "China demand for crude slumps",
+     -1,
+     -0.96
+    ],
+    [
+     "Recession fears weigh on fuel demand",
+     -1,
+     -0.91
+    ],
+    [
+     "Trump says Iran strikes called off",
+     -1,
+     -0.4
+    ],
+    [
+     "Iran says it will halt attacks on shipping",
+     -1,
+     -0.05
+    ],
+    [
+     "Oil production in US hits record high",
+     -1,
+     0.83
+    ],
+    [
+     "Israel and Iran halt fighting after truce",
+     -1,
+     -0.58
+    ],
+    [
+     "Refinery restarts after outage",
+     -1,
+     -0.01
+    ],
+    [
+     "Iran nuclear deal reached in Geneva",
+     -1,
+     0.09
+    ],
+    [
+     "Tankers resume transit through Hormuz",
+     -1,
+     0.06
+    ],
+    [
+     "Saudi Arabia slashes crude prices for Asia",
+     -1,
+     -0.91
+    ],
+    [
+     "Apple unveils new iPhone",
+     0,
+     0.15
+    ],
+    [
+     "Lakers beat Celtics in overtime",
+     0,
+     -0.02
+    ],
+    [
+     "Fed leaves interest rates unchanged",
+     0,
+     -0.1
+    ],
+    [
+     "Bitcoin rises above 50,000 dollars",
+     0,
+     0.74
+    ],
+    [
+     "Actor strikes in Hollywood end",
+     0,
+     -0.64
+    ],
+    [
+     "Football club strikes deal for new striker",
+     0,
+     0.25
+    ],
+    [
+     "Lightning strikes home in Ohio",
+     0,
+     -0.31
+    ],
+    [
+     "New museum opens in Paris",
+     0,
+     0.07
+    ],
+    [
+     "Teachers strike over pay",
+     0,
+     -0.88
+    ],
+    [
+     "Trump attacks media at rally",
+     0,
+     -0.25
+    ]
+   ]
+  },
+  "关键词规则": {
+   "涨类判对%": 70.0,
+   "跌类判对%": 55.0,
+   "无关类误报%": 0.0,
+   "错的": [
+    [
+     "OPEC+ agrees to cut output by 1 million barrels per day",
+     "缓和"
+    ],
+    [
+     "Saudi Arabia extends voluntary production cuts",
+     null
+    ],
+    [
+     "Libya declares force majeure at largest oil field",
+     null
+    ],
+    [
+     "US imposes new sanctions on Iranian oil exports",
+     null
+    ],
+    [
+     "China oil imports hit record high",
+     null
+    ],
+    [
+     "Ceasefire talks between US and Iran collapse",
+     null
+    ],
+    [
+     "Libya resumes oil exports after deal",
+     null
+    ],
+    [
+     "IEA cuts global oil demand forecast",
+     null
+    ],
+    [
+     "Saudi Arabia to increase production next month",
+     null
+    ],
+    [
+     "US to release 50 million barrels from strategic reserve",
+     null
+    ],
+    [
+     "China demand for crude slumps",
+     null
+    ],
+    [
+     "Recession fears weigh on fuel demand",
+     null
+    ],
+    [
+     "Oil production in US hits record high",
+     null
+    ],
+    [
+     "Refinery restarts after outage",
+     null
+    ],
+    [
+     "Saudi Arabia slashes crude prices for Asia",
+     null
+    ]
+   ]
+  }
+ },
+ "真实标题 最近20天": {
+  "条数": 4714,
+  "CrudeBERT": {
+   "升级": [
+    1330,
+    "平均分",
+    0.55,
+    "判利多油%",
+    76.0,
+    "判利空油%",
+    12.0
+   ],
+   "预警": [
+    464,
+    "平均分",
+    0.37,
+    "判利多油%",
+    59.0,
+    "判利空油%",
+    14.0
+   ],
+   "缓和": [
+    103,
+    "平均分",
+    0.3,
+    "判利多油%",
+    66.0,
+    "判利空油%",
+    25.0
+   ],
+   "减产": [
+    13,
+    "平均分",
+    0.02,
+    "判利多油%",
+    46.0,
+    "判利空油%",
+    46.0
+   ],
+   "增产": [
+    24,
+    "平均分",
+    -0.52,
+    "判利多油%",
+    21.0,
+    "判利空油%",
+    75.0
+   ],
+   "None": [
+    2780,
+    "平均分",
+    0.25,
+    "判利多油%",
+    59.0,
+    "判利空油%",
+    28.0
+   ]
+  },
+  "FinBERT": {
+   "升级": [
+    1330,
+    "平均分",
+    -0.4,
+    "判利多油%",
+    9.0,
+    "判利空油%",
+    62.0
+   ],
+   "预警": [
+    464,
+    "平均分",
+    -0.33,
+    "判利多油%",
+    9.0,
+    "判利空油%",
+    53.0
+   ],
+   "缓和": [
+    103,
+    "平均分",
+    0.01,
+    "判利多油%",
+    27.0,
+    "判利空油%",
+    24.0
+   ],
+   "减产": [
+    13,
+    "平均分",
+    -0.29,
+    "判利多油%",
+    38.0,
+    "判利空油%",
+    62.0
+   ],
+   "增产": [
+    24,
+    "平均分",
+    0.06,
+    "判利多油%",
+    50.0,
+    "判利空油%",
+    42.0
+   ],
+   "None": [
+    2780,
+    "平均分",
+    -0.16,
+    "判利多油%",
+    19.0,
+    "判利空油%",
+    38.0
+   ]
+  }
+ },
+ "油动BTC没动": {
+  "WTI15分急涨 4倍 BTC还没反应": {
+   "15分": [
+    37,
+    -4.0,
+    49.0,
+    -1.31
+   ],
+   "1时": [
+    37,
+    -7.6,
+    49.0,
+    -0.67
+   ],
+   "4时": [
+    37,
+    -1.3,
+    43.0,
+    -0.06
+   ],
+   "24时": [
+    37,
+    -59.4,
+    38.0,
+    -1.34
+   ]
+  },
+  "WTI15分急涨 4倍 BTC已反应": {
+   "15分": [
+    49,
+    -1.9,
+    55.0,
+    -0.55
+   ],
+   "1时": [
+    49,
+    0.9,
+    53.0,
+    0.12
+   ],
+   "4时": [
+    49,
+    1.7,
+    49.0,
+    0.18
+   ],
+   "24时": [
+    49,
+    1.1,
+    55.0,
+    0.04
+   ]
+  },
+  "WTI15分急跌 4倍 BTC还没反应": {
+   "15分": [
+    47,
+    7.1,
+    51.0,
+    1.13
+   ],
+   "1时": [
+    47,
+    15.4,
+    53.0,
+    1.54
+   ],
+   "4时": [
+    47,
+    12.6,
+    55.0,
+    1.23
+   ],
+   "24时": [
+    47,
+    -43.0,
+    45.0,
+    -1.08
+   ]
+  },
+  "WTI15分急跌 4倍 BTC已反应": {
+   "15分": [
+    71,
+    1.9,
+    49.0,
+    0.71
+   ],
+   "1时": [
+    71,
+    -1.9,
+    39.0,
+    -0.34
+   ],
+   "4时": [
+    71,
+    -1.8,
+    54.0,
+    -0.15
+   ],
+   "24时": [
+    71,
+    -5.6,
+    48.0,
+    -0.26
+   ]
+  },
+  "WTI15分急涨 5倍 BTC还没反应": {
+   "15分": [
+    18,
+    0.3,
+    44.0,
+    0.03
+   ],
+   "1时": [
+    18,
+    -15.9,
+    33.0,
+    -1.13
+   ],
+   "4时": [
+    18,
+    4.7,
+    39.0,
+    0.19
+   ],
+   "24时": [
+    18,
+    30.2,
+    61.0,
+    0.8
+   ]
+  },
+  "WTI15分急涨 5倍 BTC已反应": {
+   "15分": [
+    23,
+    -8.4,
+    48.0,
+    -1.03
+   ],
+   "1时": [
+    23,
+    -11.7,
+    43.0,
+    -0.8
+   ],
+   "4时": [
+    23,
+    -14.3,
+    35.0,
+    -0.89
+   ],
+   "24时": [
+    23,
+    39.0,
+    70.0,
+    0.93
+   ]
+  },
+  "WTI15分急跌 5倍 BTC还没反应": {
+   "15分": [
+    13,
+    11.3,
+    62.0,
+    1.32
+   ],
+   "1时": [
+    13,
+    7.0,
+    54.0,
+    0.48
+   ],
+   "4时": [
+    13,
+    30.9,
+    69.0,
+    1.06
+   ],
+   "24时": [
+    13,
+    29.0,
+    69.0,
+    0.5
+   ]
+  },
+  "WTI15分急跌 5倍 BTC已反应": {
+   "15分": [
+    46,
+    1.6,
+    41.0,
+    0.41
+   ],
+   "1时": [
+    46,
+    1.2,
+    41.0,
+    0.17
+   ],
+   "4时": [
+    46,
+    7.1,
+    59.0,
+    0.6
+   ],
+   "24时": [
+    46,
+    -4.9,
+    46.0,
+    -0.19
+   ]
+  },
+  "WTI60分急涨 4倍 BTC还没反应": {
+   "15分": [
+    12,
+    -2.3,
+    42.0,
+    -0.6
+   ],
+   "1时": [
+    12,
+    -9.0,
+    42.0,
+    -1.04
+   ],
+   "4时": [
+    12,
+    -3.3,
+    42.0,
+    -0.27
+   ],
+   "24时": [
+    12,
+    5.0,
+    50.0,
+    0.2
+   ]
+  },
+  "WTI60分急涨 4倍 BTC已反应": {
+   "15分": [
+    19,
+    -0.3,
+    42.0,
+    -0.02
+   ],
+   "1时": [
+    19,
+    5.1,
+    53.0,
+    0.26
+   ],
+   "4时": [
+    19,
+    17.6,
+    58.0,
+    0.72
+   ],
+   "24时": [
+    19,
+    108.8,
+    74.0,
+    2.04
+   ]
+  },
+  "WTI60分急跌 4倍 BTC还没反应": {
+   "15分": [
+    11,
+    -1.3,
+    55.0,
+    -0.39
+   ],
+   "1时": [
+    11,
+    18.7,
+    55.0,
+    0.91
+   ],
+   "4时": [
+    11,
+    41.8,
+    64.0,
+    1.7
+   ],
+   "24时": [
+    11,
+    3.7,
+    73.0,
+    0.06
+   ]
+  },
+  "WTI60分急跌 4倍 BTC已反应": {
+   "15分": [
+    30,
+    2.4,
+    53.0,
+    0.51
+   ],
+   "1时": [
+    30,
+    -3.7,
+    40.0,
+    -0.55
+   ],
+   "4时": [
+    30,
+    9.6,
+    50.0,
+    0.46
+   ],
+   "24时": [
+    30,
+    -57.6,
+    40.0,
+    -1.62
+   ]
+  },
+  "布油15分急涨 4倍 BTC还没反应": {
+   "15分": [
+    39,
+    -2.2,
+    54.0,
+    -0.73
+   ],
+   "1时": [
+    39,
+    -16.5,
+    44.0,
+    -1.3
+   ],
+   "4时": [
+    39,
+    2.3,
+    54.0,
+    0.13
+   ],
+   "24时": [
+    39,
+    -8.7,
+    51.0,
+    -0.21
+   ]
+  },
+  "布油15分急涨 4倍 BTC已反应": {
+   "15分": [
+    45,
+    -1.8,
+    51.0,
+    -0.3
+   ],
+   "1时": [
+    45,
+    3.9,
+    49.0,
+    0.46
+   ],
+   "4时": [
+    45,
+    8.5,
+    49.0,
+    0.9
+   ],
+   "24时": [
+    45,
+    10.7,
+    60.0,
+    0.29
+   ]
+  },
+  "布油15分急跌 4倍 BTC还没反应": {
+   "15分": [
+    48,
+    8.0,
+    56.0,
+    1.22
+   ],
+   "1时": [
+    48,
+    8.4,
+    50.0,
+    1.04
+   ],
+   "4时": [
+    48,
+    9.1,
+    52.0,
+    0.7
+   ],
+   "24时": [
+    48,
+    -40.2,
+    50.0,
+    -1.13
+   ]
+  },
+  "布油15分急跌 4倍 BTC已反应": {
+   "15分": [
+    65,
+    3.6,
+    51.0,
+    1.24
+   ],
+   "1时": [
+    65,
+    -1.7,
+    38.0,
+    -0.32
+   ],
+   "4时": [
+    65,
+    1.2,
+    57.0,
+    0.12
+   ],
+   "24时": [
+    65,
+    5.3,
+    52.0,
+    0.22
+   ]
+  },
+  "布油15分急涨 5倍 BTC还没反应": {
+   "15分": [
+    14,
+    -3.7,
+    36.0,
+    -0.76
+   ],
+   "1时": [
+    14,
+    -12.5,
+    43.0,
+    -1.05
+   ],
+   "4时": [
+    14,
+    4.1,
+    36.0,
+    0.21
+   ],
+   "24时": [
+    14,
+    64.9,
+    71.0,
+    1.88
+   ]
+  },
+  "布油15分急涨 5倍 BTC已反应": {
+   "15分": [
+    22,
+    -14.3,
+    36.0,
+    -1.68
+   ],
+   "1时": [
+    22,
+    -25.6,
+    32.0,
+    -1.61
+   ],
+   "4时": [
+    22,
+    -16.3,
+    27.0,
+    -0.69
+   ],
+   "24时": [
+    22,
+    19.3,
+    59.0,
+    0.47
+   ]
+  },
+  "布油15分急跌 5倍 BTC还没反应": {
+   "15分": [
+    17,
+    5.0,
+    47.0,
+    0.82
+   ],
+   "1时": [
+    17,
+    -5.6,
+    29.0,
+    -0.53
+   ],
+   "4时": [
+    17,
+    -4.7,
+    53.0,
+    -0.24
+   ],
+   "24时": [
+    17,
+    12.0,
+    65.0,
+    0.24
+   ]
+  },
+  "布油15分急跌 5倍 BTC已反应": {
+   "15分": [
+    38,
+    -0.2,
+    39.0,
+    -0.03
+   ],
+   "1时": [
+    38,
+    3.3,
+    47.0,
+    0.37
+   ],
+   "4时": [
+    38,
+    19.9,
+    63.0,
+    1.29
+   ],
+   "24时": [
+    38,
+    19.2,
+    47.0,
+    0.76
+   ]
+  },
+  "布油60分急涨 4倍 BTC还没反应": {
+   "15分": [
+    10,
+    -18.8,
+    30.0,
+    -3.44
+   ],
+   "1时": [
+    10,
+    -35.9,
+    20.0,
+    -2.98
+   ],
+   "4时": [
+    10,
+    -27.8,
+    30.0,
+    -2.23
+   ],
+   "24时": [
+    10,
+    -10.1,
+    40.0,
+    -0.55
+   ]
+  },
+  "布油60分急涨 4倍 BTC已反应": {
+   "15分": [
+    14,
+    7.3,
+    50.0,
+    0.42
+   ],
+   "1时": [
+    14,
+    -0.9,
+    64.0,
+    -0.03
+   ],
+   "4时": [
+    14,
+    7.3,
+    64.0,
+    0.23
+   ],
+   "24时": [
+    14,
+    84.2,
+    79.0,
+    1.3
+   ]
+  },
+  "布油60分急跌 4倍 BTC还没反应": {
+   "15分": [
+    12,
+    5.5,
+    50.0,
+    0.84
+   ],
+   "1时": [
+    12,
+    -3.4,
+    42.0,
+    -0.33
+   ],
+   "4时": [
+    12,
+    11.3,
+    58.0,
+    0.66
+   ],
+   "24时": [
+    12,
+    21.8,
+    75.0,
+    0.37
+   ]
+  },
+  "布油60分急跌 4倍 BTC已反应": {
+   "15分": [
+    28,
+    -1.2,
+    54.0,
+    -0.27
+   ],
+   "1时": [
+    28,
+    -10.2,
+    43.0,
+    -1.52
+   ],
+   "4时": [
+    28,
+    7.5,
+    43.0,
+    0.44
+   ],
+   "24时": [
+    28,
+    -39.9,
+    39.0,
+    -1.26
+   ]
+  },
+  "BTC1时跌1.5%且布油涨1%": {
+   "1时": [
+    20,
+    33.7,
+    65.0,
+    2.45
+   ],
+   "4时": [
+    20,
+    46.5,
+    70.0,
+    2.26
+   ],
+   "24时": [
+    20,
+    88.3,
+    70.0,
+    2.45
+   ]
+  },
+  "BTC1时跌1.5%但布油没涨": {
+   "1时": [
+    119,
+    -7.2,
+    52.0,
+    -0.8
+   ],
+   "4时": [
+    119,
+    0.9,
+    58.0,
+    0.05
+   ],
+   "24时": [
+    119,
+    -65.7,
+    42.0,
+    -1.45
+   ]
+  }
+ }
+}
