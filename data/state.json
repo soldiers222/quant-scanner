@@ -1,9 +1,9 @@
 {
  "lastDigestSlot": "2027-01-02T12:00:00.000Z",
  "activeAlertKeys": [
-  "btc24:down",
   "lvl:ETH:above:1510",
-  "h1:BTW:2027-01-02T14:09"
+  "lo7:ETH:2027-01-02",
+  "lo7:SOL:2027-01-02"
  ],
- "lastRun": "2027-01-02T14:09:31.765Z"
+ "lastRun": "2027-01-02T15:04:39.173Z"
 }
