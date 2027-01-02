@@ -3,8 +3,7 @@
  "activeAlertKeys": [
   "btc24:down",
   "lvl:ETH:above:1510",
-  "h1:BAN:2027-01-02T13:14",
-  "h1:MAGMA:2027-01-02T13:14"
+  "h1:BTW:2027-01-02T14:09"
  ],
- "lastRun": "2027-01-02T13:14:13.455Z"
+ "lastRun": "2027-01-02T14:09:31.765Z"
 }
